@@ -790,3 +790,29 @@
     padding-block: 12px;
   }
 }
+
+/* Keep the animated board within its own row above the caption. */
+.product-art-render {
+  row-gap: 10px;
+}
+.product-art-render :is(.imu-visual, .motor-product-visual, .imu-tilt, .motor-product-tilt, .imu-float, .motor-product-float, picture) {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+.product-art-render picture {
+  position: relative;
+}
+.product-art-render :is(.imu-board, .motor-board) {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  max-height: calc(100% - 10px);
+}
+@keyframes product-board-float {
+  from { transform: translateY(3px) rotate(-1deg); }
+  to { transform: translateY(-3px) rotate(1deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.motion-paused) .product-art-render :is(.imu-float, .motor-product-float) {
+    animation: product-board-float 2.8s ease-in-out infinite alternate;
+  }
+}
