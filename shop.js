@@ -194,6 +194,9 @@ if (new URLSearchParams(location.search).get("add") === "brx-100") {
 function updateCart() {
   localStorage.setItem("brx-cart-count", String(count));
   qty.value = count || 1;
+  document.querySelectorAll('[data-cart-count]').forEach(node => node.textContent = count);
+  get('fewer').disabled=count<=1;
+  get('more').disabled=count>=99;
   get("cart-content").hidden = !count;
   get("empty-cart").hidden = Boolean(count);
   get("units").textContent = count;
@@ -215,6 +218,9 @@ get("remove").onclick = () => {
   updateCart();
   render();
 };
+for(const [id,delta] of [['fewer',-1],['more',1]]){
+  get(id).onclick=()=>{count=Math.max(1,Math.min(99,count+delta));reviewed=false;updateCart();};
+}
 updateCart();
 function render() {
   let page = location.hash.slice(1) || "cart";
@@ -256,7 +262,7 @@ function render() {
       ),
     );
   document.querySelector(".summary").hidden = !checkout || !count;
-  document.querySelector(".account-art").hidden = checkout;
+
   document.title =
     document.querySelector('[data-page="' + page + '"] h1').textContent +
     " | Bozkurt Robotik";

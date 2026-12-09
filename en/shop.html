@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="../styles.css" />
     <link rel="stylesheet" href="../shop.css" />
     <script defer src="../shop.js"></script>
-  </head>
+  <link rel="stylesheet" href="../storefront.css?v=1"><script defer src="../storefront.js?v=1"></script></head>
   <body>
     <header class="storebar">
       <div class="wrap">
@@ -21,12 +21,12 @@
             alt=""
           /><span>BOZKURT <strong>ROBOTİK</strong></span></a
         >
-        <nav><a href="#cart">Cart</a><a href="#account">Account</a></nav>
+        <nav><a class="utility account-link" href="#account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.3"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg><span>Account</span></a><a class="utility bag-link" href="#cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-1 14H5L4 7Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Cart</span><b data-cart-count>0</b></a></nav>
       </div>
     </header>
     <main class="wrap store">
       <div class="workspace">
-        <a class="backlink" href="brx-100.html">← BRX-100</a>
+        <a class="backlink" href="index.html#products">← Back to store</a>
         <ol class="steps">
           <li>Cart</li>
           <li>Delivery</li>
@@ -36,21 +36,18 @@
           <h1>Shopping cart</h1>
           <div id="cart-content">
             <div class="item">
-              <img src="../assets/brx-100-angle.jpg" alt="BRX-100" />
+              <img src="../assets/brx-100-angle-cut.webp" alt="BRX-100" />
               <div>
                 <h2>BRX-100</h2>
                 <p>9-axis IMU</p>
                 <strong class="unit-price">₺450</strong
-                ><label
-                  >Quantity
-                  <input id="qty" type="number" min="1" max="99" value="1"
-                /></label>
+                ><div class="stepper"><button type="button" id="fewer" aria-label="Decrease quantity">−</button><input aria-label="Quantity" id="qty" type="number" min="1" max="99" value="1"><button type="button" id="more" aria-label="Increase quantity">+</button></div>
               </div>
             </div>
             <a class="button primary" href="#delivery">Continue to delivery</a>
             <button class="subtle" id="remove">Remove item</button>
           </div>
-          <div id="empty-cart" hidden>
+          <div id="empty-cart" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-1 14H5L4 7Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
             <h2>Your cart is empty</h2>
             <a class="button primary" href="brx-100.html">Explore BRX-100</a>
           </div>
@@ -137,7 +134,7 @@
           </div>
           <a href="#cart">Return to cart</a>
         </section>
-        <section data-page="login" hidden>
+        <section data-page="login" hidden><nav class="auth-tabs"><a href="#login" aria-current="page">Sign in</a><a href="#register" >Register</a></nav>
           <h1>Sign in</h1>
           <form data-auth="login">
             <label
@@ -147,7 +144,7 @@
                 autocomplete="username"
                 required /></label
             ><label
-              >Password (at least 10 characters)<input
+              >Password<input
                 name="password"
                 type="password"
                 autocomplete="current-password"
@@ -158,7 +155,7 @@
           </form>
           <a href="#register">Create an account</a>
         </section>
-        <section data-page="register" hidden>
+        <section data-page="register" hidden><nav class="auth-tabs"><a href="#login" >Sign in</a><a href="#register" aria-current="page">Register</a></nav>
           <h1>Create account</h1>
           <form data-auth="register">
             <label
@@ -224,13 +221,9 @@
         <p id="message" role="status"></p>
       </div>
       <aside class="summary">
-        <img
-          class="summary-board"
-          src="../assets/brx-100-angle.jpg"
-          alt=""
-        />
+        
         <p class="eyebrow">Order summary</p>
-        <h2>BRX-100</h2>
+        <h2 class="summary-item">BRX-100</h2>
         <p>450 TL × <span id="units">1</span></p>
         <hr />
         <div class="total">
@@ -238,13 +231,7 @@
         </div>
         <p><small>Shipping is excluded from this amount.</small></p>
       </aside>
-      <aside class="account-art" hidden>
-        <img src="../assets/brx-100-back.jpg" alt="" />
-        <div>
-          <strong>BRX-100</strong>
-          <p>9-axis sensor module</p>
-        </div>
-      </aside>
+      
     </main>
   </body>
 </html>

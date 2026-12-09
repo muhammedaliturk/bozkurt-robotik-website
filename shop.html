@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="shop.css" />
     <script defer src="shop.js"></script>
-  </head>
+  <link rel="stylesheet" href="storefront.css?v=1"><script defer src="storefront.js?v=1"></script></head>
   <body>
     <header class="storebar">
       <div class="wrap">
@@ -21,12 +21,12 @@
             alt=""
           /><span>BOZKURT <strong>ROBOTİK</strong></span></a
         >
-        <nav><a href="#cart">Sepet</a><a href="#account">Hesabım</a></nav>
+        <nav><a class="utility account-link" href="#account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.3"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg><span>Hesabım</span></a><a class="utility bag-link" href="#cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-1 14H5L4 7Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Sepetim</span><b data-cart-count>0</b></a></nav>
       </div>
     </header>
     <main class="wrap store">
       <div class="workspace">
-        <a class="backlink" href="brx-100.html">← BRX-100</a>
+        <a class="backlink" href="index.html#products">← Mağazaya dön</a>
         <ol class="steps">
           <li>Sepet</li>
           <li>Teslimat</li>
@@ -36,21 +36,18 @@
           <h1>Sepetim</h1>
           <div id="cart-content">
             <div class="item">
-              <img src="assets/brx-100-angle.jpg" alt="BRX-100" />
+              <img src="assets/brx-100-angle-cut.webp" alt="BRX-100" />
               <div>
                 <h2>BRX-100</h2>
                 <p>9 eksenli IMU</p>
                 <strong class="unit-price">₺450</strong
-                ><label
-                  >Adet
-                  <input id="qty" type="number" min="1" max="99" value="1"
-                /></label>
+                ><div class="stepper"><button type="button" id="fewer" aria-label="Adedi azalt">−</button><input aria-label="Adet" id="qty" type="number" min="1" max="99" value="1"><button type="button" id="more" aria-label="Adedi artır">+</button></div>
               </div>
             </div>
             <a class="button primary" href="#delivery">Teslimata geç</a>
             <button class="subtle" id="remove">Ürünü kaldır</button>
           </div>
-          <div id="empty-cart" hidden>
+          <div id="empty-cart" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-1 14H5L4 7Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
             <h2>Sepetiniz boş</h2>
             <a class="button primary" href="brx-100.html">BRX-100’ü incele</a>
           </div>
@@ -137,7 +134,7 @@
           </div>
           <a href="#cart">Sepete dön</a>
         </section>
-        <section data-page="login" hidden>
+        <section data-page="login" hidden><nav class="auth-tabs"><a href="#login" aria-current="page">Giriş yap</a><a href="#register" >Üye ol</a></nav>
           <h1>Giriş yap</h1>
           <form data-auth="login">
             <label
@@ -147,7 +144,7 @@
                 autocomplete="username"
                 required /></label
             ><label
-              >Şifre (en az 10 karakter)<input
+              >Şifre<input
                 name="password"
                 type="password"
                 autocomplete="current-password"
@@ -158,7 +155,7 @@
           </form>
           <a href="#register">Yeni hesap oluştur</a>
         </section>
-        <section data-page="register" hidden>
+        <section data-page="register" hidden><nav class="auth-tabs"><a href="#login" >Giriş yap</a><a href="#register" aria-current="page">Üye ol</a></nav>
           <h1>Üye ol</h1>
           <form data-auth="register">
             <label
@@ -223,13 +220,9 @@
         <p id="message" role="status"></p>
       </div>
       <aside class="summary">
-        <img
-          class="summary-board"
-          src="assets/brx-100-angle.jpg"
-          alt=""
-        />
+        
         <p class="eyebrow">Sipariş özeti</p>
-        <h2>BRX-100</h2>
+        <h2 class="summary-item">BRX-100</h2>
         <p>450 TL × <span id="units">1</span></p>
         <hr />
         <div class="total">
@@ -237,13 +230,7 @@
         </div>
         <p><small>Kargo bedeli bu tutara dahil değildir.</small></p>
       </aside>
-      <aside class="account-art" hidden>
-        <img src="assets/brx-100-back.jpg" alt="" />
-        <div>
-          <strong>BRX-100</strong>
-          <p>9 eksenli sensör modülü</p>
-        </div>
-      </aside>
+      
     </main>
   </body>
 </html>

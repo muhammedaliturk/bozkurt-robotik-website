@@ -24,11 +24,6 @@
       copy: "Adresi kopyala",
       copied: "Adres kopyalandı",
       copyError: "Adresi seçip kopyalayın",
-      productLabels: [
-        "ANA TEKNOLOJİ",
-        "ORTA SEGMENT SENSÖR MODÜLÜ",
-        "İLERİ SEVİYE SENSÖR MODÜLÜ",
-      ],
       productNames: [
         "Akıllı DC Motor Kontrolcü",
         "BRX-100 · 9 eksenli IMU",
@@ -80,11 +75,6 @@
       copy: "Copy address",
       copied: "Address copied",
       copyError: "Select and copy the address",
-      productLabels: [
-        "CORE TECHNOLOGY",
-        "MID-RANGE SENSOR MODULE",
-        "ADVANCED SENSOR MODULE",
-      ],
       productNames: [
         "Intelligent DC Motor Controller",
         "BRX-100 · 9-axis IMU",
@@ -204,8 +194,8 @@
         <span class="imu-orbit imu-orbit-2" aria-hidden="true"></span>
         <span class="imu-shadow" aria-hidden="true"></span>
         <span class="imu-tilt"><span class="imu-float"><picture>
-          <source srcset="${prefix}assets/brx-100-angle.jpg" type="image/jpeg">
-          <img class="imu-board" src="${prefix}assets/brx-100-angle.jpg" alt="" width="510" height="775" loading="lazy" decoding="async">
+          <source srcset="${prefix}assets/brx-100-angle-cut.webp" type="image/jpeg">
+          <img class="imu-board" src="${prefix}assets/brx-100-angle-cut.webp" alt="" width="510" height="775" loading="lazy" decoding="async">
         </picture></span></span>
         <span class="imu-spark imu-spark-1" aria-hidden="true"></span>
         <span class="imu-spark imu-spark-2" aria-hidden="true"></span>`;
@@ -478,7 +468,7 @@
       if (!dialog || !Number.isInteger(i) || !specific[i]) return;
       event.preventDefault();
       lastTrigger = button;
-      $("#dialog-label").textContent = t.productLabels[i];
+      $("#dialog-label").hidden = true;
       $("#dialog-title").textContent = t.productNames[i];
       $(".dialog-status").textContent =
         t.modalStatus + ": " + t.productStates[i];

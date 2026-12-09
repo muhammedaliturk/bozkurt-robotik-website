@@ -40,12 +40,12 @@
     <link rel="stylesheet" href="../design-tokens.css?v=4.0" />
     <link rel="stylesheet" href="../styles.css?v=4.0" /><link rel="stylesheet" href="../commerce.css" />
     <link rel="stylesheet" href="../home-layout.css?v=4.1" />
-  </head>
+  <link rel="stylesheet" href="../storefront.css?v=1"><script defer src="../storefront.js?v=1"></script></head>
   <body>
     <a class="skip-link" href="#main">İçeriğe geç</a>
     <header class="site-header">
       <div class="header-inner wrap">
-        <a href="#top" class="brand"
+        <a href="#top" class="brand" aria-label="Bozkurt Robotik"
           ><img
             src="../assets/bozkurt-amblem.webp"
             width="52"
@@ -58,7 +58,7 @@
           ><a href="#software">Software</a><a href="#about">About</a>
         </nav>
         <div class="header-tools">
-          <a class="shop-entry" href="shop.html#account">Account</a><a class="shop-entry" href="shop.html#cart">Cart</a>
+          <a class="utility account-link" href="shop.html#account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.3"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg><span>Account</span></a><a class="utility bag-link" href="shop.html#cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-1 14H5L4 7Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Cart</span><b data-cart-count>0</b></a>
           <button
             class="motion-button"
             type="button"
@@ -146,161 +146,7 @@
       <div class="reading-progress" aria-hidden="true"></div>
     </header>
     <main id="main">
-      <section class="hero" id="top">
-        <div class="wrap hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow hero-intro">
-              <span class="red-line"></span>INTELLIGENT MOTOR CONTROL & SENSOR
-              SYSTEMS
-            </p>
-            <h1>
-              <span class="title-line">Understand motion.</span
-              ><span class="title-line accent">Simplify control.</span>
-            </h1>
-            <p class="hero-description">
-              Hardware and software for motor identification, embedded control
-              and motion sensing.
-            </p>
-            <div class="hero-actions">
-              <a href="#technology" class="button primary"
-                >Explore platform<svg
-                  class="icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 12h14M13 6l6 6-6 6" /></svg></a
-              ><a href="#products" class="button quiet"
-                >View products<svg
-                  class="icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M6 18 18 6M6 6h12v12" /></svg
-              ></a>
-            </div>
-            <p class="development-note">
-              <span></span>The first motor controller prototype is complete.
-              Development and validation are ongoing.
-            </p>
-          </div>
-          <div class="hero-scene" data-scene>
-            <div class="scene-top">
-              <span class="micro">CONTROL BEHIND THE MOTION</span
-              ><span class="scene-counter">BR / 01</span>
-            </div>
-            <div class="orbital-stage">
-              <canvas id="motion-canvas" aria-hidden="true"></canvas>
-              <div class="orbital-fallback" aria-hidden="true"></div>
-              <div class="scene-emblem" aria-hidden="true">
-                <img
-                  src="../assets/bozkurt-amblem.webp"
-                  width="94"
-                  height="102"
-                  alt=""
-                />
-              </div>
-              <div class="orbit-label label-one"><i></i>01 / Sense</div>
-              <div class="orbit-label label-two"><i></i>02 / Identify</div>
-              <div class="orbit-label label-three"><i></i>03 / Control</div>
-            </div>
-            <div class="scene-console">
-              <div>
-                <span>Example setpoint</span
-                ><strong id="mode-value">45°</strong>
-              </div>
-              <div
-                class="mode-selector"
-                role="group"
-                aria-label="Visual control mode"
-              >
-                <button
-                  type="button"
-                  class="mode-button active"
-                  data-mode="0"
-                  aria-pressed="true"
-                >
-                  Position</button
-                ><button
-                  type="button"
-                  class="mode-button"
-                  data-mode="1"
-                  aria-pressed="false"
-                >
-                  Velocity</button
-                ><button
-                  type="button"
-                  class="mode-button"
-                  data-mode="2"
-                  aria-pressed="false"
-                >
-                  Current
-                </button>
-              </div>
-            </div>
-            <p class="concept-caption">
-              Interactive working-principle illustration
-            </p>
-          </div>
-        </div>
-        <div class="wrap capability-strip">
-          <div><span>01</span>Motor control electronics</div>
-          <div><span>02</span>Embedded control software</div>
-          <div><span>03</span>Motion sensing</div>
-        </div>
-      </section>
-      <section
-        class="technology section"
-        id="technology"
-        aria-labelledby="technology-title"
-      >
-        <div class="wrap">
-          <div class="section-heading">
-            <h2 id="technology-title">Motor control platform</h2>
-            <p>
-              Motor characterization, controller design and telemetry in one
-              workflow.
-            </p>
-          </div>
-          <ol class="workflow" role="list">
-            <li class="workflow-step">
-              <span class="workflow-number" aria-hidden="true">01</span>
-              <h3>Motor connection</h3>
-              <p>
-                Connect an encoder-equipped DC motor. Select position, speed or
-                current control.
-              </p>
-            </li>
-            <li class="workflow-step">
-              <span class="workflow-number" aria-hidden="true">02</span>
-              <h3>Motor model</h3>
-              <p>Measure how the motor and load respond to test sequences.</p>
-            </li>
-            <li class="workflow-step">
-              <span class="workflow-number" aria-hidden="true">03</span>
-              <h3>Controller design</h3>
-              <p>
-                Use the motor model to select the control structure and tune its
-                gains.
-              </p>
-            </li>
-            <li class="workflow-step">
-              <span class="workflow-number" aria-hidden="true">04</span>
-              <h3>Validation</h3>
-              <p>Compare the reference and measured response in telemetry.</p>
-            </li>
-          </ol>
-        </div>
-      </section>
+      <section class="market-hero" id="top"><div class="wrap showcase"><div class="offer"><p class="eyebrow">Inertial sensor module</p><h1>BRX-100</h1><h2>9-axis IMU</h2><p>A compact sensor board for acceleration, angular velocity and magnetic field measurements.</p><strong class="offer-price">₺450</strong><div class="offer-actions"><a class="button primary" href="shop.html?add=brx-100#cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-1 14H5L4 7Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Add to cart</a><a href="brx-100.html">Product details →</a></div></div><a class="product-stage" href="brx-100.html" aria-label="BRX-100"><img src="../assets/brx-100-angle-cut.webp" alt="BRX-100"><span>BRX-100 <i>/</i> IMU</span></a></div></section>
       <section
         class="portfolio section"
         id="products"
@@ -312,6 +158,74 @@
             <p>Motor control and motion sensing.</p>
           </div>
           <div class="product-grid">
+            <article class="product-card product-1" id="sensors" data-reveal>
+              <a class="product-card-link" href="brx-100.html">
+                <div class="product-top">
+                  
+                </div>
+                <div class="product-art product-art-render">
+                  <div
+                    class="imu-visual"
+                    role="img"
+                    aria-label="BRX-100 product photograph"
+                  >
+                    <span class="imu-glow" aria-hidden="true"></span>
+                    <span
+                      class="imu-orbit imu-orbit-1"
+                      aria-hidden="true"
+                    ></span>
+                    <span
+                      class="imu-orbit imu-orbit-2"
+                      aria-hidden="true"
+                    ></span>
+                    <span class="imu-shadow" aria-hidden="true"></span>
+                    <span class="imu-tilt"
+                      ><span class="imu-float"
+                        ><picture>
+                          <source
+                            srcset="../assets/brx-100-angle-cut.webp"
+                            type="image/webp"
+                          />
+                          <img
+                            class="imu-board"
+                            src="../assets/brx-100-angle-cut.webp"
+                            alt=""
+                            width="510"
+                            height="775"
+                            fetchpriority="low"
+                            decoding="async"
+                          /> </picture></span
+                    ></span>
+                    <span
+                      class="imu-spark imu-spark-1"
+                      aria-hidden="true"
+                    ></span>
+                    <span
+                      class="imu-spark imu-spark-2"
+                      aria-hidden="true"
+                    ></span>
+                  </div>
+                  <span class="art-caption">BRX-100 product photograph</span>
+                </div>
+                <div class="product-copy">
+                  <span class="technical-code">LSM6DSOXTR + MMC5603NJ</span>
+                  <h3 id="brx-100-title">BRX-100 · 9-axis IMU</h3>
+                  <p>Acceleration, angular rate and magnetic sensing.</p>
+                  <span class="text-link retail-link"
+                    ><strong>₺450</strong><span>View product</span><svg
+                      class="icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 18 18 6M6 6h12v12" /></svg
+                  ></span></div
+              ></a>
+            </article>
             <article
               class="product-card product-0"
               id="motor-control"
@@ -324,8 +238,7 @@
                 aria-haspopup="dialog"
               >
                 <div class="product-top">
-                  <span class="eyebrow">CORE TECHNOLOGY</span
-                  ><span class="status-chip"
+                  <span class="status-chip"
                     ><i></i>Prototype / validation</span
                   >
                 </div>
@@ -398,75 +311,6 @@
                   ></span></div
               ></a>
             </article>
-            <article class="product-card product-1" id="sensors" data-reveal>
-              <a class="product-card-link" href="brx-100.html">
-                <div class="product-top">
-                  <span class="eyebrow">MID-RANGE SENSOR MODULE</span
-                  >
-                </div>
-                <div class="product-art product-art-render">
-                  <div
-                    class="imu-visual"
-                    role="img"
-                    aria-label="BRX-100 product photograph"
-                  >
-                    <span class="imu-glow" aria-hidden="true"></span>
-                    <span
-                      class="imu-orbit imu-orbit-1"
-                      aria-hidden="true"
-                    ></span>
-                    <span
-                      class="imu-orbit imu-orbit-2"
-                      aria-hidden="true"
-                    ></span>
-                    <span class="imu-shadow" aria-hidden="true"></span>
-                    <span class="imu-tilt"
-                      ><span class="imu-float"
-                        ><picture>
-                          <source
-                            srcset="../assets/brx-100-angle.jpg"
-                            type="image/jpeg"
-                          />
-                          <img
-                            class="imu-board"
-                            src="../assets/brx-100-angle.jpg"
-                            alt=""
-                            width="510"
-                            height="775"
-                            fetchpriority="low"
-                            decoding="async"
-                          /> </picture></span
-                    ></span>
-                    <span
-                      class="imu-spark imu-spark-1"
-                      aria-hidden="true"
-                    ></span>
-                    <span
-                      class="imu-spark imu-spark-2"
-                      aria-hidden="true"
-                    ></span>
-                  </div>
-                  <span class="art-caption">BRX-100 product photograph</span>
-                </div>
-                <div class="product-copy">
-                  <span class="technical-code">LSM6DSOXTR + MMC5603NJ</span>
-                  <h3 id="brx-100-title">BRX-100 · 9-axis IMU</h3>
-                  <p>Acceleration, angular rate and magnetic sensing.</p>
-                  <span class="text-link retail-link"
-                    ><strong>₺450</strong><span>View product</span><svg
-                      class="icon"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M6 18 18 6M6 6h12v12" /></svg
-                  ></span></div
-              ></a>
-            </article>
             <article
               class="product-card product-2"
               id="advanced-imu"
@@ -479,8 +323,7 @@
                 aria-haspopup="dialog"
               >
                 <div class="product-top">
-                  <span class="eyebrow">ADVANCED SENSOR MODULE</span
-                  ><span class="status-chip"
+                  <span class="status-chip"
                     ><i></i>Research & development</span
                   >
                 </div>
@@ -584,6 +427,106 @@
           </div>
         </div>
       </section>
+      <section
+        class="technology section"
+        id="technology"
+        aria-labelledby="technology-title"
+      >
+        <div class="wrap">
+          <div class="section-heading">
+            <h2 id="technology-title">Motor control platform</h2>
+            <p>
+              Motor characterization, controller design and telemetry in one
+              workflow.
+            </p>
+          </div>
+          <ol class="workflow" role="list">
+            <li class="workflow-step">
+              <span class="workflow-number" aria-hidden="true">01</span>
+              <h3>Motor connection</h3>
+              <p>
+                Connect an encoder-equipped DC motor. Select position, speed or
+                current control.
+              </p>
+            </li>
+            <li class="workflow-step">
+              <span class="workflow-number" aria-hidden="true">02</span>
+              <h3>Motor model</h3>
+              <p>Measure how the motor and load respond to test sequences.</p>
+            </li>
+            <li class="workflow-step">
+              <span class="workflow-number" aria-hidden="true">03</span>
+              <h3>Controller design</h3>
+              <p>
+                Use the motor model to select the control structure and tune its
+                gains.
+              </p>
+            </li>
+            <li class="workflow-step">
+              <span class="workflow-number" aria-hidden="true">04</span>
+              <h3>Validation</h3>
+              <p>Compare the reference and measured response in telemetry.</p>
+            </li>
+          </ol>
+        </div>
+      <details class="wrap tech-demo"><summary>Interactive motor control demo</summary><div class="hero-scene" data-scene>
+            <div class="scene-top">
+              <span class="micro">CONTROL BEHIND THE MOTION</span
+              ><span class="scene-counter">BR / 01</span>
+            </div>
+            <div class="orbital-stage">
+              <canvas id="motion-canvas" aria-hidden="true"></canvas>
+              <div class="orbital-fallback" aria-hidden="true"></div>
+              <div class="scene-emblem" aria-hidden="true">
+                <img
+                  src="../assets/bozkurt-amblem.webp"
+                  width="94"
+                  height="102"
+                  alt=""
+                />
+              </div>
+              <div class="orbit-label label-one"><i></i>01 / Sense</div>
+              <div class="orbit-label label-two"><i></i>02 / Identify</div>
+              <div class="orbit-label label-three"><i></i>03 / Control</div>
+            </div>
+            <div class="scene-console">
+              <div>
+                <span>Example setpoint</span
+                ><strong id="mode-value">45°</strong>
+              </div>
+              <div
+                class="mode-selector"
+                role="group"
+                aria-label="Visual control mode"
+              >
+                <button
+                  type="button"
+                  class="mode-button active"
+                  data-mode="0"
+                  aria-pressed="true"
+                >
+                  Position</button
+                ><button
+                  type="button"
+                  class="mode-button"
+                  data-mode="1"
+                  aria-pressed="false"
+                >
+                  Velocity</button
+                ><button
+                  type="button"
+                  class="mode-button"
+                  data-mode="2"
+                  aria-pressed="false"
+                >
+                  Current
+                </button>
+              </div>
+            </div>
+            <p class="concept-caption">
+              Interactive working-principle illustration
+            </p>
+          </div></details></section>
       <section
         class="software section"
         id="software"
