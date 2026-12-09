@@ -1,0 +1,354 @@
+.storebar {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+.storebar .wrap,
+.storebar nav,
+.tabs,
+.total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+.storebar .wrap {
+  min-height: 74px;
+}
+.store {
+  max-width: 1050px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: start;
+  gap: clamp(22px, 6vw, 84px);
+  padding-block: 48px;
+}
+.store section,
+.store aside {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: clamp(20px, 3vw, 40px);
+}
+.store section {
+  margin-top: 18px;
+}
+.store aside {
+  margin-top: 42px;
+  background: var(--surface, #edf2f5);
+}
+.store h1 {
+  font-size: clamp(30px, 4vw, 46px);
+  margin: 0 0 22px;
+}
+.store h2 {
+  font-size: 22px;
+}
+.store p,
+.store form,
+.store .item,
+.store .tabs {
+  margin-block: 14px;
+}
+.store a:not(.button) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.store .tabs {
+  justify-content: flex-start;
+}
+.store .item {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.store .item img {
+  width: 88px;
+  height: 130px;
+  object-fit: contain;
+}
+.store form,
+.store label {
+  display: grid;
+  gap: 8px;
+}
+.store form {
+  gap: 16px;
+}
+.store input {
+  min-width: 0;
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #8496a2;
+  border-radius: 5px;
+  font: inherit;
+}
+.store #qty {
+  width: 84px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.store hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin-block: 20px;
+}
+.total strong {
+  font-size: 24px;
+}
+.store button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.store [hidden] {
+  display: none;
+}
+.store #recipient {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  .store {
+    grid-template-columns: 1fr;
+    padding-block: 24px;
+    gap: 12px;
+  }
+  .store aside {
+    margin-top: 0;
+  }
+  .storebar nav {
+    gap: 12px;
+  }
+  .pair {
+    grid-template-columns: 1fr;
+  }
+}
+body {
+  background: #f3f5f6;
+  color: #142e40;
+}
+.storebar {
+  border-top: 3px solid #173848;
+}
+.storebar .wrap,
+.store {
+  max-width: 1120px;
+}
+.storebar nav a {
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+.store {
+  grid-template-columns: minmax(0, 1.65fr) minmax(245px, 1fr);
+  gap: clamp(20px, 4vw, 52px);
+  padding-block: 40px 80px;
+}
+.store .workspace {
+  min-width: 0;
+}
+.store section,
+.store aside {
+  border-radius: 16px;
+}
+.store section {
+  padding: clamp(24px, 3.5vw, 44px);
+  box-shadow: 0 9px 30px #152e3f08;
+}
+.store .backlink {
+  font-size: 0.86rem;
+  text-decoration: none;
+  color: #476072;
+}
+.store h1 {
+  font-size: clamp(2rem, 3.1vw, 2.85rem);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+.store h2 {
+  letter-spacing: -0.025em;
+}
+.steps {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 22px 0 0;
+  color: #526675;
+  gap: 14px;
+  font-size: 0.9rem;
+}
+.steps li {
+  flex: 1;
+  border-top: 2px solid #c2cdd3;
+  padding-top: 8px;
+}
+.steps .current {
+  border-color: #c52e25;
+  color: #172f40;
+  font-weight: 700;
+}
+.store .summary,
+.store .account-art {
+  background: #132f40;
+  color: white;
+  position: sticky;
+  top: 24px;
+  overflow: hidden;
+  margin-top: 28px;
+  border: 0;
+}
+.summary .eyebrow,
+.summary small,
+.account-art p {
+  color: #c1d1db;
+}
+.summary-board,
+.account-art img {
+  display: block;
+  width: 105px;
+  height: 132px;
+  object-fit: contain;
+  margin: 0 auto 26px;
+}
+.summary hr {
+  border-color: #456173;
+}
+.store .item {
+  padding: 18px 0 22px;
+  border-block: 1px solid #dae3e8;
+  margin: 20px 0 24px;
+}
+.item img {
+  background: #edf2f5;
+  border-radius: 12px;
+  padding: 10px;
+  box-sizing: content-box;
+}
+.unit-price {
+  display: block;
+  margin-bottom: 12px;
+}
+.store input,
+.store select {
+  background: #f9fafb;
+  border: 1px solid #a9b9c2;
+  border-radius: 8px;
+  color: #142e40;
+  padding: 12px;
+  font: inherit;
+  width: 100%;
+  min-width: 0;
+}
+.store label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.store .button {
+  border-radius: 8px;
+  min-height: 44px;
+}
+.store form {
+  gap: 17px;
+}
+.subtle {
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  color: #445f70;
+  padding: 10px;
+  font: inherit;
+  cursor: pointer;
+}
+.store .account-art {
+  min-height: 340px;
+  background: radial-gradient(ellipse at 65% 25%, #3d586d, #132f40 78%);
+  display: grid;
+  align-content: space-between;
+}
+.account-art img {
+  width: 150px;
+  height: 185px;
+  transform: rotate(9deg);
+}
+.account-art strong {
+  font-size: 2rem;
+}
+.store .tiles {
+  display: grid;
+  gap: 12px;
+  margin: 22px 0;
+}
+.store .tiles a,
+.record,
+.empty {
+  display: block;
+  border: 1px solid #d5dfe4;
+  border-radius: 10px;
+  padding: 18px;
+  background: #f6f8f9;
+  margin: 12px 0;
+  text-decoration: none;
+}
+.tiles a span {
+  display: block;
+  color: #506574;
+  margin-top: 4px;
+  font-size: 0.9rem;
+}
+.record p {
+  white-space: pre-line;
+}
+.record summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.store [hidden] {
+  display: none;
+}
+.store h1:not(:first-child) {
+  margin-top: 18px;
+}
+.store .summary .total {
+  flex-wrap: wrap;
+}
+.store section a:not(.button) {
+  color: #294e64;
+}
+.store #message {
+  color: #8d281d;
+}
+.storebar a:focus-visible,
+.store :focus-visible {
+  outline: 3px solid #d05644;
+  outline-offset: 3px;
+}
+@media (max-width: 700px) {
+  .store {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 20px 40px;
+  }
+  .store .summary {
+    position: static;
+    margin: 0;
+  }
+  .summary-board {
+    float: right;
+    width: 58px;
+    height: 72px;
+    margin: 0;
+  }
+  .store .account-art {
+    display: none;
+  }
+  .store section {
+    padding: 22px;
+  }
+  .store .item {
+    gap: 16px;
+  }
+  .store .total {
+    clear: both;
+  }
+}
+.store .item img,.store .summary-board,.store .account-art img{height:auto;aspect-ratio:3/2;object-fit:contain;background:white;border-radius:8px}.store .item img{width:clamp(72px,12vw,140px)}.store .summary-board{width:min(100%,180px)}.store .account-art img{transform:none;width:100%}

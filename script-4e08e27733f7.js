@@ -66,24 +66,24 @@
       image.className = 'imu-visual';
       image.setAttribute('role', 'img');
       image.setAttribute('aria-label', language === 'en'
-        ? 'BRX-100 PCB rendering'
-        : "BRX-100 sensör kartının 3B görünümü");
+        ? 'BRX-100 product photograph'
+        : "BRX-100 ürün fotoğrafı");
       image.innerHTML = `
         <span class="imu-glow" aria-hidden="true"></span>
         <span class="imu-orbit imu-orbit-1" aria-hidden="true"></span>
         <span class="imu-orbit imu-orbit-2" aria-hidden="true"></span>
         <span class="imu-shadow" aria-hidden="true"></span>
         <span class="imu-tilt"><span class="imu-float"><picture>
-          <source srcset="${prefix}assets/imu-standard-render-v36.webp" type="image/webp">
-          <img class="imu-board" src="${prefix}assets/imu-standard-render-v36.png" alt="" width="510" height="775" loading="lazy" decoding="async">
+          <source srcset="${prefix}assets/brx-100-angle.jpg" type="image/webp">
+          <img class="imu-board" src="${prefix}assets/brx-100-angle.jpg" alt="" width="510" height="775" loading="lazy" decoding="async">
         </picture></span></span>
         <span class="imu-spark imu-spark-1" aria-hidden="true"></span>
         <span class="imu-spark imu-spark-2" aria-hidden="true"></span>`;
       art.replaceChildren(image);
       const caption = document.createElement('span');
       caption.className = 'art-caption';
-      caption.textContent = language === 'en' ? 'BRX-100 PCB rendering'
-        : "BRX-100 kartının 3B görünümü";
+      caption.textContent = language === 'en' ? 'BRX-100 product photograph'
+        : "BRX-100 ürün fotoğrafı";
       art.appendChild(caption);
     }
     const stage = $('.imu-visual', art);

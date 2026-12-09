@@ -1,0 +1,45 @@
+.shop-entry {
+  font-size: 0.86rem;
+  font-weight: 650;
+  color: var(--navy);
+  white-space: nowrap;
+}
+.retail-link {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.retail-link strong,
+.purchase strong {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.35rem;
+  letter-spacing: -0.04em;
+}
+.retail-link span {
+  margin-left: auto;
+}
+.purchase {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.purchase strong {
+  font-size: 2rem;
+}
+@media (max-width: 700px) {
+  .header-tools {
+    gap: 7px;
+  }
+  .shop-entry {
+    font-size: 0.75rem;
+  }
+  .header-tools > .shop-entry:first-child {
+    display: none;
+  }
+  .retail-link strong {
+    font-size: 1rem;
+  }
+}

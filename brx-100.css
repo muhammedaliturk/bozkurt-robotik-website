@@ -387,3 +387,4 @@
     grid-template-columns: 1fr;
   }
 }
+.brx-art{background:white}.brx-art-media,.brx-art-media img{aspect-ratio:3 / 2}.photo-choices{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}.photo-choices a{padding:6px 10px;border:1px solid var(--line);border-radius:6px}.photo-choices a[aria-current=true]{background:#142d3c;color:white}

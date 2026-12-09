@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Store | Bozkurt Robotik</title>
+    <link rel="icon" href="../assets/favicon.png" />
+    <link rel="stylesheet" href="../design-tokens.css" />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../shop.css" />
+    <script defer src="../shop.js"></script>
+  </head>
+  <body>
+    <header class="storebar">
+      <div class="wrap">
+        <a class="brand" href="index.html"
+          ><img
+            src="../assets/bozkurt-amblem.webp"
+            width="42"
+            height="46"
+            alt=""
+          /><span>BOZKURT <strong>ROBOTİK</strong></span></a
+        >
+        <nav><a href="#cart">Cart</a><a href="#account">Account</a></nav>
+      </div>
+    </header>
+    <main class="wrap store">
+      <div class="workspace">
+        <a class="backlink" href="brx-100.html">← BRX-100</a>
+        <ol class="steps">
+          <li>Cart</li>
+          <li>Delivery</li>
+          <li>Payment</li>
+        </ol>
+        <section id="cart" data-page="cart">
+          <h1>Shopping cart</h1>
+          <div id="cart-content">
+            <div class="item">
+              <img src="../assets/brx-100-angle.jpg" alt="BRX-100" />
+              <div>
+                <h2>BRX-100</h2>
+                <p>9-axis IMU</p>
+                <strong class="unit-price">₺450</strong
+                ><label
+                  >Quantity
+                  <input id="qty" type="number" min="1" max="99" value="1"
+                /></label>
+              </div>
+            </div>
+            <a class="button primary" href="#delivery">Continue to delivery</a>
+            <button class="subtle" id="remove">Remove item</button>
+          </div>
+          <div id="empty-cart" hidden>
+            <h2>Your cart is empty</h2>
+            <a class="button primary" href="brx-100.html">Explore BRX-100</a>
+          </div>
+        </section>
+        <section data-page="delivery" hidden>
+          <h1>Delivery details</h1>
+          <form id="delivery">
+            <label id="saved-wrap" hidden
+              >Use a saved address<select id="saved"></select></label
+            ><label
+              >Full name<input
+                name="name"
+                type="text"
+                autocomplete="name"
+                required /></label
+            ><label
+              >Email<input
+                name="email"
+                type="email"
+                autocomplete="email"
+                required /></label
+            ><label
+              >Phone<input
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                required
+                pattern="[0-9+\s\(\)\-]{7,20}" /></label
+            ><label
+              >Street address<input
+                name="address"
+                type="text"
+                autocomplete="street-address"
+                required
+            /></label>
+            <div class="pair">
+              <label
+                >Province<input
+                  name="city"
+                  type="text"
+                  autocomplete="address-level1"
+                  required /></label
+              ><label
+                >District<input
+                  name="district"
+                  type="text"
+                  autocomplete="address-level2"
+                  required
+              /></label>
+            </div>
+            <button class="button primary">Continue to payment</button>
+          </form>
+        </section>
+        <section data-page="payment" hidden>
+          <h1>Payment</h1>
+          <h2>Delivery address</h2>
+          <p id="recipient"></p>
+          <a href="#delivery">Edit address</a>
+          <hr />
+          <h2>Payment method</h2>
+          <p>Debit or credit card via iyzico</p>
+          <p>Card payments are not available yet.</p>
+          <button class="button primary" disabled>Pay now</button>
+        </section>
+        <section id="account" data-page="account" hidden>
+          <h1>My account</h1>
+          <div id="guest">
+            <nav class="tabs">
+              <a href="#login">Sign in</a><a href="#register">Create account</a>
+            </nav>
+          </div>
+          <div id="member" hidden>
+            <p id="identity"></p>
+            <div class="tiles">
+              <a href="#orders"
+                ><strong>My orders</strong
+                ><span>Order details and status →</span></a
+              ><a href="#addresses"
+                ><strong>Address book</strong
+                ><span>Manage delivery addresses →</span></a
+              >
+            </div>
+            <button id="logout" class="button quiet">Sign out</button>
+          </div>
+          <a href="#cart">Return to cart</a>
+        </section>
+        <section data-page="login" hidden>
+          <h1>Sign in</h1>
+          <form data-auth="login">
+            <label
+              >Email<input
+                name="email"
+                type="email"
+                autocomplete="username"
+                required /></label
+            ><label
+              >Password (at least 10 characters)<input
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                required
+                minlength="10"
+                maxlength="128" /></label
+            ><button class="button primary">Sign in</button>
+          </form>
+          <a href="#register">Create an account</a>
+        </section>
+        <section data-page="register" hidden>
+          <h1>Create account</h1>
+          <form data-auth="register">
+            <label
+              >Email<input
+                name="email"
+                type="email"
+                autocomplete="username"
+                required /></label
+            ><label
+              >Password (at least 10 characters)<input
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                required
+                minlength="10"
+                maxlength="128" /></label
+            ><button class="button primary">Create account</button>
+          </form>
+          <a href="#login">Sign in instead</a>
+        </section>
+        <section data-page="orders" hidden>
+          <a href="#account">← Account</a>
+          <h1>My orders</h1>
+          <div id="order-list"></div>
+          <a class="button quiet" href="brx-100.html">Browse products</a>
+        </section>
+        <section data-page="addresses" hidden>
+          <a href="#account">← Account</a>
+          <h1>Address book</h1>
+          <div id="address-list"></div>
+          <button id="new-address" class="button quiet">Add address</button>
+          <form id="address-form" hidden>
+            <label
+              >Address label<input
+                name="label"
+                required
+                maxlength="250" /></label
+            ><label
+              >Recipient name<input
+                name="name"
+                required
+                maxlength="250" /></label
+            ><label
+              >Phone<input
+                name="phone"
+                required
+                maxlength="250"
+                type="tel"
+                pattern="[0-9+\s\(\)\-]{7,20}" /></label
+            ><label
+              >Street and building<input
+                name="address"
+                required
+                maxlength="250" /></label
+            ><label
+              >District<input name="district" required maxlength="250" /></label
+            ><label
+              >Province<input name="city" required maxlength="250" /></label
+            ><button class="button primary">Save address</button
+            ><button type="button" class="subtle" id="cancel">Cancel</button>
+          </form>
+        </section>
+        <p id="message" role="status"></p>
+      </div>
+      <aside class="summary">
+        <img
+          class="summary-board"
+          src="../assets/brx-100-angle.jpg"
+          alt=""
+        />
+        <p class="eyebrow">Order summary</p>
+        <h2>BRX-100</h2>
+        <p>450 TL × <span id="units">1</span></p>
+        <hr />
+        <div class="total">
+          <span>Merchandise total</span><strong id="total">450 TL</strong>
+        </div>
+        <p><small>Shipping is excluded from this amount.</small></p>
+      </aside>
+      <aside class="account-art" hidden>
+        <img src="../assets/brx-100-back.jpg" alt="" />
+        <div>
+          <strong>BRX-100</strong>
+          <p>9-axis sensor module</p>
+        </div>
+      </aside>
+    </main>
+  </body>
+</html>
