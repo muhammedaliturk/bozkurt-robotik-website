@@ -120,9 +120,6 @@
 .product-top:empty {
   display: none;
 }
-.product-1 .product-art {
-  background: #f1f5f3;
-}
 .gallery-control,
 .photo-choices a {
   font: inherit;
