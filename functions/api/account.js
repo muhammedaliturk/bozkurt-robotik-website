@@ -52,12 +52,26 @@ export async function onRequest({ request, env }) {
       )
       .bind(session, now)
       .first());
+  async function attempt(scope) {
+    const bucket = await digest(
+      (request.headers.get("CF-Connecting-IP") || "local") +
+        ":" + scope + ":" + Math.floor(now / 600),
+    );
+    const count = await db
+      .prepare(
+        "INSERT INTO attempts(bucket,n,expires) VALUES(?,1,?) ON CONFLICT(bucket) DO UPDATE SET n=n+1 RETURNING n",
+      )
+      .bind(bucket, now + 600)
+      .first();
+    await db.prepare("DELETE FROM attempts WHERE expires<?").bind(now).run();
+    return count.n <= 30;
+  }
   async function dashboard(member) {
     if (!member) return { email: null, addresses: [], orders: [] };
     const [addresses, orders] = await Promise.all([
       db
         .prepare(
-          "SELECT id,label,name,phone,address,city,district FROM addresses WHERE member=? ORDER BY id DESC",
+          "SELECT a.id,a.label,a.name,a.phone,a.address,a.city,a.district,CASE WHEN d.address=a.id THEN 1 ELSE 0 END AS isDefault FROM addresses a LEFT JOIN member_default_addresses d ON d.member=a.member WHERE a.member=? ORDER BY isDefault DESC,a.id DESC",
         )
         .bind(member.id)
         .all(),
@@ -91,16 +105,20 @@ export async function onRequest({ request, env }) {
       "Set-Cookie": "br_shop=; Max-Age=0" + cookie,
     });
   }
-  if (body?.action === "saveAddress" || body?.action === "deleteAddress") {
+  if (body?.action === "saveAddress" || body?.action === "deleteAddress" || body?.action === "defaultAddress") {
     if (!user) return reply({ error: "credentials" }, 401);
     const id = Number(body.id || 0);
     if (!Number.isSafeInteger(id) || id < 0)
       return reply({ error: "invalid" }, 400);
     if (body.action === "deleteAddress") {
-      await db
-        .prepare("DELETE FROM addresses WHERE id=? AND member=?")
-        .bind(id, user.id)
-        .run();
+      await db.batch([
+        db.prepare("DELETE FROM member_default_addresses WHERE member=? AND address=?").bind(user.id, id),
+        db.prepare("DELETE FROM addresses WHERE id=? AND member=?").bind(id, user.id),
+      ]);
+    } else if (body.action === "defaultAddress") {
+      await db.prepare(
+        "INSERT INTO member_default_addresses(member,address) SELECT member,id FROM addresses WHERE id=? AND member=? ON CONFLICT(member) DO UPDATE SET address=excluded.address"
+      ).bind(id, user.id).run();
     } else {
       const values = [
         "label",
@@ -132,6 +150,29 @@ export async function onRequest({ request, env }) {
     }
     return reply(await dashboard(user));
   }
+  if (body?.action === "changePassword") {
+    if (!user) return reply({ error: "credentials" }, 401);
+    const current = body.currentPassword;
+    const next = body.password;
+    if (typeof current !== "string" || typeof next !== "string" ||
+        current.length < 10 || current.length > 128 ||
+        next.length < 10 || next.length > 128 || current === next)
+      return reply({ error: "invalid" }, 400);
+    if (!(await attempt("password:" + user.id))) return reply({ error: "rate" }, 429);
+    const stored = await db.prepare("SELECT salt,hash FROM members WHERE id=?").bind(user.id).first();
+    if (!stored || await passwordHash(current, stored.salt) !== stored.hash)
+      return reply({ error: "credentials" }, 401);
+    const salt = random(16);
+    const hash = await passwordHash(next, salt);
+    const [update] = await db.batch([
+      db.prepare("UPDATE members SET salt=?,hash=? WHERE id=? AND hash=?")
+        .bind(salt, hash, user.id, stored.hash),
+      db.prepare("DELETE FROM sessions WHERE member=? AND token<>? AND EXISTS (SELECT 1 FROM members WHERE id=? AND hash=?)")
+        .bind(user.id, session, user.id, hash),
+    ]);
+    if (!update.meta.changes) return reply({ error: "credentials" }, 401);
+    return reply(await dashboard(user));
+  }
   const email = String(body?.email || "")
     .trim()
     .toLowerCase();
@@ -145,19 +186,7 @@ export async function onRequest({ request, env }) {
     pass.length > 128
   )
     return reply({ error: "invalid" }, 400);
-  const bucket = await digest(
-    (request.headers.get("CF-Connecting-IP") || "local") +
-      ":" +
-      Math.floor(now / 600),
-  );
-  const count = await db
-    .prepare(
-      "INSERT INTO attempts(bucket,n,expires) VALUES(?,1,?) ON CONFLICT(bucket) DO UPDATE SET n=n+1 RETURNING n",
-    )
-    .bind(bucket, now + 600)
-    .first();
-  if (count.n > 30) return reply({ error: "rate" }, 429);
-  await db.prepare("DELETE FROM attempts WHERE expires<?").bind(now).run();
+  if (!(await attempt("login"))) return reply({ error: "rate" }, 429);
   await db.prepare("DELETE FROM sessions WHERE expires<=?").bind(now).run();
   const row = await db
     .prepare("SELECT id,salt,hash FROM members WHERE email=?")

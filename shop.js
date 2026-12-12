@@ -1,3 +1,5 @@
+import { products, money as formatMoney, readCount, saveCount } from "./catalog-data.js";
+const unitKurus = products.find(product => product.id === "brx-100").priceKurus;
 const en = document.documentElement.lang === "en";
 const text = (tr, eng) => (en ? eng : tr);
 const get = (id) => document.getElementById(id);
@@ -102,6 +104,15 @@ function drawAccount() {
         }
       }),
     );
+    if (a.isDefault) {
+      card.append(element("p", text("Varsayılan adres", "Default address")));
+    }
+    else card.append(action(text("Varsayılan yap", "Set as default"), async () => {
+      try {
+        await account({ action: "defaultAddress", id: a.id });
+        get("message").textContent = text("Varsayılan adres güncellendi.", "Default address updated.");
+      } catch (err) { showError(err); }
+    }));
     list.append(card);
     saved.add(new Option(a.label + " · " + a.city, String(a.id)));
   }
@@ -114,6 +125,11 @@ function drawAccount() {
       ),
     );
   get("saved-wrap").hidden = !addresses.length;
+  const defaultAddress = addresses.find(address => address.isDefault);
+  if (defaultAddress && !form.elements.address.value && !form.elements.name.value) {
+    saved.value = String(defaultAddress.id);
+    for (const key of ["name","address","city","district","phone"]) form.elements[key].value = defaultAddress[key];
+  }
   const history = get("order-list");
   history.replaceChildren();
   for (const o of orders) {
@@ -149,12 +165,7 @@ function drawAccount() {
       ),
     );
 }
-const money = (value) =>
-  new Intl.NumberFormat(en ? "en-GB" : "tr-TR", {
-    style: "currency",
-    currency: "TRY",
-    maximumFractionDigits: 0,
-  }).format(value);
+const money = value => formatMoney(Math.round(value * 100));
 get("saved").onchange = (event) => {
   const a = addresses.find((row) => String(row.id) === event.target.value);
   if (a)
@@ -184,15 +195,13 @@ addressForm.onsubmit = async (event) => {
 };
 
 const qty = get("qty");
-const stored = Number(localStorage.getItem("brx-cart-count"));
-let count =
-  Number.isInteger(stored) && stored >= 0 && stored <= 99 ? stored : 0;
+let count = readCount();
 if (new URLSearchParams(location.search).get("add") === "brx-100") {
   count = Math.min(99, count + 1);
   history.replaceState(null, "", location.pathname + "#cart");
 }
 function updateCart() {
-  localStorage.setItem("brx-cart-count", String(count));
+  saveCount(count);
   qty.value = count || 1;
   document.querySelectorAll('[data-cart-count]').forEach(node => node.textContent = count);
   get('fewer').disabled=count<=1;
@@ -200,7 +209,7 @@ function updateCart() {
   get("cart-content").hidden = !count;
   get("empty-cart").hidden = Boolean(count);
   get("units").textContent = count;
-  get("total").textContent = money(450 * count);
+  get("total").textContent = formatMoney(unitKurus * count);
 }
 qty.addEventListener("change", () => {
   if (!qty.value || !qty.checkValidity()) {
@@ -246,21 +255,30 @@ function render() {
   if (
     initialized &&
     !email &&
-    ["orders", "addresses", "account"].includes(page)
+    ["orders", "addresses", "account", "security"].includes(page)
   ) {
     location.replace("#login");
     return;
   }
   document.body.dataset.screen = page;
+  document.querySelector(".auth-intro").hidden = !["login", "register"].includes(page);
+  const rail = document.querySelector(".account-rail");
+  if (rail) {
+    rail.hidden = !email || !["account", "orders", "addresses", "security"].includes(page);
+    rail.querySelectorAll("a").forEach(link => {
+      if (link.hash === "#" + page) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+  }
   document.querySelector(".steps").hidden = !checkout;
   document
     .querySelectorAll(".steps li")
-    .forEach((li, i) =>
-      li.classList.toggle(
-        "current",
-        i === ["cart", "delivery", "payment"].indexOf(page),
-      ),
-    );
+    .forEach((li, i) => {
+      const current = i === ["cart", "delivery", "payment"].indexOf(page);
+      li.classList.toggle("current", current);
+      if (current) li.setAttribute("aria-current", "step");
+      else li.removeAttribute("aria-current");
+    });
   document.querySelector(".summary").hidden = !checkout || !count;
 
   document.title =
@@ -289,8 +307,9 @@ form.addEventListener("submit", (event) => {
 for (const auth of document.querySelectorAll("[data-auth]")) {
   auth.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const button = auth.querySelector("button");
+    const button = auth.querySelector("button[type=submit], button.button");
     button.disabled = true;
+    get("message").textContent = text("İşlem sürüyor…", "Please wait…");
     try {
       await account({
         action: auth.dataset.auth,
@@ -317,6 +336,42 @@ get("logout").addEventListener("click", async () => {
   } catch (error) {
     showError(error);
   }
+});
+get("security-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  const securityForm = event.currentTarget;
+  const button = securityForm.querySelector("[type=submit]");
+  button.disabled = true;
+  try {
+    await account({ action: "changePassword", ...Object.fromEntries(new FormData(securityForm)) });
+    securityForm.reset();
+    get("message").textContent = text("Şifre güncellendi.", "Password updated.");
+  } catch (error) {
+    showError(error);
+  } finally {
+    button.disabled = false;
+  }
+});
+for (const input of document.querySelectorAll("input[type=password]")) {
+  const wrapper = element("span", "", "password-control");
+  input.before(wrapper);
+  wrapper.append(input);
+  const toggle = action(text("Göster", "Show"), () => {
+    const visible = input.type === "password";
+    input.type = visible ? "text" : "password";
+    toggle.setAttribute("aria-pressed", String(visible));
+    toggle.textContent = visible ? text("Gizle", "Hide") : text("Göster", "Show");
+  });
+
+  toggle.setAttribute("aria-pressed", "false");
+  wrapper.append(toggle);
+}
+window.addEventListener("storage", event => {
+  if (event.key !== "brx-cart-count") return;
+  count = readCount();
+  reviewed = false;
+  updateCart();
+  render();
 });
 render();
 account().then(render).catch(showError);

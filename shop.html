@@ -8,40 +8,56 @@
     <link rel="stylesheet" href="design-tokens.css" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="shop.css" />
-    <script defer src="shop.js"></script>
-  <link rel="stylesheet" href="storefront.css?v=2"><script defer src="storefront.js?v=1"></script></head>
+    <script type="module" src="shop.js?v=platform-1"></script>
+  <link rel="stylesheet" href="storefront.css?v=2"><link rel="stylesheet" href="/platform.css"><script src="/platform.js" type="module"></script></head>
   <body>
-    <header class="storebar">
-      <div class="wrap">
-        <a class="brand" href="index.html"
-          ><img
-            src="assets/bozkurt-amblem.webp"
-            width="42"
-            height="46"
-            alt=""
-          /><span>BOZKURT <strong>ROBOTİK</strong></span></a
-        >
-        <nav><a class="utility account-link" href="#account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.3"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg><span>Hesabım</span></a><a class="utility bag-link" href="#cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-1 14H5L4 7Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Sepetim</span><b data-cart-count>0</b></a></nav>
-      </div>
-    </header>
-    <main class="wrap store">
-      <div class="workspace">
-        <a class="backlink" href="index.html#products">← Mağazaya dön</a>
-        <ol class="steps">
+    <header class="site-header premium-header">
+  <div class="premium-nav wrap">
+    <a class="premium-brand" href="/"><img src="/assets/bozkurt-mark-nav.webp" width="38" height="42" alt=""><span>BOZKURT<strong>ROBOTİK</strong></span></a>
+    <nav class="premium-links" aria-label="Ana menü">
+      <details class="product-menu"><summary>Ürünler</summary>
+        <div class="mega-panel">
+          <div><p class="br-kicker">Ürün aileleri</p>
+          <a href="/catalog.html">Tüm ürünler →</a>
+          <a href="/catalog.html?family=imu">IMU ve hareket sensörleri</a>
+          <a href="/catalog.html?family=dc">DC motor kontrolcüleri</a></div>
+          <a class="mega-feature" href="/brx-100.html"><img src="/assets/brx-100-angle-live-thumb.webp" width="120" height="88" alt=""><span><strong>BRX-100</strong><small>9 eksenli IMU</small></span><svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </details>
+      <a href="/#technology">Teknoloji</a>
+      <a href="/#software">Yazılım</a>
+      <a href="/resources.html" >Dokümantasyon</a>
+    <a class="desktop-about" href="/#about">Hakkımızda</a><a class="desktop-about" href="/#contact">İletişim</a>
+    </nav>
+    <div class="premium-tools">
+      <a href="/catalog.html?search=1" data-search-trigger aria-label="Ürün ara" class="tool-icon"><svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg></a>
+      <a href="/shop.html#account" aria-label="Hesabım" class="tool-icon"><svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></a>
+      <a href="/shop.html#cart" data-cart-trigger aria-label="Sepetim" class="tool-icon bag-tool"><svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM9 9V6a3 3 0 0 1 6 0v3"/></svg><b aria-hidden="true" data-cart-count>0</b></a>
+      <a class="lang-tool" href="/en/shop.html" lang="en" hreflang="en" data-language>EN</a>
+      <button class="motion-button tool-icon" type="button" aria-pressed="false" aria-label="Animasyonları durdur"><span class="sr-only"></span><svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+      <details class="mobile-menu"><summary aria-label="Menü"><span aria-hidden="true">☰</span></summary><nav aria-label="Mobil menü">
+        <a href="/catalog.html">Mağaza</a><a href="/#technology">Teknoloji</a><a href="/#software">Yazılım</a><a href="/resources.html">Dokümantasyon</a><a href="/#about">Hakkımızda</a><a href="/#contact">İletişim</a></nav></details>
+    </div>
+  </div>
+</header>
+    <a class="skip-link" href="#main">İçeriğe geç</a><main id="main" class="wrap store">
+      <aside class="account-rail" hidden><p class="br-kicker">Müşteri hesabı</p><nav aria-label="Hesap menüsü"><a href="#account">Genel bakış</a><a href="#orders">Siparişlerim</a><a href="#addresses">Adreslerim</a><a href="#security">Hesap güvenliği</a><a href="mailto:info@bozkurtrobotik.com">Destek</a></nav></aside><aside class="auth-intro" hidden><p class="br-kicker">Bozkurt Robotik mağazası</p><h2>Müşteri hesabı</h2><p>Siparişlerini incele, teslimat adreslerini yönet ve mağazaya kaldığın yerden devam et.</p><img src="/assets/brx-100-back-live.webp" width="900" height="600" alt="BRX-100 kartının arka yüzü"></aside><div class="workspace">
+        <a class="backlink" href="catalog.html">← Mağazaya dön</a>
+        <p id="message" role="status"></p><ol class="steps" aria-label="Ödeme aşamaları">
           <li>Sepet</li>
           <li>Teslimat</li>
-          <li>Ödeme</li>
+          <li>Ödeme</li><li>Sonuç</li>
         </ol>
         <section id="cart" data-page="cart">
           <h1>Sepetim</h1>
-          <div id="cart-content">
+          <div id="cart-content" hidden>
             <div class="item">
-              <img src="assets/brx-100-angle-clean.png" alt="BRX-100" />
+              <img src="assets/brx-100-angle-live.webp" alt="BRX-100" />
               <div>
                 <h2>BRX-100</h2>
                 <p>9 eksenli IMU</p>
-                <strong class="unit-price">₺450</strong
-                ><div class="stepper"><button type="button" id="fewer" aria-label="Adedi azalt">−</button><input aria-label="Adet" id="qty" type="number" min="1" max="99" value="1"><button type="button" id="more" aria-label="Adedi artır">+</button></div>
+                <strong class="unit-price" data-price="brx-100"></strong
+                ><div class="stepper"><button type="button" id="fewer" aria-label="Adedi azalt">−</button><input aria-label="Adet" id="qty" inputmode="numeric" type="number" min="1" max="99" value="1"><button type="button" id="more" aria-label="Adedi artır">+</button></div>
               </div>
             </div>
             <a class="button primary" href="#delivery">Teslimata geç</a>
@@ -52,7 +68,7 @@
             <a class="button primary" href="brx-100.html">BRX-100’ü incele</a>
           </div>
         </section>
-        <section data-page="delivery" hidden>
+        <section id="delivery-screen" data-page="delivery" hidden>
           <h1>Teslimat bilgileri</h1>
           <form id="delivery">
             <label id="saved-wrap" hidden
@@ -101,14 +117,14 @@
             <button class="button primary">Ödemeye devam et</button>
           </form>
         </section>
-        <section data-page="payment" hidden>
+        <section id="payment-screen" data-page="payment" hidden>
           <h1>Ödeme</h1>
           <h2>Teslimat adresi</h2>
           <p id="recipient"></p>
           <a href="#delivery">Adresi düzenle</a>
           <hr />
           <h2>Ödeme yöntemi</h2>
-          <p>iyzico ile banka veya kredi kartı</p>
+
           <p>Kartla ödeme henüz açılmadı.</p>
           <button class="button primary" disabled>Ödeme yap</button>
         </section>
@@ -120,7 +136,7 @@
             </nav>
           </div>
           <div id="member" hidden>
-            <p id="identity"></p>
+            <p class="account-identity" id="identity"></p>
             <div class="tiles">
               <a href="#orders"
                 ><strong>Siparişlerim</strong
@@ -134,7 +150,7 @@
           </div>
           <a href="#cart">Sepete dön</a>
         </section>
-        <section data-page="login" hidden><nav class="auth-tabs"><a href="#login" aria-current="page">Giriş yap</a><a href="#register" >Üye ol</a></nav>
+        <section id="login-screen" data-page="login" hidden><nav class="auth-tabs"><a href="#login" aria-current="page">Giriş yap</a><a href="#register" >Üye ol</a></nav>
           <h1>Giriş yap</h1>
           <form data-auth="login">
             <label
@@ -155,7 +171,7 @@
           </form>
           <a href="#register">Yeni hesap oluştur</a>
         </section>
-        <section data-page="register" hidden><nav class="auth-tabs"><a href="#login" >Giriş yap</a><a href="#register" aria-current="page">Üye ol</a></nav>
+        <section id="register-screen" data-page="register" hidden><nav class="auth-tabs"><a href="#login" >Giriş yap</a><a href="#register" aria-current="page">Üye ol</a></nav>
           <h1>Üye ol</h1>
           <form data-auth="register">
             <label
@@ -176,13 +192,23 @@
           </form>
           <a href="#login">Hesabım var</a>
         </section>
-        <section data-page="orders" hidden>
+        <section id="security" data-page="security" hidden>
+          <h1>Hesap güvenliği</h1>
+          <p>Yeni bir şifre belirlediğinde diğer cihazlardaki oturumlar kapanır.</p>
+          <form id="security-form">
+            <label>Mevcut şifre<input type="password" name="currentPassword" minlength="10" maxlength="128" autocomplete="current-password" required></label>
+            <label>Yeni şifre<input type="password" name="password" minlength="10" maxlength="128" autocomplete="new-password" required></label>
+            <p>En az 10 karakter kullan.</p>
+            <button type="submit" class="button primary">Şifreyi değiştir</button>
+          </form>
+        </section>
+        <section id="orders" data-page="orders" hidden>
           <a href="#account">← Hesabım</a>
           <h1>Siparişlerim</h1>
           <div id="order-list"></div>
           <a class="button quiet" href="brx-100.html">Ürünlere dön</a>
         </section>
-        <section data-page="addresses" hidden>
+        <section id="addresses" data-page="addresses" hidden>
           <a href="#account">← Hesabım</a>
           <h1>Adreslerim</h1>
           <div id="address-list"></div>
@@ -217,20 +243,25 @@
             ><button type="button" class="subtle" id="cancel">Vazgeç</button>
           </form>
         </section>
-        <p id="message" role="status"></p>
+
       </div>
-      <aside class="summary">
-        
+      <aside class="summary" hidden>
+
         <p class="eyebrow">Sipariş özeti</p>
         <h2 class="summary-item">BRX-100</h2>
-        <p>450 TL × <span id="units">1</span></p>
+        <p><span data-price="brx-100"></span> × <span id="units">1</span></p>
         <hr />
         <div class="total">
-          <span>Ürün toplamı</span><strong id="total">450 TL</strong>
+          <span>Ürün toplamı</span><strong id="total"></strong>
         </div>
         <p><small>Kargo bedeli bu tutara dahil değildir.</small></p>
       </aside>
-      
+
     </main>
-  </body>
+  <footer class="premium-footer"><div class="wrap">
+    <div class="footer-grid"><div><a class="premium-brand" href="/"><img src="/assets/bozkurt-mark-nav.webp" width="38" height="42" alt=""><span>BOZKURT<strong>ROBOTİK</strong></span></a><p>Hareket algılama ve gömülü kontrol sistemleri.</p></div>
+    <div><strong>Keşfet</strong><a href="/catalog.html">Mağaza</a><a href="/#technology">Teknoloji</a><a href="/#software">Yazılım</a><a href="/#about">Hakkımızda</a></div>
+    <div><strong>Destek</strong><a href="/resources.html">Dokümantasyon</a><a href="/shop.html#account">Hesabım</a><a href="/shop.html#orders">Siparişlerim</a><a href="/#contact">İletişim</a></div>
+    <div><strong>Bize ulaşın</strong><a href="mailto:info@bozkurtrobotik.com">info@bozkurtrobotik.com</a><a href="tel:+905456142412">+90 545 614 24 12</a></div></div>
+    <div class="footer-base">© Bozkurt Robotik</div></div></footer></body>
 </html>

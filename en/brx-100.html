@@ -24,119 +24,44 @@
     <link rel="stylesheet" href="../design-tokens.css?v=4.0" />
     <link rel="stylesheet" href="../styles.css?v=4.0" /><link rel="stylesheet" href="../commerce.css" />
     <link rel="stylesheet" href="../brx-100.css?v=4.0" />
-  <link rel="stylesheet" href="../storefront.css?v=2"><script defer src="../storefront.js?v=1"></script></head>
+  <link rel="stylesheet" href="../storefront.css?v=2"><link rel="stylesheet" href="/platform.css"><script src="/platform.js" type="module"></script></head>
   <body>
     <a class="skip-link" href="#main">İçeriğe geç</a>
-    <header class="site-header">
-      <div class="header-inner wrap">
-        <a href="index.html#top" class="brand" aria-label="Bozkurt Robotik"
-          ><img
-            src="../assets/bozkurt-amblem.webp"
-            width="52"
-            height="56"
-            alt=""
-          /><span>BOZKURT <strong>ROBOTİK</strong></span></a
-        >
-        <nav class="desktop-nav" aria-label="Main menu">
-          <a href="index.html#products">Products</a
-          ><a href="#specifications">Specifications</a
-          ><a href="#imu-resources">Documentation and drivers</a>
-        </nav>
-        <div class="header-tools">
-          <a class="utility account-link" href="shop.html#account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.3"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg><span>Account</span></a><a class="utility bag-link" href="shop.html#cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-1 14H5L4 7Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Cart</span><b data-cart-count>0</b></a>
-          <button
-            class="motion-button"
-            type="button"
-            aria-label="Pause animations"
-            title="Pause animations"
-            aria-pressed="false"
-          >
-            <svg
-              class="icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M8 5v14M16 5v14" /></svg
-            ><span class="sr-only">Pause animations</span>
-          </button>
-          <div class="language-switch" aria-label="Site language">
-            <a
-              href="../brx-100.html"
-              lang="tr"
-              hreflang="tr"
-              class="lang-link"
-              aria-label="TR — Turkish"
-              >TR</a
-            ><span aria-hidden="true">/</span
-            ><a
-              href="brx-100.html"
-              lang="en"
-              hreflang="en"
-              class="lang-link selected"
-              aria-current="page"
-              aria-label="EN — English"
-              >EN</a
-            >
-          </div>
-          <a class="contact-nav" href="index.html#contact"
-            >Contact<svg
-              class="icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M6 18 18 6M6 6h12v12" /></svg
-          ></a>
-          <button
-            class="menu-toggle"
-            type="button"
-            aria-label="Open menu"
-            aria-controls="mobile-nav"
-            aria-expanded="false"
-          >
-            <svg
-              class="icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M4 8h16M4 16h16" />
-            </svg>
-          </button>
+    <header class="site-header premium-header">
+  <div class="premium-nav wrap">
+    <a class="premium-brand" href="/en/"><img src="/assets/bozkurt-mark-nav.webp" width="38" height="42" alt=""><span>BOZKURT<strong>ROBOTİK</strong></span></a>
+    <nav class="premium-links" aria-label="Main menu">
+      <details class="product-menu"><summary>Products</summary>
+        <div class="mega-panel">
+          <div><p class="br-kicker">Product families</p>
+          <a href="/en/catalog.html">All products →</a>
+          <a href="/en/catalog.html?family=imu">IMUs and motion sensors</a>
+          <a href="/en/catalog.html?family=dc">DC motor controllers</a></div>
+          <a class="mega-feature" href="/en/brx-100.html"><img src="/assets/brx-100-angle-live-thumb.webp" width="120" height="88" alt=""><span><strong>BRX-100</strong><small>9-axis IMU</small></span><svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
         </div>
-      </div>
-      <nav
-        id="mobile-nav"
-        class="mobile-nav"
-        aria-label="Mobile navigation"
-        hidden
-      >
-        <a href="index.html#products">Products</a
-        ><a href="#specifications">Specifications</a
-        ><a href="#imu-resources">Documentation and drivers</a
-        ><a href="index.html#contact">Contact</a>
-      </nav>
-      <div class="reading-progress" aria-hidden="true"></div>
-    </header>
+      </details>
+      <a href="/en/#technology">Technology</a>
+      <a href="/en/#software">Software</a>
+      <a href="/en/resources.html" >Documentation</a>
+    <a class="desktop-about" href="/en/#about">About</a><a class="desktop-about" href="/en/#contact">Contact</a>
+    </nav>
+    <div class="premium-tools">
+      <a href="/en/catalog.html?search=1" data-search-trigger aria-label="Search products" class="tool-icon"><svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg></a>
+      <a href="/en/shop.html#account" aria-label="My account" class="tool-icon"><svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></a>
+      <a href="/en/shop.html#cart" data-cart-trigger aria-label="Cart" class="tool-icon bag-tool"><svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM9 9V6a3 3 0 0 1 6 0v3"/></svg><b aria-hidden="true" data-cart-count>0</b></a>
+      <a class="lang-tool" href="/brx-100.html" lang="tr" hreflang="tr" data-language>TR</a>
+      <button class="motion-button tool-icon" type="button" aria-pressed="false" aria-label="Pause animations"><span class="sr-only"></span><svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+      <details class="mobile-menu"><summary aria-label="Menu"><span aria-hidden="true">☰</span></summary><nav aria-label="Mobile menu">
+        <a href="/en/catalog.html">Store</a><a href="/en/#technology">Technology</a><a href="/en/#software">Software</a><a href="/en/resources.html">Documentation</a><a href="/en/#about">About</a><a href="/en/#contact">Contact</a></nav></details>
+    </div>
+  </div>
+</header>
     <main id="main">
       <section class="brx-hero" id="top" aria-labelledby="product-title">
         <div class="wrap">
           <div class="brx-hero-copy">
             <div class="brx-hero-intro">
-              <a class="brx-back" href="index.html#products">← All products</a>
+              <a class="brx-back" href="catalog.html">← All products</a>
               <h1 id="product-title">BRX-100</h1>
               <p class="brx-lead">9-axis inertial and magnetic sensor module</p>
             </div>
@@ -157,7 +82,7 @@
                 </div>
               </dl>
               <div class="brx-actions">
-                <div class="purchase"><strong>₺450</strong><a class="button primary" href="shop.html?add=brx-100#cart">Add to cart</a></div>
+                <div class="purchase"><strong data-price="brx-100"></strong><label class="buy-quantity">Quantity<input type="number" min="1" max="99" value="1" inputmode="numeric" data-add-quantity></label><a data-add-product="brx-100" class="button primary" href="shop.html?add=brx-100#cart">Add to cart</a></div>
                 <a class="button quiet" href="#specifications"
                   >Specifications</a
                 ><a
@@ -168,7 +93,7 @@
               </div>
             </div>
           </div>
-          <figure class="brx-art"><div class="brx-art-media"><img id="product-photo" src="../assets/brx-100-angle-clean.png" width="2496" height="1664" alt="BRX-100 · Angled view"></div><figcaption class="photo-choices"><a href="../assets/brx-100-angle-clean.png" aria-current="true">Angled view</a> <a href="../assets/brx-100-front-clean.png" aria-current="false">Component side</a> <a href="../assets/brx-100-back-clean.png" aria-current="false">Pin header side</a> </figcaption></figure>
+          <figure class="brx-art"><div class="brx-art-media"><img id="product-photo" fetchpriority="high" src="../assets/brx-100-angle-live.webp" width="2496" height="1664" alt="BRX-100 · Angled view"></div><figcaption class="photo-choices"><a href="../assets/brx-100-angle-clean.png" aria-current="true">Angled view</a> <a href="../assets/brx-100-front-clean.png" aria-current="false">Component side</a> <a href="../assets/brx-100-back-clean.png" aria-current="false">Pin header side</a> </figcaption></figure><nav class="detail-rail" aria-label="Product sections"><a href="#specifications">Specifications</a><a href="/en/resources.html">Documentation</a></nav>
         </div>
       </section>
       <section
@@ -218,7 +143,11 @@
               </dl>
             </div>
           </div>
-          <p class="brx-spec-note">
+          <details class="pinout" id="pinout">
+ <summary>J1 pinout</summary>
+ <table><thead><tr><th scope="col">Pin</th><th scope="col">Signal</th><th scope="col">Function</th></tr></thead><tbody><tr><th scope="row">1</th><td><code>VIN</code></td><td>Power input, 3.3–5 V DC</td></tr><tr><th scope="row">2</th><td><code>GND</code></td><td>Ground reference</td></tr><tr><th scope="row">3</th><td><code>SCL</code></td><td>Serial clock</td></tr><tr><th scope="row">4</th><td><code>SDA</code></td><td>Serial data</td></tr><tr><th scope="row">5</th><td><code>SDO/SA0</code></td><td>Inertial sensor address selection / serial data out</td></tr><tr><th scope="row">6</th><td><code>CS</code></td><td>Inertial sensor chip select</td></tr><tr><th scope="row">7</th><td><code>INT2</code></td><td>Inertial sensor interrupt output</td></tr></tbody></table>
+ <p>Use 3.3 V-compatible logic on signal pins. Use a suitable level shifter with 5 V logic hosts.</p>
+ </details><p class="brx-spec-note">
             The ranges listed are the sensor IC full-scale values. See the
             datasheet for pin assignment, electrical connections and
             integration.
@@ -283,27 +212,19 @@
           </div>
           <div class="resource-library-title" data-reveal><div><h3>BRX-100 libraries</h3></div><p>Use IMU_ZR to read nine axes over I²C, track orientation as a quaternion or Euler angles, and calculate linear acceleration.</p></div>
           <div class="resource-platform-grid">
-            <article class="resource-platform"><div class="resource-platform-top"><span class="resource-platform-name">Arduino IDE</span><span class="resource-version">v0.8.0</span></div><p>For Arduino, Teensy 4.1, ESP8266, ESP32 and Deneyap. After installation, open the Orientation example.</p><span class="resource-status">The Orientation example passed compilation tests for the target boards.</span><a class="resource-download" href="../downloads/IMU_ZR_Arduino_v0.8.0.zip" download="IMU_ZR_Arduino_v0.8.0.zip" aria-label="Arduino IDE v0.8.0 ZIP">Download ZIP ↓</a></article>
-            <article class="resource-platform"><div class="resource-platform-top"><span class="resource-platform-name">STM32CubeIDE</span><span class="resource-version">v0.8.1</span></div><p>Connect the imu_app example to the I²C peripheral configured in CubeMX.</p><span class="resource-status">Compilation tests passed for one target in each of 24 STM32 HAL1 families and with STM32C5 HAL2 headers.</span><a class="resource-download" href="../downloads/IMU_ZR_STM32Cube_v0.8.1.zip" download="IMU_ZR_STM32Cube_v0.8.1.zip" aria-label="STM32CubeIDE v0.8.1 ZIP">Download ZIP ↓</a></article>
+            <article class="resource-platform"><div class="resource-platform-top"><span class="resource-platform-name">Arduino IDE</span><span class="resource-version">v0.8.0</span></div><p>For Arduino, Teensy 4.1, ESP8266, ESP32 and Deneyap. After installation, open the Orientation example.</p><span class="resource-status">The Orientation example passed compilation tests for the target boards.</span><a class="resource-download" href="../downloads/IMU_ZR_Arduino_v0.8.0.zip" download="IMU_ZR_Arduino_v0.8.0.zip">Download ZIP ↓</a></article>
+            <article class="resource-platform"><div class="resource-platform-top"><span class="resource-platform-name">STM32CubeIDE</span><span class="resource-version">v0.8.1</span></div><p>Connect the imu_app example to the I²C peripheral configured in CubeMX.</p><span class="resource-status">Compilation tests passed for one target in each of 24 STM32 HAL1 families and with STM32C5 HAL2 headers.</span><a class="resource-download" href="../downloads/IMU_ZR_STM32Cube_v0.8.1.zip" download="IMU_ZR_STM32Cube_v0.8.1.zip">Download ZIP ↓</a></article>
           </div>
         </div>
       </section>
     </main>
-    <footer>
-      <div class="wrap footer-inner">
-        <div>
-          <strong>BOZKURT ROBOTİK</strong>
-          <p>Intelligent motor control and embedded sensing.</p>
-        </div>
-        <div class="footer-right">
-          <a href="#top">Back to top ↑</a>
-          <p>
-            © <span data-year>2026</span> Bozkurt Robotik. All rights reserved.
-          </p>
-        </div>
-      </div>
-    </footer>
-    <script src="../script.js?v=4.0" defer></script>
-    <script src="../brx-photos.js?v=2" defer></script>
+    <footer class="premium-footer"><div class="wrap">
+    <div class="footer-grid"><div><a class="premium-brand" href="/en/"><img src="/assets/bozkurt-mark-nav.webp" width="38" height="42" alt=""><span>BOZKURT<strong>ROBOTİK</strong></span></a><p>Motion sensing and embedded control systems.</p></div>
+    <div><strong>Explore</strong><a href="/en/catalog.html">Store</a><a href="/en/#technology">Technology</a><a href="/en/#software">Software</a><a href="/en/#about">About</a></div>
+    <div><strong>Support</strong><a href="/en/resources.html">Documentation</a><a href="/en/shop.html#account">My account</a><a href="/en/shop.html#orders">Orders</a><a href="/en/#contact">Contact</a></div>
+    <div><strong>Contact us</strong><a href="mailto:info@bozkurtrobotik.com">info@bozkurtrobotik.com</a><a href="tel:+905456142412">+90 545 614 24 12</a></div></div>
+    <div class="footer-base">© Bozkurt Robotik</div></div></footer>
+    <script src="../script.js?v=4.2" defer></script>
+    <script src="../brx-photos.js?v=3" defer></script>
   </body>
 </html>

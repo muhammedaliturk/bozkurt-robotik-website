@@ -40,113 +40,55 @@
     <link rel="stylesheet" href="../design-tokens.css?v=4.0" />
     <link rel="stylesheet" href="../styles.css?v=4.0" /><link rel="stylesheet" href="../commerce.css" />
     <link rel="stylesheet" href="../home-layout.css?v=4.1" />
-  <link rel="stylesheet" href="../storefront.css?v=2"><script defer src="../storefront.js?v=1"></script></head>
+  <link rel="stylesheet" href="../storefront.css?v=2"><link rel="stylesheet" href="/platform.css"><script src="/platform.js" type="module"></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Bozkurt Robotik","url":"https://bozkurtrobotik.com/","logo":"https://bozkurtrobotik.com/assets/bozkurt-amblem.webp"}</script></head>
   <body>
     <a class="skip-link" href="#main">İçeriğe geç</a>
-    <header class="site-header">
-      <div class="header-inner wrap">
-        <a href="#top" class="brand" aria-label="Bozkurt Robotik"
-          ><img
-            src="../assets/bozkurt-amblem.webp"
-            width="52"
-            height="56"
-            alt=""
-          /><span>BOZKURT <strong>ROBOTİK</strong></span></a
-        >
-        <nav class="desktop-nav" aria-label="Main menu">
-          <a href="#technology">Technology</a><a href="#products">Products</a
-          ><a href="#software">Software</a><a href="#about">About</a>
-        </nav>
-        <div class="header-tools">
-          <a class="utility account-link" href="shop.html#account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.3"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg><span>Account</span></a><a class="utility bag-link" href="shop.html#cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-1 14H5L4 7Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Cart</span><b data-cart-count>0</b></a>
-          <button
-            class="motion-button"
-            type="button"
-            aria-label="Pause animations"
-            title="Pause animations"
-            aria-pressed="false"
-          >
-            <svg
-              class="icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M8 5v14M16 5v14" /></svg
-            ><span class="sr-only">Pause animations</span>
-          </button>
-          <div class="language-switch" aria-label="Site language">
-            <a
-              href="../index.html"
-              lang="tr"
-              hreflang="tr"
-              class="lang-link"
-              aria-label="TR — Turkish"
-              >TR</a
-            ><span aria-hidden="true">/</span
-            ><a
-              href="index.html"
-              lang="en"
-              hreflang="en"
-              class="lang-link selected"
-              aria-current="page"
-              aria-label="EN — English"
-              >EN</a
-            >
-          </div>
-          <a class="contact-nav" href="#contact"
-            >Contact<svg
-              class="icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M6 18 18 6M6 6h12v12" /></svg
-          ></a>
-          <button
-            class="menu-toggle"
-            type="button"
-            aria-label="Open menu"
-            aria-controls="mobile-nav"
-            aria-expanded="false"
-          >
-            <svg
-              class="icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M4 8h16M4 16h16" />
-            </svg>
-          </button>
+    <header class="site-header premium-header">
+  <div class="premium-nav wrap">
+    <a class="premium-brand" href="/en/"><img src="/assets/bozkurt-mark-nav.webp" width="38" height="42" alt=""><span>BOZKURT<strong>ROBOTİK</strong></span></a>
+    <nav class="premium-links" aria-label="Main menu">
+      <details class="product-menu"><summary>Products</summary>
+        <div class="mega-panel">
+          <div><p class="br-kicker">Product families</p>
+          <a href="/en/catalog.html">All products →</a>
+          <a href="/en/catalog.html?family=imu">IMUs and motion sensors</a>
+          <a href="/en/catalog.html?family=dc">DC motor controllers</a></div>
+          <a class="mega-feature" href="/en/brx-100.html"><img src="/assets/brx-100-angle-live-thumb.webp" width="120" height="88" alt=""><span><strong>BRX-100</strong><small>9-axis IMU</small></span><svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
         </div>
-      </div>
-      <nav
-        id="mobile-nav"
-        class="mobile-nav"
-        aria-label="Mobile navigation"
-        hidden
-      >
-        <a href="#technology">Technology</a><a href="#products">Products</a
-        ><a href="#software">Software</a><a href="#about">About</a
-        ><a href="#contact">Contact</a>
-      </nav>
-      <div class="reading-progress" aria-hidden="true"></div>
-    </header>
+      </details>
+      <a href="/en/#technology">Technology</a>
+      <a href="/en/#software">Software</a>
+      <a href="/en/resources.html" >Documentation</a>
+    <a class="desktop-about" href="/en/#about">About</a><a class="desktop-about" href="/en/#contact">Contact</a>
+    </nav>
+    <div class="premium-tools">
+      <a href="/en/catalog.html?search=1" data-search-trigger aria-label="Search products" class="tool-icon"><svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg></a>
+      <a href="/en/shop.html#account" aria-label="My account" class="tool-icon"><svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></a>
+      <a href="/en/shop.html#cart" data-cart-trigger aria-label="Cart" class="tool-icon bag-tool"><svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM9 9V6a3 3 0 0 1 6 0v3"/></svg><b aria-hidden="true" data-cart-count>0</b></a>
+      <a class="lang-tool" href="/" lang="tr" hreflang="tr" data-language>TR</a>
+      <button class="motion-button tool-icon" type="button" aria-pressed="false" aria-label="Pause animations"><span class="sr-only"></span><svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+      <details class="mobile-menu"><summary aria-label="Menu"><span aria-hidden="true">☰</span></summary><nav aria-label="Mobile menu">
+        <a href="/en/catalog.html">Store</a><a href="/en/#technology">Technology</a><a href="/en/#software">Software</a><a href="/en/resources.html">Documentation</a><a href="/en/#about">About</a><a href="/en/#contact">Contact</a></nav></details>
+    </div>
+  </div>
+</header>
     <main id="main">
-      <section class="market-hero" id="top"><div class="wrap showcase"><div class="offer"><p class="eyebrow">Inertial sensor module</p><h1>BRX-100</h1><h2>9-axis IMU</h2><p>A compact sensor board for acceleration, angular velocity and magnetic field measurements.</p><strong class="offer-price">₺450</strong><div class="offer-actions"><a class="button primary" href="shop.html?add=brx-100#cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-1 14H5L4 7Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Add to cart</a><a href="brx-100.html">Product details →</a></div></div><a class="product-stage" href="brx-100.html" aria-label="BRX-100"><img src="../assets/brx-100-angle-clean.png" alt="BRX-100"><span>BRX-100 <i>/</i> IMU</span></a></div></section>
+      <section class="precision-hero" id="top" aria-labelledby="precision-title">
+    <div class="wrap precision-layout">
+      <div class="precision-copy"><p class="br-kicker">Motion sensors / 9 axes</p>
+      <h1 id="precision-title">BRX-100</h1><p class="precision-lead">Measure motion in nine axes.</p>
+      <p class="precision-detail">Acceleration, angular velocity and magnetic field sensing in one compact module.</p>
+      <div class="precision-actions"><a class="button primary" href="/en/brx-100.html">Explore BRX-100 <svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="button quiet" href="/en/shop.html?add=brx-100#cart" data-add-product="brx-100">Add to cart</a></div>
+      <a class="spec-entry" href="/en/brx-100.html#specifications">Technical specifications ↗</a></div>
+      <figure class="precision-stage" data-product-stage>
+       <div class="stage-grid" aria-hidden="true"></div><div class="stage-frame" aria-hidden="true"></div>
+       <div class="stage-light" aria-hidden="true"></div>
+       <img src="/assets/brx-100-angle-live.webp" fetchpriority="high" width="900" height="600" alt="Photograph of the BRX-100 module">
+       <figcaption><span>BRX-100</span><span>Angled view</span></figcaption>
+      </figure>
+    </div>
+    <div class="wrap precision-specs"><div><strong>9</strong><span>Sensing axes</span></div><div><strong>I²C</strong><span>Interface</span></div><div><strong>3.3–5 V DC</strong><span>VIN</span></div><div><strong>11.75 × 18.75 mm</strong><span>Board size</span></div></div>
+  </section>
       <section
         class="portfolio section"
         id="products"
@@ -154,7 +96,7 @@
       >
         <div class="wrap">
           <div class="section-heading">
-            <h2 id="products-title">Products</h2>
+            <h2 id="products-title">Product families</h2><a class="button quiet" href="/en/catalog.html">Browse store →</a>
             <p>Motor control and motion sensing.</p>
           </div>
           <div class="product-grid">
@@ -183,12 +125,12 @@
                       ><span class="imu-float"
                         ><picture>
                           <source
-                            srcset="../assets/brx-100-angle-clean.png"
+                            srcset="../assets/brx-100-angle-live.webp"
                             type="image/png"
                           />
                           <img
                             class="imu-board"
-                            src="../assets/brx-100-angle-clean.png"
+                            src="../assets/brx-100-angle-live.webp"
                             alt=""
                             width="510"
                             height="775"
@@ -212,7 +154,7 @@
                   <h3 id="brx-100-title">BRX-100 · 9-axis IMU</h3>
                   <p>Acceleration, angular rate and magnetic sensing.</p>
                   <span class="text-link retail-link"
-                    ><strong>₺450</strong><span>View product</span><svg
+                    ><strong data-price="brx-100"></strong><span>View product</span><svg
                       class="icon"
                       viewBox="0 0 24 24"
                       fill="none"
@@ -469,64 +411,16 @@
             </li>
           </ol>
         </div>
-      <details class="wrap tech-demo"><summary>Interactive motor control demo</summary><div class="hero-scene" data-scene>
-            <div class="scene-top">
-              <span class="micro">CONTROL BEHIND THE MOTION</span
-              ><span class="scene-counter">BR / 01</span>
-            </div>
-            <div class="orbital-stage">
-              <canvas id="motion-canvas" aria-hidden="true"></canvas>
-              <div class="orbital-fallback" aria-hidden="true"></div>
-              <div class="scene-emblem" aria-hidden="true">
-                <img
-                  src="../assets/bozkurt-amblem.webp"
-                  width="94"
-                  height="102"
-                  alt=""
-                />
-              </div>
-              <div class="orbit-label label-one"><i></i>01 / Sense</div>
-              <div class="orbit-label label-two"><i></i>02 / Identify</div>
-              <div class="orbit-label label-three"><i></i>03 / Control</div>
-            </div>
-            <div class="scene-console">
-              <div>
-                <span>Example setpoint</span
-                ><strong id="mode-value">45°</strong>
-              </div>
-              <div
-                class="mode-selector"
-                role="group"
-                aria-label="Visual control mode"
-              >
-                <button
-                  type="button"
-                  class="mode-button active"
-                  data-mode="0"
-                  aria-pressed="true"
-                >
-                  Position</button
-                ><button
-                  type="button"
-                  class="mode-button"
-                  data-mode="1"
-                  aria-pressed="false"
-                >
-                  Velocity</button
-                ><button
-                  type="button"
-                  class="mode-button"
-                  data-mode="2"
-                  aria-pressed="false"
-                >
-                  Current
-                </button>
-              </div>
-            </div>
-            <p class="concept-caption">
-              Interactive working-principle illustration
-            </p>
-          </div></details></section>
+      <details class="wrap tech-demo"><summary>Interactive motor control demo</summary>
+  <div class="control-lab" data-control-lab>
+   <div class="lab-controls"><p class="br-kicker">Motor control simulation</p>
+   <label>Control mode<select data-mode-select><option value="position">Position</option><option value="speed">Speed</option><option value="current">Current</option></select></label>
+   <label>Setpoint <output data-reference-value>45°</output><input data-reference type="range" min="-180" max="180" value="45" step="1"></label>
+   <div class="lab-motor" aria-hidden="true"><i></i></div><p>Command → controller → motor → feedback</p></div>
+   <div class="lab-plot"><div class="lab-key"><span>Setpoint</span><span>Model response</span></div>
+   <svg viewBox="0 0 640 245" role="img" aria-label="Setpoint and model response over time"><path class="lab-grid" d="M0 20H640M0 70H640M0 120H640M0 170H640M0 220H640M0 20V220M160 20V220M320 20V220M480 20V220M639 20V220"/><path data-reference-path/><path data-response-path/></svg>
+   <div class="lab-time"><span>0 s</span><span>3 s</span></div><p>Illustrative second-order model. Data is generated by simulation.</p></div>
+  </div></details></section>
       <section
         class="software section"
         id="software"
@@ -877,7 +771,7 @@
               </summary>
               <p>
                 The first DC motor controller prototype is complete; revisions
-                and validation continue. The BRX-100 is priced at 450 TL, while the advanced IMU remains in R&D.
+                and validation continue. The BRX-100 is listed in the store, while the advanced IMU remains in R&D.
                 Contact us for current availability.
               </p>
             </details>
@@ -963,20 +857,12 @@
         </div>
       </section>
     </main>
-    <footer>
-      <div class="wrap footer-inner">
-        <div>
-          <strong>BOZKURT ROBOTİK</strong>
-          <p>Intelligent motor control and embedded sensing.</p>
-        </div>
-        <div class="footer-right">
-          <a href="#top">Back to top ↑</a>
-          <p>
-            © <span data-year>2026</span> Bozkurt Robotik. All rights reserved.
-          </p>
-        </div>
-      </div>
-    </footer>
+    <footer class="premium-footer"><div class="wrap">
+    <div class="footer-grid"><div><a class="premium-brand" href="/en/"><img src="/assets/bozkurt-mark-nav.webp" width="38" height="42" alt=""><span>BOZKURT<strong>ROBOTİK</strong></span></a><p>Motion sensing and embedded control systems.</p></div>
+    <div><strong>Explore</strong><a href="/en/catalog.html">Store</a><a href="/en/#technology">Technology</a><a href="/en/#software">Software</a><a href="/en/#about">About</a></div>
+    <div><strong>Support</strong><a href="/en/resources.html">Documentation</a><a href="/en/shop.html#account">My account</a><a href="/en/shop.html#orders">Orders</a><a href="/en/#contact">Contact</a></div>
+    <div><strong>Contact us</strong><a href="mailto:info@bozkurtrobotik.com">info@bozkurtrobotik.com</a><a href="tel:+905456142412">+90 545 614 24 12</a></div></div>
+    <div class="footer-base">© Bozkurt Robotik</div></div></footer>
     <dialog class="product-dialog" aria-labelledby="dialog-title">
       <div class="dialog-inner">
         <button type="button" class="dialog-close" aria-label="Close">
@@ -1016,6 +902,6 @@
         ></a>
       </div>
     </dialog>
-    <script src="../script.js?v=4.0" defer></script>
+    <script src="../script.js?v=4.2" defer></script>
   </body>
 </html>

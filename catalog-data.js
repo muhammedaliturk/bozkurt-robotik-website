@@ -1,0 +1,45 @@
+export const products = [
+  {
+    id: "brx-100", family: "imu", axes: 9, priceKurus: 45000,
+    name: { tr: "BRX-100", en: "BRX-100" },
+    description: { tr: "İvme, açısal hız ve manyetik alan ölçümü için 9 eksenli IMU.", en: "9-axis IMU for acceleration, angular velocity and magnetic field measurements." },
+    image: "/assets/brx-100-angle-live.webp", path: "brx-100.html",
+    terms: "IMU LSM6DSOXTR MMC5603NJ I2C I²C 3.3 5 VIN",
+  },
+  {
+    id: "dc-controller", family: "dc",
+    name: { tr: "Akıllı DC Motor Kontrolcü", en: "Smart DC Motor Controller" },
+    description: { tr: "Motor karakterizasyonu, konum, hız ve akım kontrolü.", en: "Motor characterization, position, speed and current control." },
+    image: "/assets/motor-controller-render-v36.webp", path: "#technology",
+    terms: "DC encoder enkoder PID PI",
+  },
+  {
+    id: "advanced-imu", family: "imu", axes: 9,
+    name: { tr: "Gelişmiş IMU", en: "Advanced IMU" },
+    description: { tr: "Hareket kestirimi ve robotik araştırmaları için geliştirilen sensör platformu.", en: "Sensor platform in development for motion estimation and robotics research." },
+    path: "#products", terms: "ICM-42688 MMC5983MA IMU",
+  },
+];
+export const families = {
+  imu: { tr: "IMU ve hareket sensörleri", en: "IMUs and motion sensors" },
+  dc: { tr: "DC motor kontrolcüleri", en: "DC motor controllers" },
+};
+export const language = document.documentElement.lang === "en" ? "en" : "tr";
+export const tr = (turkish, english) => language === "en" ? english : turkish;
+export const local = path => (language === "en" ? "/en/" : "/") + path;
+export const money = kurus => new Intl.NumberFormat(tr("tr-TR", "en-GB"), {
+  style: "currency", currency: "TRY", maximumFractionDigits: kurus % 100 ? 2 : 0,
+}).format(kurus / 100);
+
+const cartKey = "brx-cart-count";
+export const readCount = () => {
+  try {
+    const count = Number(localStorage.getItem(cartKey));
+    return Number.isInteger(count) && count >= 0 && count <= 99 ? count : 0;
+  } catch { return 0; }
+};
+export function saveCount(count) {
+  try { localStorage.setItem(cartKey, String(count)); } catch { return false; }
+  window.dispatchEvent(new Event("brx-cart-change"));
+  return true;
+}

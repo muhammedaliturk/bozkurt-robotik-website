@@ -31,7 +31,7 @@
       ],
       productStates: [
         "Prototip / doğrulama",
-        "450 TL",
+        "Mağazada",
         "Ar-Ge aşamasında",
       ],
       productDescriptions: [
@@ -82,7 +82,7 @@
       ],
       productStates: [
         "Prototype / validation",
-        "450 TL",
+        "In the store",
         "Research & development",
       ],
       productDescriptions: [
@@ -195,7 +195,7 @@
         <span class="imu-shadow" aria-hidden="true"></span>
         <span class="imu-tilt"><span class="imu-float"><picture>
           <source srcset="${prefix}assets/brx-100-angle-clean.png" type="image/png">
-          <img class="imu-board" src="${prefix}assets/brx-100-angle-clean.png" alt="" width="510" height="775" loading="lazy" decoding="async">
+          <img class="imu-board" src="${prefix}assets/brx-100-angle-live.webp" alt="" width="900" height="600" loading="lazy" decoding="async">
         </picture></span></span>
         <span class="imu-spark imu-spark-1" aria-hidden="true"></span>
         <span class="imu-spark imu-spark-2" aria-hidden="true"></span>`;
