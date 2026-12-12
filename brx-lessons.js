@@ -3,10 +3,8 @@ const video = section.querySelector('video');
 const title = section.querySelector('.lesson-current');
 const links = [...section.querySelectorAll('li a')];
 const formats = [...section.querySelectorAll('[data-format]')];
-const transcript = section.querySelector('.lesson-text');
 
 const listPosition = section.querySelector('.lesson-list h3 span');
-const captions = JSON.parse(section.querySelector('script[type="application/json"]').textContent);
 let current = 0;
 let mode = 'main';
 
@@ -30,12 +28,6 @@ function updateLesson(index, shouldPlay) {
   if (video.src !== link.href) video.src = link.href;
   start.hidden = shouldPlay;
   start.style.backgroundImage = 'url("' + video.poster + '")';
-  syncCaption();
-  transcript.replaceChildren(...captions[index][mode].map(line => {
-    const para = document.createElement('p');
-    para.textContent = line;
-    return para;
-  }));
   if (shouldPlay) {
     video.play().catch(() => { /* Browser controls remain available if playback is blocked. */ });
     if (window.matchMedia('(max-width:880px)').matches) section.querySelector('.lesson-screen').scrollIntoView({block:'start'});
@@ -61,16 +53,4 @@ start.addEventListener('click', () => {
 });
 video.addEventListener('playing', () => { start.hidden = true; });
 video.addEventListener('error', () => { start.hidden = true; });
-const screenCaption = section.querySelector('.lesson-caption');
-function syncCaption() {
-  const cues = captions[current][mode + 'Cues'];
-  let cue = cues[0][1];
-  for (const [start,text] of cues) {
-    if (start > video.currentTime) break;
-    cue = text;
-  }
-  if (screenCaption.textContent !== cue) screenCaption.textContent = cue;
-}
-video.addEventListener('timeupdate', syncCaption);
 updateLesson(0, false);
-section.querySelector('details').hidden = false;
