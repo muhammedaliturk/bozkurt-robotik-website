@@ -30,20 +30,29 @@
 </header><main id="main" class="platform-page">
  <section class="page-band"><div class="wrap"><p class="br-kicker">Developer resources</p><h1>Documentation</h1><p>Datasheets, connection details and integration packages.</p></div></section>
  <section class="wrap docs-shell"><div><h2>BRX-100</h2><p>9-axis sensor module</p><a class="button quiet" href="/en/brx-100.html#specifications">Specifications and pinout ↗</a> <a class="button quiet" href="/en/brx-100.html#videos">Video tutorials ↗</a></div>
- <div class="docs-items"><article class="resource-platform"><div class="resource-platform-top"><strong>Datasheet</strong><span>Rev C</span></div><p>PDF · Türkçe / English</p><a href="/docs/BRX-100_Datasheet_RevC.pdf">Open PDF ↗</a></article><article class="resource-platform"><div class="resource-platform-top"><span class="resource-platform-name">Arduino IDE</span><span class="resource-version">v0.8.0</span></div><p>For Arduino, Teensy 4.1, ESP8266, ESP32 and Deneyap. After installation, open the Orientation example.</p><span class="resource-status">The Orientation example passed compilation tests for the target boards.</span><a class="resource-download" href="/downloads/IMU_ZR_Arduino_v0.8.0.zip" download="IMU_ZR_Arduino_v0.8.0.zip">Download ZIP ↓</a></article><article class="resource-platform"><div class="resource-platform-top"><span class="resource-platform-name">STM32CubeIDE</span><span class="resource-version">v0.8.1</span></div><p>Connect the imu_app example to the I²C peripheral configured in CubeMX.</p><span class="resource-status">Compilation tests passed for one target in each of 24 STM32 HAL1 families and with STM32C5 HAL2 headers.</span><a class="resource-download" href="/downloads/IMU_ZR_STM32Cube_v0.8.1.zip" download="IMU_ZR_STM32Cube_v0.8.1.zip">Download ZIP ↓</a></article></div></section><section class="wrap doc-example">
-    <h2>Arduino Orientation example</h2>
-    <p>Open the Orientation example in Arduino IDE. These lines start the sensor in balanced measurement mode. The complete example is in the Arduino ZIP package.</p>
+ <div class="docs-items"><article class="resource-platform"><div class="resource-platform-top"><strong>Datasheet</strong><span>Rev C</span></div><p>PDF · Türkçe / English</p><a href="/docs/BRX-100_Datasheet_RevC.pdf">Open PDF ↗</a></article><article class="resource-platform"><div class="resource-platform-top"><span class="resource-platform-name">Arduino IDE</span><span class="resource-version">v0.12.0</span></div><p>For Arduino, Teensy 4.1, ESP8266, ESP32 and Deneyap. Start with the StableOrientation example.</p><span class="resource-status">All 25 examples compiled for Uno and Mega. StableOrientation was tested on Mega.</span><a class="resource-download" href="/downloads/BRX-100_Arduino_v0.12.0.zip" download="BRX-100_Arduino_v0.12.0.zip">Download ZIP ↓</a></article><article class="resource-platform"><div class="resource-platform-top"><span class="resource-platform-name">STM32CubeIDE</span><span class="resource-version">v0.12.0</span></div><p>Use the StableOrientation example with the I²C peripheral you configured in CubeMX.</p><span class="resource-status">All 11 examples compiled for one target in each of 24 STM32 HAL1 families.</span><a class="resource-download" href="/downloads/BRX-100_STM32Cube_v0.12.0.zip" download="BRX-100_STM32Cube_v0.12.0.zip">Download ZIP ↓</a></article></div></section><section class="wrap doc-example">
+    <h2>Reading yaw with Arduino</h2>
+    <p>Keep the module still for the first few seconds. Open Serial Monitor at 115200 baud to see yaw in degrees. The full StableOrientation example also shows rejected magnetic readings.</p>
     <div class="code-panel"><div><span>Arduino · C++</span><button type="button" data-copy-code>Copy</button></div>
-<pre tabindex="0"><code>#include &lt;IMU_ZR_AHRS.h&gt;
+<pre tabindex="0"><code>#include &lt;BRX100.h&gt;
 
-IMU_ZR imu;
-IMU_ZR_AHRS ahrs;
+BRX100 imu;
+BRX100_AHRS ahrs;
+BRX100Stability stability;
 bool started;
 
 void setup() {
   Serial.begin(115200);
-  const auto mode = IMU_ZR::MeasurementMode::Balanced;
-  started = imu.begin9(mode);
+  started = imu.begin9(BRX100::MeasurementMode::Balanced);
+  if (!started) Serial.println(BRX100::errorText(imu.lastError()));
+}
+
+void loop() {
+  BRX100::Sample9 raw;
+  if (!started || !imu.read9(raw)) return;
+  const auto result = stability.process(raw);
+  if (!ahrs.update(result.motion, result.magnetic())) return;
+  if (stability.biasReady()) Serial.println(ahrs.output().euler.yaw, 2);
 }</code></pre></div></section></main><footer class="premium-footer"><div class="wrap">
     <div class="footer-grid"><div><a class="premium-brand" href="/en/"><img src="/assets/bozkurt-mark-nav.webp" width="38" height="42" alt=""><span>BOZKURT<strong>ROBOTİK</strong></span></a><p>Motion sensing and embedded control systems.</p></div>
     <div><strong>Explore</strong><a href="/en/catalog.html">Store</a><a href="/en/#technology">Technology</a><a href="/en/#software">Software</a><a href="/en/#about">About</a></div>
