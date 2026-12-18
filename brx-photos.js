@@ -155,3 +155,56 @@ document.addEventListener("visibilitychange", schedule);
 reduced.addEventListener("change", schedule);
 new MutationObserver(schedule).observe(document.body,{attributes:true,attributeFilter:["class"]});
 schedule();
+
+
+// CSS screen Y points down. Positive board rotations use the right-hand rule.
+const model = document.querySelector("#axis-model");
+const board = model.closest("figure");
+const caption = board.querySelector("figcaption");
+const hint = caption.textContent;
+const rotations = {
+  X: ["rotateX(-48deg)", tr("+Roll · Pin sırası size yaklaşır.", "+Roll · The header moves toward you.")],
+  Y: ["rotateY(48deg)", tr("+Pitch · Sol kenar size yaklaşır.", "+Pitch · The left edge moves toward you.")],
+  Z: ["rotateZ(-38deg)", tr("+Yaw · Saat yönünün tersine.", "+Yaw · Counterclockwise.")]
+};
+let turn;
+function resetTurn() {
+  turn?.cancel();
+  turn = null;
+  model.style.transform = "";
+  delete board.dataset.turn;
+  document.querySelector(".axis-row.active")?.classList.remove("active");
+  caption.textContent = hint;
+}
+for (const control of document.querySelectorAll("button[data-turn]")) {
+  control.onclick = () => {
+    const axis = control.dataset.turn;
+    const stop = board.dataset.turn === axis;
+    resetTurn();
+    if (stop) return;
+    const [rotation, label] = rotations[axis];
+    board.dataset.turn = axis;
+    control.closest(".axis-row").classList.add("active");
+    caption.textContent = label;
+    const fit = axis === "Z" ? "scale(.59)" : "scale(.90)";
+    const pose = fit + " " + rotation;
+    if (isReduced()) { model.style.transform = pose; return; }
+    const ease = "cubic-bezier(.4,0,.2,1)";
+    turn = model.animate([
+      {transform:"scale(1)", offset:0,easing:ease},
+      {transform:fit,offset:.14,easing:ease},
+      {transform:pose,offset:.49},
+      {transform:pose,offset:.72,easing:ease},
+      {transform:fit,offset:.9,easing:ease},
+      {transform:"scale(1)",offset:1}
+    ],{duration:3400});
+    turn.onfinish = event => { if (event.target === turn) resetTurn(); };
+  };
+}
+reduced.addEventListener("change",resetTurn);
+new MutationObserver(()=>{if(isReduced() && turn)resetTurn()}).observe(document.body,{attributes:true,attributeFilter:["class"]});
+
+for (const label of board.querySelectorAll("svg text:not(.vin-tag)")) {
+  const axis = label.textContent[1];
+  label.addEventListener("click", () => document.querySelector('button[data-turn="' + axis + '"]').click());
+}

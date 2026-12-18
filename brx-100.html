@@ -23,7 +23,7 @@
     <link rel="icon" href="assets/favicon.png" type="image/png" />
     <link rel="stylesheet" href="design-tokens.css?v=4.3" />
     <link rel="stylesheet" href="styles.css?v=4.3" /><link rel="stylesheet" href="commerce.css?v=4.3" />
-    <link rel="stylesheet" href="brx-100.css?v=4.4" />
+    <link rel="stylesheet" href="brx-100.css?v=4.5" />
   <link rel="stylesheet" href="storefront.css?v=4.3"><link rel="stylesheet" href="/platform.css?v=4.3"><script src="/platform.js?v=4.3" type="module"></script><link rel="stylesheet" href="/brx-lessons.css?v=4.3"><script type="module" src="/brx-lessons.js?v=2"></script><meta property="og:title" content="BRX-100 9 eksenli IMU | Bozkurt Robotik"><meta property="og:description" content="BRX-100 ile ivme, açısal hız ve manyetik alanı ölçün. 9 eksenli IMU için I²C ve SPI bağlantılarını inceleyin, Arduino ve STM32Cube kütüphanelerini indirin."><meta property="og:image" content="https://bozkurtrobotik.com/assets/brx-100-angle-live.webp"><meta property="og:url" content="https://bozkurtrobotik.com/brx-100"><meta property="og:type" content="product"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "BRX-100", "sku": "BRX-100", "image": "https://bozkurtrobotik.com/assets/brx-100-angle-live.webp", "description": "BRX-100 ile ivme, açısal hız ve manyetik alanı ölçün. 9 eksenli IMU için I²C ve SPI bağlantılarını inceleyin, Arduino ve STM32Cube kütüphanelerini indirin.", "brand": {"@type": "Brand", "name": "Bozkurt Robotik"}, "url": "https://bozkurtrobotik.com/brx-100"}</script><link rel="alternate" hreflang="x-default" href="https://bozkurtrobotik.com/brx-100"><meta name="twitter:card" content="summary_large_image"></head>
   <body>
 <a class="skip-link" href="#main">İçeriğe geç</a>
@@ -175,30 +175,32 @@
     <p class="br-kicker">BRX-100 &nbsp; / &nbsp; LSM6DSOXTR</p>
     <h2 id="axes-heading">Eksenler ve dönüşler</h2>
     <p>Kartı bileşenler size bakacak şekilde tutun. Yedi pin üstte, kare VIN pedi sağ üstte olsun.</p>
-    <dl><div class="axis-row axis-X"><dt><b>+X</b> Roll</dt><dd>Sağa, VIN tarafına</dd></div><div class="axis-row axis-Y"><dt><b>+Y</b> Pitch</dt><dd>Yukarı, pin sırasına</dd></div><div class="axis-row axis-Z"><dt><b>+Z</b> Yaw</dt><dd>Karttan dışarı, size doğru</dd></div></dl>
+    <dl><div class="axis-row axis-X"><dt><button type="button" data-turn="X" aria-controls="axis-model"><b>+X</b> Roll</button></dt><dd>Sağa, VIN tarafına</dd></div><div class="axis-row axis-Y"><dt><button type="button" data-turn="Y" aria-controls="axis-model"><b>+Y</b> Pitch</button></dt><dd>Yukarı, pin sırasına</dd></div><div class="axis-row axis-Z"><dt><button type="button" data-turn="Z" aria-controls="axis-model"><b>+Z</b> Yaw</button></dt><dd>Karttan dışarı, size doğru</dd></div></dl>
     <details><summary>Pozitif dönüş yönleri</summary>
     <p>Pozitif roll hareketinde pin sırasının bulunduğu kenar size yaklaşır.</p><p>Pozitif pitch hareketinde sol kenar size yaklaşır, VIN tarafı uzaklaşır.</p><p>Pozitif yaw hareketinde kart, bileşen yüzünden bakıldığında saat yönünün tersine döner.</p></details>
     <small>Dönüş adları BRX-100 kütüphanesinin yönelim çıktısını esas alır. Ham manyetometre verileri MMC5603NJ’nin kendi eksenlerindedir.</small>
    </div>
    <figure class="axis-board">
+    <div class="axis-stage">
+    <div id="axis-model" aria-hidden="true"><img src="/assets/brx-100-front-live.webp" width="600" height="400" alt=""></div>
     <svg viewBox="0 0 600 405" role="img" aria-labelledby="frame-title">
      <title id="frame-title">BRX-100 bileşen yüzü. X sağa, Y yukarı, Z gözlemciye doğru.</title>
-     <image href="/assets/brx-100-front-live.webp" width="600" height="400"/>
+     
      <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
       <path stroke="#b92d29" d="M58 354H514l-12-7m12 7-12 7"/>
       <path stroke="#00736a" d="M58 354V67l-7 12m7-12 7 12"/>
       <circle cx="58" cy="354" r="15" fill="#f0f5f8" stroke="#125bb4"/>
       <circle cx="58" cy="354" r="5" fill="#125bb4"/>
-      <path stroke="#446076" stroke-width="1.5" d="M467 83V48H436"/>
+      <path class="vin-tag" stroke="#446076" stroke-width="1.5" d="M467 83V48H436"/>
      </g>
      <g font-size="23" font-weight="700">
       <text x="425" y="387" fill="#b92d29">+X · Roll</text>
       <text x="41" y="52" fill="#00736a">+Y · Pitch</text>
       <text x="41" y="390" fill="#125bb4">+Z · Yaw</text>
-      <text x="428" y="54" fill="#31495e" text-anchor="end" font-size="19">J1-1 · VIN</text>
+      <text class="vin-tag" x="428" y="54" fill="#31495e" text-anchor="end" font-size="19">J1-1 · VIN</text>
      </g>
-    </svg>
-    <figcaption>Bileşen yüzü · ⊙ size doğru</figcaption>
+    </svg></div>
+    <figcaption aria-live="polite">Pozitif dönüşü görmek için Roll, Pitch veya Yaw seçin.</figcaption>
    </figure>
   </div>
  </section>
@@ -301,6 +303,6 @@
     <div><strong>Bize ulaşın</strong><a href="mailto:info@bozkurtrobotik.com">info@bozkurtrobotik.com</a><a href="tel:+905456142412">+90 545 614 24 12</a></div></div>
     <div class="footer-base">© 2026 Bozkurt Robotik · <a href="/privacy">Gizlilik, KVKK ve sipariş talepleri</a></div></div></footer>
     <script src="script.js?v=4.2" defer></script>
-    <script src="brx-photos.js?v=4.4" defer></script>
+    <script src="brx-photos.js?v=4.5" defer></script>
   </body>
 </html>
