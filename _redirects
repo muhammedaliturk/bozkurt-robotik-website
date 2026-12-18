@@ -1,4 +1,4 @@
-/docs/BR-IMU-M1_Datasheet_Bilingual_RevB.pdf /docs/BRX-100_Datasheet_RevC.pdf 301
+/docs/BR-IMU-M1_Datasheet_Bilingual_RevB.pdf /docs/BRX-100_Datasheet_RevD.pdf 301
 /assets/brx-100-assembled.png /assets/brx-100-angle-clean.png 301
 /assets/brx-100-assembled.webp /assets/brx-100-angle-clean.png 301
 /assets/brx-100-exploded.png /assets/brx-100-angle-clean.png 301
@@ -15,3 +15,4 @@
 /downloads/IMU_ZR_STM32_ArduinoCore_Preview_v0.1.zip /resources 301
 /downloads/IMU_ZR_STM32_HAL_Preview_v0.1.zip /resources 301
 /downloads/IMU_ZR_Teensy_ArduinoCore_Preview_v0.1.zip /resources 301
+/docs/BRX-100_Datasheet_RevC.pdf /docs/BRX-100_Datasheet_RevD.pdf 301
