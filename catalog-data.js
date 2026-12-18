@@ -10,7 +10,7 @@ export const products = [
     id: "dc-controller", family: "dc",
     name: { tr: "Akıllı DC Motor Kontrolcü", en: "Smart DC Motor Controller" },
     description: { tr: "Motor karakterizasyonu, konum, hız ve akım kontrolü.", en: "Motor characterization, position, speed and current control." },
-    image: "/assets/motor-controller-render-v36.webp", path: "#technology",
+    image: "/assets/motor-controller-studio.webp", path: "#technology",
     terms: "DC encoder enkoder PID PI",
   },
   {

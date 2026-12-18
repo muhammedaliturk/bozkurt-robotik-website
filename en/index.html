@@ -40,7 +40,7 @@
     <link rel="stylesheet" href="../design-tokens.css?v=4.3" />
     <link rel="stylesheet" href="../styles.css?v=4.3" /><link rel="stylesheet" href="../commerce.css?v=4.3" />
     <link rel="stylesheet" href="../home-layout.css?v=4.3" />
-  <link rel="stylesheet" href="../storefront.css?v=4.3"><link rel="stylesheet" href="/platform.css?v=4.3"><script src="/platform.js?v=4.3" type="module"></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Bozkurt Robotik","url":"https://bozkurtrobotik.com/","logo":"https://bozkurtrobotik.com/assets/bozkurt-amblem.webp"}</script><meta name="twitter:card" content="summary_large_image"></head>
+  <link rel="stylesheet" href="../storefront.css?v=4.3"><link rel="stylesheet" href="/platform.css?v=4.3"><script src="/platform.js?v=4.3" type="module"></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Bozkurt Robotik","url":"https://bozkurtrobotik.com/","logo":"https://bozkurtrobotik.com/assets/bozkurt-amblem.webp"}</script><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/motion.css?v=5.0"><script src="/motion.js?v=5.0" type="module"></script></head>
   <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -64,10 +64,8 @@
     </nav>
     <div class="premium-tools">
       <a href="/en/catalog?search=1" data-search-trigger aria-label="Search products" class="tool-icon"><svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg></a>
-      <a href="/en/shop#account" aria-label="My account" class="tool-icon"><svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></a>
-      <a href="/en/shop#cart" data-cart-trigger aria-label="Cart" class="tool-icon bag-tool"><svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM9 9V6a3 3 0 0 1 6 0v3"/></svg><b aria-hidden="true" data-cart-count>0</b></a>
+      <a href="/en/shop" aria-label="Order & Inquiry" title="Order & Inquiry" class="tool-icon bag-tool"><svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM9 9V6a3 3 0 0 1 6 0v3"/></svg></a>
       <a class="lang-tool" href="/" lang="tr" hreflang="tr" data-language>TR</a>
-      <button class="motion-button tool-icon" type="button" aria-pressed="false" aria-label="Pause animations"><span class="sr-only"></span><svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
       <details class="mobile-menu"><summary aria-label="Menu"><span aria-hidden="true">☰</span></summary><nav aria-label="Mobile menu">
         <a href="/en/catalog">Store</a><a href="/en/#technology">Technology</a><a href="/en/#software">Software</a><a href="/en/resources">Documentation</a><a href="/en/#about">About</a><a href="/en/#contact">Contact</a></nav></details>
     </div>
@@ -79,18 +77,27 @@
       <div class="precision-copy"><p class="br-kicker">Motion sensors / 9 axes</p>
       <h1 id="precision-title">BRX-100</h1><p class="precision-lead">Measure motion in nine axes.</p>
       <p class="precision-detail">Acceleration, angular velocity and magnetic field sensing in one compact module.</p>
-      <div class="precision-actions"><a class="button primary" href="/en/brx-100">Explore BRX-100 <svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="button quiet" href="/en/shop?add=brx-100#cart" data-add-product="brx-100">Add to cart</a></div>
+      <div class="hero-value-strip">
+        <span class="hero-price-pill"><span class="live-dot" aria-hidden="true"></span><strong>₺450</strong> · In stock</span>
+        <span class="hero-sdk-pill">Arduino &amp; STM32 library included</span>
+      </div>
+      <div class="precision-actions"><a class="button primary" href="/en/brx-100">Explore BRX-100 <svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="button quiet" href="/en/shop">Order &amp; Inquiry</a></div>
       <a class="spec-entry" href="/en/brx-100#specifications">Technical specifications ↗</a></div>
       <figure class="precision-stage" data-product-stage>
        <div class="stage-grid" aria-hidden="true"></div><div class="stage-frame" aria-hidden="true"></div>
        <div class="stage-light" aria-hidden="true"></div>
        <img src="/assets/brx-100-angle-live.webp" fetchpriority="high" width="900" height="600" alt="Photograph of the BRX-100 module">
+      <div class="stage-telemetry" aria-hidden="true">
+        <span>±16g · ±2000°/s · ±30G</span>
+        <span>I²C · SPI</span>
+        <span>11.75 × 18.75 mm</span>
+      </div>
        <figcaption><span>BRX-100</span><span>Angled view</span></figcaption>
       </figure>
     </div>
     <div class="wrap precision-specs"><div><strong>9</strong><span>Sensing axes</span></div><div><strong>I²C / SPI</strong><span>Interface</span></div><div><strong>3.3–5 V DC</strong><span>VIN</span></div><div><strong>11.75 × 18.75 mm</strong><span>Board size</span></div></div>
   </section>
-      <section
+      <section data-anim
         class="portfolio section"
         id="products"
         aria-labelledby="products-title"
@@ -189,7 +196,7 @@
                   <div
                     class="motor-product-visual"
                     role="img"
-                    aria-label="3D design render of the Bozkurt Robotik intelligent DC motor controller PCB"
+                    aria-label="Bozkurt Robotik smart DC motor controller board"
                   >
                     <span class="motor-product-glow" aria-hidden="true"></span>
                     <span
@@ -208,15 +215,18 @@
                       ><span class="motor-product-float"
                         ><picture>
                           <source
-                            srcset="../assets/motor-controller-render-v36.webp"
+                            srcset="../assets/motor-controller-studio.webp"
                             type="image/webp"
+                          />
+                          <source
+                            srcset="../assets/motor-controller-studio.png"
+                            type="image/png"
                           />
                           <img
                             class="motor-board"
-                            src="../assets/motor-controller-render-v36.webp"
+                            src="../assets/motor-controller-studio.png"
                             alt=""
-                            width="403"
-                            height="503"
+                            width="766" height="861"
                             fetchpriority="low"
                             decoding="async"
                           /> </picture></span
@@ -231,7 +241,7 @@
                     ></span>
                     <span class="motor-product-scan" aria-hidden="true"></span>
                   </div>
-                  <span class="art-caption">Controller PCB rendering</span>
+                  <span class="art-caption">Controller board</span>
                 </div>
                 <div class="product-copy">
                   <span class="technical-code"
@@ -370,7 +380,106 @@
           </div>
         </div>
       </section>
-      <section
+      
+      <section class="home-quickstart" aria-labelledby="home-qs-title" data-anim>
+        <div class="wrap home-quickstart-grid">
+          <div>
+            <p class="br-kicker">Developer experience / v0.12.0</p>
+            <h2 id="home-qs-title">Read 9-axis orientation in minutes</h2>
+            <p style="color:var(--muted);line-height:1.65;margin:12px 0 0">The bundled <code>BRX100</code> library for Arduino and STM32Cube provides I²C, SPI, gyroscope bias stabilization, and 9-axis AHRS fusion in a single clean API.</p>
+            <div class="home-quickstart-badges">
+              <span class="tech-pill">Arduino IDE</span>
+              <span class="tech-pill">STM32Cube HAL</span>
+              <span class="tech-pill emerald">I²C &amp; SPI</span>
+              <span class="tech-pill red">Bilingual Docs</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px">
+              <a class="button primary" href="/en/brx-100#pinout">Pinout &amp; specs →</a>
+              <a class="button quiet" href="/en/resources">Download libraries</a>
+            </div>
+          </div>
+          <div class="br-code-tabs" data-code-tabs>
+  <div class="br-code-bar">
+    <div class="br-tab-list" role="tablist" aria-label="Quick start code examples">
+      <button type="button" class="br-tab-btn" role="tab" aria-selected="true" aria-controls="home-en-i2c">Arduino · I²C</button>
+      <button type="button" class="br-tab-btn" role="tab" aria-selected="false" aria-controls="home-en-spi">Arduino · SPI</button>
+      <button type="button" class="br-tab-btn" role="tab" aria-selected="false" aria-controls="home-en-stm">STM32Cube</button>
+    </div>
+    <button type="button" class="br-copy-btn" data-copy-active>Copy</button>
+  </div>
+  <div id="home-en-i2c" role="tabpanel">
+<pre tabindex="0"><code>// I2C 9-axis orientation with gyro bias stabilization
+#include &lt;BRX100.h&gt;
+
+BRX100 imu;
+BRX100AHRS ahrs;
+BRX100Stability stability;
+
+void setup() {
+  Serial.begin(115200);
+  imu.begin9(BRX100::MeasurementMode::Balanced);
+}
+
+void loop() {
+  BRX100::Sample9 raw;
+  if (!imu.read9(raw)) return;
+  auto res = stability.process(raw);
+  if (ahrs.update(res.motion, res.magnetic()) &amp;&amp; stability.biasReady()) {
+    auto e = ahrs.output().euler;
+    Serial.print(e.roll, 1); Serial.print(", ");
+    Serial.print(e.pitch, 1); Serial.print(", ");
+    Serial.println(e.yaw, 1);
+  }
+}</code></pre>
+  </div>
+  <div id="home-en-spi" role="tabpanel" hidden>
+<pre tabindex="0"><code>// High-speed SPI orientation (CS = pin 10)
+#include &lt;SPI.h&gt;
+#include &lt;BRX100SPI.h&gt;
+
+BRX100SPI bus(10); // CS = D10
+BRX100 imu;
+BRX100AHRS ahrs;
+
+void setup() {
+  Serial.begin(115200);
+  SPI.begin();
+  imu.beginSPI(bus, BRX100::MeasurementMode::Fast);
+}
+
+void loop() {
+  BRX100::Sample6 s;
+  if (imu.read6(s) &amp;&amp; ahrs.update(s)) {
+    Serial.println(ahrs.output().euler.yaw, 2);
+  }
+}</code></pre>
+  </div>
+  <div id="home-en-stm" role="tabpanel" hidden>
+<pre tabindex="0"><code>// STM32Cube HAL I2C orientation loop
+#include "BRX100_Cube.hpp"
+
+brx100::CubeI2C imu(hi2c1);
+BRX100AHRS ahrs;
+BRX100Stability stability;
+
+void app_init(void) {
+  imu.begin9(BRX100::MeasurementMode::Balanced);
+}
+
+void app_tick(void) {
+  BRX100::Sample9 raw;
+  if (!imu.read9(raw)) return;
+  auto res = stability.process(raw);
+  if (ahrs.update(res.motion, res.magnetic()) &amp;&amp; stability.biasReady()) {
+    float yaw_deg = ahrs.output().euler.yaw;
+    (void)yaw_deg;
+  }
+}</code></pre>
+  </div>
+</div>
+        </div>
+      </section>
+      <section data-anim
         class="technology section"
         id="technology"
         aria-labelledby="technology-title"
@@ -422,7 +531,7 @@
    <svg viewBox="0 0 640 245" role="img" aria-label="Setpoint and model response over time"><path class="lab-grid" d="M0 20H640M0 70H640M0 120H640M0 170H640M0 220H640M0 20V220M160 20V220M320 20V220M480 20V220M639 20V220"/><path data-reference-path/><path data-response-path/></svg>
    <div class="lab-time"><span>0 s</span><span>3 s</span></div><p>Illustrative second-order model. Data is generated by simulation.</p></div>
   </div></details></section>
-      <section
+      <section data-anim
         class="software section"
         id="software"
         aria-labelledby="software-title"
@@ -724,7 +833,7 @@
           </div>
         </div>
       </section>
-      <section class="about section" id="about">
+      <section data-anim class="about section" id="about">
         <div class="wrap">
           <div class="about-grid">
             <div class="about-brand" data-reveal>
@@ -793,7 +902,7 @@
           </div>
         </div>
       </section>
-      <section class="contact section" id="contact">
+      <section data-anim class="contact section" id="contact">
         <div class="wrap contact-grid">
           <div data-reveal>
             <p class="eyebrow">LET'S DEVELOP TOGETHER</p>
@@ -861,7 +970,7 @@
     <footer class="premium-footer"><div class="wrap">
     <div class="footer-grid"><div><a class="premium-brand" href="/en/"><img src="/assets/bozkurt-mark-nav.webp" width="38" height="42" alt=""><span>BOZKURT<strong>ROBOTİK</strong></span></a><p>Motion sensing and embedded control systems.</p></div>
     <div><strong>Explore</strong><a href="/en/catalog">Store</a><a href="/en/#technology">Technology</a><a href="/en/#software">Software</a><a href="/en/#about">About</a></div>
-    <div><strong>Support</strong><a href="/en/resources">Documentation</a><a href="/en/shop#account">My account</a><a href="/en/shop#orders">Orders</a><a href="/en/#contact">Contact</a></div>
+    <div><strong>Support</strong><a href="/en/resources">Documentation</a><a href="/en/shop">Order &amp; Inquiry</a><a href="/en/#contact">Contact</a></div>
     <div><strong>Contact us</strong><a href="mailto:info@bozkurtrobotik.com">info@bozkurtrobotik.com</a><a href="tel:+905456142412">+90 545 614 24 12</a></div></div>
     <div class="footer-base">© 2026 Bozkurt Robotik · <a href="/en/privacy">Privacy and order enquiries</a></div></div></footer>
     <dialog class="product-dialog" aria-labelledby="dialog-title">
@@ -892,17 +1001,3 @@
           >Ask about this product<svg
             class="icon"
             viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M6 18 18 6M6 6h12v12" /></svg
-        ></a>
-      </div>
-    </dialog>
-    <script src="../script.js?v=4.2" defer></script>
-  </body>
-</html>

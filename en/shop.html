@@ -8,8 +8,7 @@
     <link rel="stylesheet" href="../design-tokens.css?v=4.3" />
     <link rel="stylesheet" href="../styles.css?v=4.3" />
     <link rel="stylesheet" href="../shop.css?v=4.3" />
-    <script type="module" src="../shop.js?v=4.3"></script>
-  <link rel="stylesheet" href="../storefront.css?v=4.3"><link rel="stylesheet" href="/platform.css?v=4.3"><script src="/platform.js?v=4.3" type="module"></script><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://bozkurtrobotik.com/en/shop"><meta name="description" content="Manage your cart, enquiries and account."><link rel="alternate" hreflang="tr" href="https://bozkurtrobotik.com/shop"><link rel="alternate" hreflang="en" href="https://bozkurtrobotik.com/en/shop"><link rel="alternate" hreflang="x-default" href="https://bozkurtrobotik.com/shop"><meta name="twitter:card" content="summary_large_image"></head>
+    <link rel="stylesheet" href="../storefront.css?v=4.3"><link rel="stylesheet" href="/platform.css?v=4.3"><script src="/platform.js?v=4.3" type="module"></script><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://bozkurtrobotik.com/en/shop"><meta name="description" content="Manage your cart, enquiries and account."><link rel="alternate" hreflang="tr" href="https://bozkurtrobotik.com/shop"><link rel="alternate" hreflang="en" href="https://bozkurtrobotik.com/en/shop"><link rel="alternate" hreflang="x-default" href="https://bozkurtrobotik.com/shop"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/motion.css?v=5.0"><script src="/motion.js?v=5.0" type="module"></script></head>
   <body>
 <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header premium-header">
@@ -32,238 +31,92 @@
     </nav>
     <div class="premium-tools">
       <a href="/en/catalog?search=1" data-search-trigger aria-label="Search products" class="tool-icon"><svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg></a>
-      <a href="/en/shop#account" aria-label="My account" class="tool-icon"><svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></a>
-      <a href="/en/shop#cart" data-cart-trigger aria-label="Cart" class="tool-icon bag-tool"><svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM9 9V6a3 3 0 0 1 6 0v3"/></svg><b aria-hidden="true" data-cart-count>0</b></a>
+      <a href="/en/shop" aria-label="Order & Inquiry" title="Order & Inquiry" class="tool-icon bag-tool"><svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM9 9V6a3 3 0 0 1 6 0v3"/></svg></a>
       <a class="lang-tool" href="/shop" lang="tr" hreflang="tr" data-language>TR</a>
-      <button class="motion-button tool-icon" type="button" aria-pressed="false" aria-label="Pause animations"><span class="sr-only"></span><svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
       <details class="mobile-menu"><summary aria-label="Menu"><span aria-hidden="true">☰</span></summary><nav aria-label="Mobile menu">
         <a href="/en/catalog">Store</a><a href="/en/#technology">Technology</a><a href="/en/#software">Software</a><a href="/en/resources">Documentation</a><a href="/en/#about">About</a><a href="/en/#contact">Contact</a></nav></details>
     </div>
   </div>
 </header>
-    <main id="main" class="wrap store"><h1 class="sr-only" id="shop-title">Store</h1>
-      <aside class="account-rail" hidden><p class="br-kicker">Customer account</p><nav aria-label="Account navigation"><a href="#account">Overview</a><a href="#orders">Orders</a><a href="#addresses">Addresses</a><a href="#security">Account security</a><a href="mailto:info@bozkurtrobotik.com">Support</a></nav></aside><aside class="auth-intro" hidden><p class="br-kicker">Bozkurt Robotik store</p><h2>Customer account</h2><p>Review your orders, manage delivery addresses and pick up where you left off.</p><img src="/assets/brx-100-back-live.webp" width="900" height="600" alt="Back of the BRX-100 board"></aside><div class="workspace">
-        <a class="backlink" href="catalog">← Back to store</a>
-        <p id="message" role="status"></p><ol class="steps" hidden aria-label="Checkout steps">
-          <li>Cart</li>
-          <li>Delivery</li>
-          <li>Payment</li><li>Result</li>
-        </ol>
-        <section id="cart" data-page="cart">
-          <h2 class="screen-title">Shopping cart</h2>
-          <div id="cart-content" hidden>
-            <div class="item">
-              <img src="../assets/brx-100-angle-live.webp" alt="BRX-100" />
-              <div>
-                <h2>BRX-100</h2>
-                <p>9-axis IMU</p>
-                <strong class="unit-price" data-price="brx-100"></strong
-                ><div class="stepper"><button type="button" id="fewer" aria-label="Decrease quantity">−</button><input aria-label="Quantity" id="qty" inputmode="numeric" type="number" min="1" max="99" value="1"><button type="button" id="more" aria-label="Increase quantity">+</button></div>
-              </div>
-            </div>
-            <div class="order-request"><strong>Order enquiry by email</strong><p>Card payments are disabled. Send the email draft to ask about pricing and delivery. This does not place an order.</p><a class="button primary" id="request-order" href="mailto:info@bozkurtrobotik.com">Open email draft</a><p>info@bozkurtrobotik.com</p></div>
-            <button class="subtle" id="remove">Remove item</button>
-          </div>
-          <div id="empty-cart" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-1 14H5L4 7Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-            <h2>Your cart is empty</h2>
-            <a class="button primary" href="brx-100">Explore BRX-100</a>
-          </div>
-        </section>
-        <section id="delivery-screen" data-page="delivery" hidden>
-          <h2 class="screen-title">Delivery details</h2>
-          <form id="delivery">
-            <label id="saved-wrap" hidden
-              >Use a saved address<select id="saved"></select></label
-            ><label
-              >Full name<input
-                name="name"
-                type="text"
-                autocomplete="name"
-                required /></label
-            ><label
-              >Email<input
-                name="email"
-                type="email"
-                autocomplete="email"
-                required /></label
-            ><label
-              >Phone<input
-                name="phone"
-                type="tel"
-                autocomplete="tel"
-                required
-                pattern="[0-9+\s\(\)\-]{7,20}" /></label
-            ><label
-              >Street address<input
-                name="address"
-                type="text"
-                autocomplete="street-address"
-                required
-            /></label>
-            <div class="pair">
-              <label
-                >Province<input
-                  name="city"
-                  type="text"
-                  autocomplete="address-level1"
-                  required /></label
-              ><label
-                >District<input
-                  name="district"
-                  type="text"
-                  autocomplete="address-level2"
-                  required
-              /></label>
-            </div>
-            <button class="button primary">Continue to payment</button>
-          </form>
-        </section>
-        <section id="payment-screen" data-page="payment" hidden>
-          <h2 class="screen-title">Payment</h2>
-          <h2>Delivery address</h2>
-          <p id="recipient"></p>
-          <a href="#delivery">Edit address</a>
-          <hr />
-          <h2>Payment method</h2>
-          <p>Debit or credit card</p>
-          <p>Card payments are not available yet.</p>
-          <button class="button primary" disabled>Pay now</button>
-        </section>
-        <section id="account" data-page="account" hidden>
-          <h2 class="screen-title">My account</h2>
-          <div id="guest">
-            <nav class="tabs">
-              <a href="#login">Sign in</a><a href="#register">Create account</a>
-            </nav>
-          </div>
-          <div id="member" hidden>
-            <p class="account-identity" id="identity"></p>
-            <div class="tiles">
-              <a href="#orders"
-                ><strong>My orders</strong
-                ><span>Order details and status →</span></a
-              ><a href="#addresses"
-                ><strong>Address book</strong
-                ><span>Manage delivery addresses →</span></a
-              >
-            </div>
-            <button id="logout" class="button quiet">Sign out</button>
-          </div>
-          <a href="#cart">Return to cart</a>
-        </section>
-        <section id="login" data-page="login" hidden><nav class="auth-tabs"><a href="#login" aria-current="page">Sign in</a><a href="#register" >Register</a></nav>
-          <h2 class="screen-title">Sign in</h2>
-          <form data-auth="login"><small><a href="/en/privacy">Privacy and order enquiries</a></small>
-            <label
-              >Email<input
-                name="email"
-                type="email"
-                autocomplete="username"
-                required /></label
-            ><label
-              >Password<input
-                name="password"
-                type="password"
-                autocomplete="current-password"
-                required
-                minlength="10"
-                maxlength="128" /></label
-            ><button class="button primary">Sign in</button>
-          </form>
-          <a href="#register">Create an account</a>
-        </section>
-        <section id="register" data-page="register" hidden><nav class="auth-tabs"><a href="#login" >Sign in</a><a href="#register" aria-current="page">Register</a></nav>
-          <h2 class="screen-title">Create account</h2>
-          <form data-auth="register"><small><a href="/en/privacy">Privacy and order enquiries</a></small>
-            <label
-              >Email<input
-                name="email"
-                type="email"
-                autocomplete="username"
-                required /></label
-            ><label
-              >Password (at least 10 characters)<input
-                name="password"
-                type="password"
-                autocomplete="new-password"
-                required
-                minlength="10"
-                maxlength="128" /></label
-            ><button class="button primary">Create account</button>
-          </form>
-          <a href="#login">Sign in instead</a>
-        </section>
-        <section id="security" data-page="security" hidden>
-          <h2 class="screen-title">Account security</h2>
-          <p>Setting a new password signs out your other devices.</p>
-          <form id="security-form">
-            <label>Current password<input type="password" name="currentPassword" minlength="10" maxlength="128" autocomplete="current-password" required></label>
-            <label>New password<input type="password" name="password" minlength="10" maxlength="128" autocomplete="new-password" required></label>
-            <p>Use at least 10 characters.</p>
-            <button type="submit" class="button primary">Change password</button>
-          </form>
-        </section>
-        <section id="orders" data-page="orders" hidden>
-          <a href="#account">← Account</a>
-          <h2 class="screen-title">My orders</h2>
-          <div id="order-list"></div>
-          <a class="button quiet" href="brx-100">Browse products</a>
-        </section>
-        <section id="addresses" data-page="addresses" hidden>
-          <a href="#account">← Account</a>
-          <h2 class="screen-title">Address book</h2>
-          <div id="address-list"></div>
-          <button id="new-address" class="button quiet">Add address</button>
-          <form id="address-form" hidden><small><a href="/en/privacy">Privacy and order enquiries</a></small>
-            <label
-              >Address label<input
-                name="label"
-                required
-                maxlength="250" /></label
-            ><label
-              >Recipient name<input
-                name="name"
-                required
-                maxlength="250" /></label
-            ><label
-              >Phone<input
-                name="phone"
-                required
-                maxlength="250"
-                type="tel"
-                pattern="[0-9+\s\(\)\-]{7,20}" /></label
-            ><label
-              >Street and building<input
-                name="address"
-                required
-                maxlength="250" /></label
-            ><label
-              >District<input name="district" required maxlength="250" /></label
-            ><label
-              >Province<input name="city" required maxlength="250" /></label
-            ><button class="button primary">Save address</button
-            ><button type="button" class="subtle" id="cancel">Cancel</button>
-          </form>
-        </section>
+    <main id="main" class="platform-page">
+  <section class="page-band">
+    <div class="wrap">
+      <p class="br-kicker"><span class="live-dot amber" aria-hidden="true"></span>Direct Order & Inquiry</p>
+      <h1>Order BRX-100</h1>
+      <p>Select your quantity and reach out directly by phone or email for availability and delivery.</p>
+    </div>
+  </section>
 
+  <section class="wrap direct-order-shell" data-direct-order>
+    <div class="direct-order-banner" role="status">
+      <span style="font-size:1.25rem;line-height:1" aria-hidden="true">ℹ</span>
+      <div>
+        <strong>Online card checkout is currently closed</strong>
+        <span>We currently process BRX-100 orders directly via phone or email. Prepare your order summary below and send it with one tap.</span>
       </div>
-      <aside class="summary" hidden>
+    </div>
 
-        <p class="eyebrow">Order summary</p>
-        <h2 class="summary-item">BRX-100</h2>
-        <p><span data-price="brx-100"></span> × <span id="units">1</span></p>
-        <hr />
-        <div class="total">
-          <span>Merchandise total</span><strong id="total"></strong>
+    <div class="direct-order-grid">
+      <div class="direct-order-card" data-anim>
+        <div class="direct-order-product">
+          <img src="/assets/brx-100-angle-live.webp" width="96" height="72" alt="BRX-100">
+          <div>
+            <span class="tech-pill emerald" style="margin-bottom:6px"><span class="live-dot" aria-hidden="true"></span>In stock</span>
+            <h2 style="margin:0;font-size:1.35rem">BRX-100 · 9-Axis IMU</h2>
+            <p style="margin:4px 0 0;color:var(--muted);font-size:0.9rem">Unit price: <strong class="mono" style="color:var(--ink)">₺450</strong></p>
+          </div>
         </div>
-        <p><small>Shipping is excluded from this amount.</small></p>
-      </aside>
 
-    </main>
+        <div class="order-qty-row">
+          <label for="order-qty" style="font-weight:600">Quantity</label>
+          <div class="order-stepper">
+            <button type="button" id="order-dec" aria-label="Decrease quantity">−</button>
+            <input type="number" id="order-qty" min="1" max="99" value="1" inputmode="numeric">
+            <button type="button" id="order-inc" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+
+        <div class="order-fields">
+          <label>
+            Name / Organization (optional)
+            <input type="text" id="order-name" placeholder="e.g. Robotics Lab" autocomplete="name">
+          </label>
+          <label>
+            City (optional)
+            <input type="text" id="order-city" placeholder="e.g. Istanbul">
+          </label>
+          <label>
+            Notes (optional)
+            <textarea id="order-note" rows="2" placeholder="Invoice or delivery note..."></textarea>
+          </label>
+        </div>
+
+        <div class="order-total-box">
+          <span style="font-weight:600;color:var(--muted)">Estimated total</span>
+          <strong id="order-total" class="order-total-val">₺450</strong>
+        </div>
+      </div>
+
+      <div class="direct-order-card" data-anim>
+        <p class="br-kicker" style="margin-bottom:6px">Contact Channels</p>
+        <h2 style="margin:0 0 12px;font-size:1.3rem">Send your order inquiry</h2>
+        <p style="margin:0 0 18px;color:var(--muted);line-height:1.6;font-size:0.92rem">Call us directly, open a pre-filled email, or copy the order summary below to share from any app.</p>
+
+        <div class="order-channel-list">
+          <a class="button primary" href="tel:+905456142412">Call +90 545 614 24 12</a>
+          <a class="button cyan-accent" id="order-mailto" href="mailto:info@bozkurtrobotik.com">Send via email (info@bozkurtrobotik.com)</a>
+          <button type="button" class="button quiet" id="order-copy">Copy order summary</button>
+        </div>
+
+        <div class="order-preview-box" id="order-preview" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+</main>
   <footer class="premium-footer"><div class="wrap">
     <div class="footer-grid"><div><a class="premium-brand" href="/en/"><img src="/assets/bozkurt-mark-nav.webp" width="38" height="42" alt=""><span>BOZKURT<strong>ROBOTİK</strong></span></a><p>Motion sensing and embedded control systems.</p></div>
     <div><strong>Explore</strong><a href="/en/catalog">Store</a><a href="/en/#technology">Technology</a><a href="/en/#software">Software</a><a href="/en/#about">About</a></div>
-    <div><strong>Support</strong><a href="/en/resources">Documentation</a><a href="/en/shop#account">My account</a><a href="/en/shop#orders">Orders</a><a href="/en/#contact">Contact</a></div>
+    <div><strong>Support</strong><a href="/en/resources">Documentation</a><a href="/en/shop">Order &amp; Inquiry</a><a href="/en/#contact">Contact</a></div>
     <div><strong>Contact us</strong><a href="mailto:info@bozkurtrobotik.com">info@bozkurtrobotik.com</a><a href="tel:+905456142412">+90 545 614 24 12</a></div></div>
     <div class="footer-base">© 2026 Bozkurt Robotik · <a href="/en/privacy">Privacy and order enquiries</a></div></div></footer></body>
 </html>
