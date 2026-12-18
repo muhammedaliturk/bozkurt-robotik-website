@@ -1,3 +1,8 @@
+// Cloudflare Workers Web Crypto extension. Both inputs are fixed-length PBKDF2 hex strings.
+function equalHash(a, b) {
+  const encoder = new TextEncoder();
+  return a.length === b.length && crypto.subtle.timingSafeEqual(encoder.encode(a), encoder.encode(b));
+}
 const hex = (bytes) =>
   Array.from(bytes, (n) => n.toString(16).padStart(2, "0")).join("");
 const random = (size) => hex(crypto.getRandomValues(new Uint8Array(size)));
@@ -35,7 +40,7 @@ export async function onRequest({ request, env }) {
   const reply = (body, status = 200, headers = {}) =>
     Response.json(body, {
       status,
-      headers: { "Cache-Control": "no-store", ...headers },
+      headers: { "Cache-Control": "no-store", "Strict-Transport-Security": "max-age=31536000", "X-Content-Type-Options": "nosniff", ...headers },
     });
   const db = env.SHOP_DB;
   if (!db) return reply({ error: "unavailable" }, 503);
@@ -160,7 +165,7 @@ export async function onRequest({ request, env }) {
       return reply({ error: "invalid" }, 400);
     if (!(await attempt("password:" + user.id))) return reply({ error: "rate" }, 429);
     const stored = await db.prepare("SELECT salt,hash FROM members WHERE id=?").bind(user.id).first();
-    if (!stored || await passwordHash(current, stored.salt) !== stored.hash)
+    if (!stored || !equalHash(await passwordHash(current, stored.salt), stored.hash))
       return reply({ error: "credentials" }, 401);
     const salt = random(16);
     const hash = await passwordHash(next, salt);
@@ -202,9 +207,9 @@ export async function onRequest({ request, env }) {
       )
       .bind(email, salt, hash)
       .first();
-    if (!inserted) return reply({ error: "exists" }, 409);
+    if (!inserted) return reply({ error: "invalid" }, 400);
     id = inserted.id;
-  } else if (!row || hash !== row.hash)
+  } else if (!row || !equalHash(hash, row.hash))
     return reply({ error: "credentials" }, 401);
   const next = random(32);
   await db

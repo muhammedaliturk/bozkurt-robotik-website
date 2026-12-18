@@ -982,10 +982,12 @@ body.dialog-open {
   color: var(--muted);
 }
 .motion-ready [data-reveal] {
-  opacity: 0;
-  transition: opacity var(--duration-reveal);
+  opacity: 1;
+  translate: 0 8px;
+  transition: translate var(--duration-reveal);
 }
 .motion-ready [data-reveal].is-visible {
+  translate: none;
   opacity: 1;
 }
 body.motion-paused *,

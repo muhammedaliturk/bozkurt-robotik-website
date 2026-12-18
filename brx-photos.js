@@ -37,7 +37,7 @@ const close = button(tr("Kapat", "Close"), "button quiet");
 close.autofocus = true;
 const enlarged = document.createElement("img");
 actions.append(previous, next, zoom, close);
-dialog.append(enlarged, actions);
+dialog.append(actions);
 document.body.append(dialog);
 
 const isReduced = () => reduced.matches || document.body.classList.contains("motion-paused");
@@ -63,6 +63,8 @@ async function show(at, animate = true, automatic = false) {
   const direction = at < index ? -1 : 1;
   const changed = index !== nextIndex;
   index = nextIndex;
+  // Use a front-view reference link instead of projecting front axes onto the reverse photo.
+  gallery.dataset.view = ["angle", "front", "back"][index];
   photo.src = incoming.src;
   photo.alt = "BRX-100 · " + link.textContent.trim();
   if (dialog.open) {
@@ -121,6 +123,7 @@ play.onclick = () => { playing = !playing; schedule(); };
 expand.onclick = () => {
   enlarged.src = links[index].href;
   enlarged.alt = photo.alt;
+  dialog.prepend(enlarged);
   dialog.showModal();
   ++requestId;
   schedule();

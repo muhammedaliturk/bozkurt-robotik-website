@@ -52,3 +52,10 @@
 #videos button.lesson-start:hover::before { background:#a7251e }
 #videos button.lesson-start:focus-visible { outline:3px solid #48c1eb; outline-offset:-4px }
 #videos[data-mode=main] .lesson-screen:has(.lesson-start:not([hidden])) { padding-bottom:78px }
+
+#videos ol {
+ background:linear-gradient(white 45%,transparent) center top / 100% 36px local no-repeat,
+ linear-gradient(transparent,white 55%) center bottom / 100% 36px local no-repeat,
+ linear-gradient(#0d293628,transparent) center top / 100% 12px scroll no-repeat,
+ linear-gradient(transparent,#0d293628) center bottom / 100% 12px scroll no-repeat;
+}

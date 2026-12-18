@@ -1,4 +1,4 @@
-import { products, money as formatMoney, readCount, saveCount } from "./catalog-data.js";
+import { products, money as formatMoney, readCount, saveCount, orderEnquiry } from "./catalog-data.js?v=4.3";
 const unitKurus = products.find(product => product.id === "brx-100").priceKurus;
 const en = document.documentElement.lang === "en";
 const text = (tr, eng) => (en ? eng : tr);
@@ -202,6 +202,7 @@ if (new URLSearchParams(location.search).get("add") === "brx-100") {
 }
 function updateCart() {
   saveCount(count);
+  get("request-order").href = orderEnquiry(count);
   qty.value = count || 1;
   document.querySelectorAll('[data-cart-count]').forEach(node => node.textContent = count);
   get('fewer').disabled=count<=1;
@@ -239,13 +240,9 @@ function render() {
     )
   )
     page = "cart";
-  if (["delivery", "payment"].includes(page) && !count) {
+  if (["delivery", "payment"].includes(page)) {
     location.replace("#cart");
-    qty.reportValidity();
-    return;
-  }
-  if (page === "payment" && !reviewed) {
-    location.replace("#delivery");
+
     return;
   }
   document
@@ -270,7 +267,7 @@ function render() {
       else link.removeAttribute("aria-current");
     });
   }
-  document.querySelector(".steps").hidden = !checkout;
+  document.querySelector(".steps").hidden = true;
   document
     .querySelectorAll(".steps li")
     .forEach((li, i) => {
@@ -281,8 +278,8 @@ function render() {
     });
   document.querySelector(".summary").hidden = !checkout || !count;
 
-  document.title =
-    document.querySelector('[data-page="' + page + '"] h1').textContent +
+  get("shop-title").textContent = document.querySelector('[data-page="' + page + '"] .screen-title').textContent;
+  document.title = get("shop-title").textContent +
     " | Bozkurt Robotik";
   get("message").textContent = "";
   window.scrollTo(0, 0);

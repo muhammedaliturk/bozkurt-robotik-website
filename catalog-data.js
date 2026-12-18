@@ -3,8 +3,8 @@ export const products = [
     id: "brx-100", family: "imu", axes: 9, priceKurus: 45000,
     name: { tr: "BRX-100", en: "BRX-100" },
     description: { tr: "İvme, açısal hız ve manyetik alan ölçümü için 9 eksenli IMU.", en: "9-axis IMU for acceleration, angular velocity and magnetic field measurements." },
-    image: "/assets/brx-100-angle-live.webp", path: "brx-100.html",
-    terms: "IMU LSM6DSOXTR MMC5603NJ I2C I²C 3.3 5 VIN",
+    image: "/assets/brx-100-angle-live.webp", path: "brx-100",
+    terms: "IMU LSM6DSOXTR MMC5603NJ I2C I²C SPI 3.3 5 VIN",
   },
   {
     id: "dc-controller", family: "dc",
@@ -42,4 +42,13 @@ export function saveCount(count) {
   try { localStorage.setItem(cartKey, String(count)); } catch { return false; }
   window.dispatchEvent(new Event("brx-cart-change"));
   return true;
+}
+
+export function orderEnquiry(count) {
+  const subject = tr("BRX-100 sipariş talebi", "BRX-100 order enquiry");
+  const body = tr(
+    "Merhaba, " + count + " adet BRX-100 için fiyat ve teslimat bilgisi alabilir miyim?",
+    "Hello, could you send me pricing and delivery details for " + count + " × BRX-100?"
+  );
+  return "mailto:info@bozkurtrobotik.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
 }

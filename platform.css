@@ -357,3 +357,40 @@ body:is([data-screen="login"],[data-screen="register"]) .store:has(.auth-intro:n
   translate:none !important;
 }
 .motion-paused .gallery-timing { display:none }
+
+.policy { max-width: 760px; padding-block: clamp(32px,6vw,84px); line-height:1.65 }
+.policy h1 { font-size:clamp(1.8rem,4vw,3rem); line-height:1.12 }
+.policy h2 { margin-top:2em; font-size:1.3rem }
+.policy a,.workspace form small a { color:#174b68; text-decoration:underline }
+.footer-base a { color:inherit }
+.order-request { margin-block:20px; border-left:3px solid var(--br-accent); padding:16px; background:#f3f6f9; overflow-wrap:anywhere }
+.order-request p { margin-block:8px 14px; line-height:1.5 }
+.order-request p:last-child { margin-bottom:0; font-size:.9rem }
+.order-request .button { white-space:normal; text-align:center }
+body.motion-paused [data-reveal] { translate:none }
+@media print, (prefers-reduced-motion:reduce) {
+ body [data-reveal] { translate:none!important; opacity:1!important; transition:none!important }
+}
+@media(min-width:1150px) {
+ .catalog-grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
+ .catalog-buy { flex-wrap:wrap }
+}
+@media(min-width:1340px) {
+ .premium-tools .motion-button::after { content:"Animasyon"; font-size:12px; margin-inline:4px }
+ :lang(en) .premium-tools .motion-button::after { content:"Motion" }
+ .premium-tools .motion-button { display:flex; align-items:center; width:auto }
+}
+@media(max-width:840px) {
+ .footer-grid>div:last-child { grid-column:1/-1 }
+ .footer-grid a[href^="mailto"] { white-space:nowrap; font-size:.95rem }
+}
+@media(max-width:620px) {
+ .brx-art .photo-choices { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px }
+ .brx-art .photo-choices a { font-size:0;justify-content:center;padding:3px;gap:0 }
+ .brx-art .photo-choices a img { width:56px;height:38px }
+ .brx-art .gallery-control { grid-column:1/-1;justify-self:center;min-height:44px }
+}
+
+.wiring-note { border-left:3px solid #b92921; padding:12px 18px; margin:24px 0; background:#f2f6f9; color:#142d3c; line-height:1.6 }
+.catalog-buy { min-height:64px }
+@media(max-width:620px) { .brx-art .gallery-control:disabled { display:none } }

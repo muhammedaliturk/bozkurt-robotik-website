@@ -1,7 +1,7 @@
-import { products, families, language, tr, local, money, readCount, saveCount } from "./catalog-data.js";
+import { products, families, language, tr, local, money, readCount, saveCount, orderEnquiry } from "./catalog-data.js?v=4.3";
 
 const bagProduct = products.find(product => product.id === "brx-100");
-const shopPath = local("shop.html");
+const shopPath = local("shop");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const motionOff = () => reduced.matches || document.body.classList.contains("motion-paused");
 const $ = selector => document.querySelector(selector);
@@ -93,19 +93,19 @@ const drawer = makeDialog("bag-heading", tr("Sepetim", "Cart"),
 function drawCart() {
   const count = readCount();
   drawer.querySelector("[data-drawer-item]").innerHTML = count
-    ? '<div class="drawer-line"><img alt="" width="120" height="88" src="' + bagProduct.image +
+    ? '<div class="drawer-line"><img alt="" width="120" height="88" src="' + bagProduct.image.replace("-live.webp","-live-thumb.webp") +
       '"><div><strong>BRX-100</strong><p>' + money(bagProduct.priceKurus) +
       '</p><div class="drawer-qty"><button type="button" data-delta="-1" aria-label="' + tr("Adedi azalt", "Decrease quantity") +
       '"' + (count === 1 ? " disabled" : "") + '>−</button><output aria-label="' + tr("Adet", "Quantity") + '">' + count +
       '</output><button type="button" data-delta="1" aria-label="' + tr("Adedi artır", "Increase quantity") +
       '"' + (count === 99 ? " disabled" : "") + '>+</button></div><button class="text-action" data-remove>' +
-      tr("Ürünü kaldır", "Remove item") + '</button></div></div><div class="drawer-total"><span>' +
+      tr("Ürünü kaldırın", "Remove item") + '</button></div></div><div class="drawer-total"><span>' +
       tr("Ara toplam", "Subtotal") + '</span><strong>' + money(count * bagProduct.priceKurus) + '</strong></div>'
-    : '<p>' + tr("Sepetinde henüz ürün yok.", "Your cart is empty.") + '</p>';
+    : '<p>' + tr("Sepetiniz boş.", "Your cart is empty.") + '</p>';
   drawer.querySelector("[data-drawer-actions]").innerHTML = count
-    ? '<a class="button quiet" href="' + shopPath + '#cart">' + tr("Sepeti görüntüle", "View cart") +
-      '</a><a class="button primary" href="' + shopPath + '#delivery">' + tr("Teslimata geç", "Continue to delivery") + '</a>'
-    : '<a class="button primary" href="' + local("catalog.html") + '">' + tr("Mağazaya git", "Browse store") + '</a>';
+    ? '<a class="button quiet" href="' + shopPath + '#cart">' + tr("Sepeti görüntüleyin", "View cart") +
+      '</a><a class="button primary" href="' + orderEnquiry(count) + '">' + tr("E-posta ile talep oluşturun", "Enquire by email") + '</a>'
+    : '<a class="button primary" href="' + local("catalog") + '">' + tr("Mağazaya gidin", "Browse store") + '</a>';
 }
 drawer.addEventListener("click", event => {
   const button = event.target.closest("[data-remove], [data-delta]");
@@ -117,7 +117,7 @@ drawer.addEventListener("click", event => {
 });
 
 const search = makeDialog("search-heading", tr("Ürün ara", "Search products"),
-  '<form action="' + local("catalog.html") + '"><label>' + tr("Ürün adı, kodu veya teknik özellik", "Product name, code or specification") +
+  '<form action="' + local("catalog") + '"><label>' + tr("Ürün adı, kodu veya teknik özellik", "Product name, code or specification") +
   '<input type="search" name="q" autofocus></label><button class="button primary">' + tr("Sonuçları göster", "Show results") +
   '</button></form><div class="quick-results" data-quick-results></div>');
 const searchInput = search.querySelector("input");
@@ -196,15 +196,15 @@ if (catalog) {
     if (sort.value === "name") results.sort((a,b) => a.name[language].localeCompare(b.name[language], language));
     $("[data-results]").textContent = results.length ? results.length + tr(" ürün", " products") :
       tr("Sonuç bulunamadı. Aramayı veya filtreleri değiştirin.", "No results. Try changing your search or filters.");
-    catalog.innerHTML = results.map(product => {
+    catalog.innerHTML = results.map((product, i) => {
       const sellable = product.priceKurus != null;
       return '<article class="catalog-card"><a class="catalog-art" href="' + local(product.path) + '" aria-label="' + product.name[language] + '">' +
-        (product.image ? '<img loading="lazy" src="' + product.image + '" alt="" width="460" height="280">' : '<span class="axis-art" aria-hidden="true"><svg viewBox="0 0 160 100" width="160" height="100"><path d="M80 49 140 72M80 49 23 74M80 49V8M49 39l31-16 32 16v29L80 86 49 69zM49 39l31 17 32-17M80 56v30" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="80" cy="49" r="4" fill="#bd3028"/></svg></span>') +
+        (product.image ? '<img loading="' + (i < 3 ? "eager" : "lazy") + '" src="' + product.image + '" alt="" width="460" height="280">' : '<span class="axis-art" aria-hidden="true"><svg viewBox="0 0 160 100" width="160" height="100"><path d="M80 49 140 72M80 49 23 74M80 49V8M49 39l31-16 32 16v29L80 86 49 69zM49 39l31 17 32-17M80 56v30" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="80" cy="49" r="4" fill="#bd3028"/></svg></span>') +
         '</a><div class="catalog-card-body"><p class="br-kicker">' + families[product.family][language] +
         '</p><h2><a href="' + local(product.path) + '">' + product.name[language] +
         '</a></h2><p>' + product.description[language] + '</p><div class="catalog-buy">' +
         (sellable ? '<strong>' + money(product.priceKurus) + '</strong><a class="button primary" data-add-product="' + product.id +
-          '" href="' + shopPath + '?add=' + product.id + '#cart">' + tr("Sepete ekle", "Add to cart") + '</a>'
+          '" href="' + shopPath + '?add=' + product.id + '#cart">' + tr("Sepete ekleyin", "Add to cart") + '</a>'
           : '<span class="dev-state">' + tr("Geliştirme aşamasında", "In development") + '</span>') +
         '</div></div></article>';
     }).join("");
@@ -304,4 +304,11 @@ if (lab) {
   range.addEventListener("input", plot);
   new MutationObserver(() => { if (motionOff()) motion?.cancel(); }).observe(document.body, {attributes:true, attributeFilter:["class"]});
   plot();
+}
+
+const motionControl = $(".motion-button");
+if (motionControl) {
+  const describeMotion = () => { motionControl.title = motionControl.getAttribute("aria-label"); };
+  new MutationObserver(describeMotion).observe(motionControl, { attributes: true, attributeFilter: ["aria-label"] });
+  describeMotion();
 }
