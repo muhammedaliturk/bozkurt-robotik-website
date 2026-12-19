@@ -287,7 +287,7 @@
   <div style="margin-top:32px" data-anim>
     <div class="pinout-head" style="margin-bottom:14px">
       <div>
-        <p class="br-kicker" style="margin-bottom:4px">Quick Start · v0.12.0</p>
+        <p class="br-kicker" style="margin-bottom:4px">Quick Start · v0.12.1</p>
         <h3>Copy & Run in Arduino or STM32Cube</h3>
       </div>
       <a class="button quiet" href="/en/resources">All downloads & docs →</a>
@@ -327,23 +327,25 @@ void loop() {
 }</code></pre>
   </div>
   <div id="brx-en-spi" role="tabpanel" hidden>
-<pre tabindex="0"><code>// High-speed SPI orientation (CS = pin 10)
-#include &lt;SPI.h&gt;
+<pre tabindex="0"><code>// NodeMCU ESP8266 | SCK D5, MOSI D7, MISO D6, CS D1
 #include &lt;BRX100SPI.h&gt;
 
-BRX100SPI bus(10); // CS = D10
+constexpr auto mode = BRX100::MeasurementMode::Balanced; // Calm, Balanced, Fast
+BRX100SPI bus;
 BRX100 imu;
-BRX100AHRS ahrs;
+BRX100_AHRS ahrs;
+bool ready;
 
 void setup() {
   Serial.begin(115200);
-  SPI.begin();
-  imu.beginSPI(bus, BRX100::MeasurementMode::Fast);
+  bus.begin();
+  ready = imu.beginSpi9(bus.platform(), mode);
+  if (!ready) Serial.println(BRX100::errorText(imu.lastError()));
 }
 
 void loop() {
-  BRX100::Sample6 s;
-  if (imu.read6(s) &amp;&amp; ahrs.update(s)) {
+  BRX100::Sample9 s;
+  if (ready &amp;&amp; imu.tryRead9(s) &amp;&amp; ahrs.update(s.motion, &amp;s.magnetic)) {
     Serial.println(ahrs.output().euler.yaw, 2);
   }
 }</code></pre>
@@ -501,7 +503,7 @@ void app_tick(void) {
           </div>
           <p class="wiring-note">VIN accepts 3.3–5 V DC. Use 3.3 V logic. Before switching from I²C to SPI, disconnect power and remove the ground connection from J1-5 (MISO).</p><div class="resource-library-title" data-reveal><div><h3>BRX-100 libraries</h3></div><p>Read all nine axes over I²C or SPI. The StableOrientation example updates gyro bias while the module is still and rejects sudden magnetic spikes.</p></div>
           <div class="resource-platform-grid">
-            <article class="resource-platform"><div class="resource-platform-top"><span class="resource-platform-name">Arduino IDE</span><span class="resource-version">v0.12.0</span></div><p>For Arduino, Teensy 4.1, ESP8266, ESP32 and Deneyap. Choose the pins for your board in BOARD_MATRIX.md.</p><span class="resource-status">Start with Orientation for I²C or SPIOrientation for SPI.</span><a class="resource-download" href="../downloads/BRX-100_Arduino_v0.12.0.zip" download="BRX-100_Arduino_v0.12.0.zip">Download ZIP ↓</a></article>
+            <article class="resource-platform"><div class="resource-platform-top"><span class="resource-platform-name">Arduino IDE</span><span class="resource-version">v0.12.1</span></div><p>For Arduino, Teensy 4.1, ESP8266, ESP32 and Deneyap. Choose the pins for your board in BOARD_MATRIX.md.</p><span class="resource-status">Start with Orientation for I²C or SPIOrientation for SPI.</span><a class="resource-download" href="../downloads/BRX-100_Arduino_v0.12.1.zip" download="BRX-100_Arduino_v0.12.1.zip">Download ZIP ↓</a></article>
             <article class="resource-platform"><div class="resource-platform-top"><span class="resource-platform-name">STM32CubeIDE</span><span class="resource-version">v0.12.0</span></div><p>Use the StableOrientation example with the I²C peripheral you configured in CubeMX.</p><span class="resource-status">Select I²C or SPI in CubeMX and add the corresponding HAL adapter to your project.</span><a class="resource-download" href="../downloads/BRX-100_STM32Cube_v0.12.0.zip" download="BRX-100_STM32Cube_v0.12.0.zip">Download ZIP ↓</a></article>
           </div>
         </div>

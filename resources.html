@@ -29,7 +29,7 @@
 </header><main id="main" class="platform-page">
  <section class="page-band"><div class="wrap"><p class="br-kicker">Geliştirici kaynakları</p><h1>Dokümantasyon</h1><p>Veri sayfaları, bağlantı bilgileri ve entegrasyon paketleri.</p></div></section>
  <section class="wrap docs-shell" data-anim><div><h2>BRX-100</h2><p>9 eksenli sensör modülü</p><a class="button quiet" href="/brx-100#specifications">Teknik özellikler ve pin dizilimi ↗</a> <a class="button quiet" href="/brx-100#videos">Eğitim videoları ↗</a></div>
- <div class="docs-items"><p class="wiring-note">VIN girişine 3,3–5 V DC bağlayın. Sinyal hatlarında 3,3 V kullanın. I²C’den SPI’ye geçerken önce gücü kesin, ardından J1-5 (MISO) pinindeki GND bağlantısını çıkarın.</p><article class="resource-platform"><div class="resource-platform-top"><strong>Veri sayfası</strong><span>Rev D</span></div><p>PDF · Türkçe / English</p><a href="/docs/BRX-100_Datasheet_RevD.pdf">PDF’yi aç ↗</a></article><article class="resource-platform"><div class="resource-platform-top"><span class="resource-platform-name">Arduino IDE</span><span class="resource-version">v0.12.0</span></div><p>Arduino, Teensy 4.1, ESP8266, ESP32 ve Deneyap için. Kartınıza uygun pinleri BOARD_MATRIX.md dosyasından seçin.</p><span class="resource-status">I²C için Orientation, SPI için SPIOrientation örneğini açın.</span><a class="resource-download" href="/downloads/BRX-100_Arduino_v0.12.0.zip" download="BRX-100_Arduino_v0.12.0.zip">ZIP indirin ↓</a></article><article class="resource-platform"><div class="resource-platform-top"><span class="resource-platform-name">STM32CubeIDE</span><span class="resource-version">v0.12.0</span></div><p>StableOrientation örneğini CubeMX’te yapılandırdığınız I²C birimiyle kullanın.</p><span class="resource-status">CubeMX’te I²C veya SPI seçin ve ilgili HAL adaptörünü projenize ekleyin.</span><a class="resource-download" href="/downloads/BRX-100_STM32Cube_v0.12.0.zip" download="BRX-100_STM32Cube_v0.12.0.zip">ZIP indirin ↓</a></article></div></section><section class="wrap doc-example" data-anim>
+ <div class="docs-items"><p class="wiring-note">VIN girişine 3,3–5 V DC bağlayın. Sinyal hatlarında 3,3 V kullanın. I²C’den SPI’ye geçerken önce gücü kesin, ardından J1-5 (MISO) pinindeki GND bağlantısını çıkarın.</p><article class="resource-platform"><div class="resource-platform-top"><strong>Veri sayfası</strong><span>Rev D</span></div><p>PDF · Türkçe / English</p><a href="/docs/BRX-100_Datasheet_RevD.pdf">PDF’yi aç ↗</a></article><article class="resource-platform"><div class="resource-platform-top"><span class="resource-platform-name">Arduino IDE</span><span class="resource-version">v0.12.1</span></div><p>Arduino, Teensy 4.1, ESP8266, ESP32 ve Deneyap için. Kartınıza uygun pinleri BOARD_MATRIX.md dosyasından seçin.</p><span class="resource-status">I²C için Orientation, SPI için SPIOrientation örneğini açın.</span><a class="resource-download" href="/downloads/BRX-100_Arduino_v0.12.1.zip" download="BRX-100_Arduino_v0.12.1.zip">ZIP indirin ↓</a></article><article class="resource-platform"><div class="resource-platform-top"><span class="resource-platform-name">STM32CubeIDE</span><span class="resource-version">v0.12.0</span></div><p>StableOrientation örneğini CubeMX’te yapılandırdığınız I²C birimiyle kullanın.</p><span class="resource-status">CubeMX’te I²C veya SPI seçin ve ilgili HAL adaptörünü projenize ekleyin.</span><a class="resource-download" href="/downloads/BRX-100_STM32Cube_v0.12.0.zip" download="BRX-100_STM32Cube_v0.12.0.zip">ZIP indirin ↓</a></article></div></section><section class="wrap doc-example" data-anim>
     <h2>Arduino ile yaw açısını okuma</h2>
     <p>İlk birkaç saniye modülü sabit tutun. Yaw açısını derece cinsinden görmek için Seri Monitör’ü 115200 baud hızında açın. Paketteki StableOrientation örneği elenen manyetik ölçüm sayısını da gösterir.</p>
     <div class="br-code-tabs" data-code-tabs>
@@ -67,23 +67,25 @@ void loop() {
 }</code></pre>
   </div>
   <div id="res-tr-spi" role="tabpanel" hidden>
-<pre tabindex="0"><code>// Yüksek hızlı SPI yönelim okuma (CS = pin 10)
-#include &lt;SPI.h&gt;
+<pre tabindex="0"><code>// NodeMCU ESP8266 | SCK D5, MOSI D7, MISO D6, CS D1
 #include &lt;BRX100SPI.h&gt;
 
-BRX100SPI bus(10); // CS = D10
+constexpr auto mode = BRX100::MeasurementMode::Balanced; // Calm, Balanced, Fast
+BRX100SPI bus;
 BRX100 imu;
-BRX100AHRS ahrs;
+BRX100_AHRS ahrs;
+bool ready;
 
 void setup() {
   Serial.begin(115200);
-  SPI.begin();
-  imu.beginSPI(bus, BRX100::MeasurementMode::Fast);
+  bus.begin();
+  ready = imu.beginSpi9(bus.platform(), mode);
+  if (!ready) Serial.println(BRX100::errorText(imu.lastError()));
 }
 
 void loop() {
-  BRX100::Sample6 s;
-  if (imu.read6(s) &amp;&amp; ahrs.update(s)) {
+  BRX100::Sample9 s;
+  if (ready &amp;&amp; imu.tryRead9(s) &amp;&amp; ahrs.update(s.motion, &amp;s.magnetic)) {
     Serial.println(ahrs.output().euler.yaw, 2);
   }
 }</code></pre>
