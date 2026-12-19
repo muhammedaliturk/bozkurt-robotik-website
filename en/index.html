@@ -412,7 +412,7 @@
 #include &lt;BRX100.h&gt;
 
 BRX100 imu;
-BRX100AHRS ahrs;
+BRX100_AHRS ahrs;
 BRX100Stability stability;
 
 void setup() {
@@ -433,11 +433,15 @@ void loop() {
 }</code></pre>
   </div>
   <div id="home-en-spi" role="tabpanel" hidden>
-<pre tabindex="0"><code>// NodeMCU ESP8266 | SCK D5, MOSI D7, MISO D6, CS D1
+<pre tabindex="0"><code>// NodeMCU ESP8266: CS D1 | Other boards: hardware SPI, CS = SS
 #include &lt;BRX100SPI.h&gt;
 
-constexpr auto mode = BRX100::MeasurementMode::Balanced; // Calm, Balanced, Fast
+#if defined(ARDUINO_ESP8266_NODEMCU_ESP12E)
 BRX100SPI bus;
+#else
+BRX100SPI bus(SPI, SS);
+#endif
+constexpr auto mode = BRX100::MeasurementMode::Balanced; // Calm, Balanced, Fast
 BRX100 imu;
 BRX100_AHRS ahrs;
 bool ready;
@@ -458,14 +462,17 @@ void loop() {
   </div>
   <div id="home-en-stm" role="tabpanel" hidden>
 <pre tabindex="0"><code>// STM32Cube HAL I2C orientation loop
+#include "i2c.h"
+#include "BRX100.h"
 #include "BRX100_Cube.hpp"
 
-brx100::CubeI2C imu(hi2c1);
-BRX100AHRS ahrs;
+brx100_cube::Bus bus{hi2c1, []() -> uint32_t { return HAL_GetTick() * 1000u; }, HAL_Delay, 25};
+BRX100 imu;
+BRX100_AHRS ahrs;
 BRX100Stability stability;
 
 void app_init(void) {
-  imu.begin9(BRX100::MeasurementMode::Balanced);
+  imu.begin9(bus.platform(), BRX100::MeasurementMode::Balanced);
 }
 
 void app_tick(void) {
