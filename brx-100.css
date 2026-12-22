@@ -466,3 +466,25 @@
 
 .axis-stage text:not(.vin-tag) { pointer-events:bounding-box;cursor:pointer }
 .axis-stage text:not(.vin-tag):hover { text-decoration:underline }
+
+#axis-model::before,#axis-model::after{display:none}
+#axis-model{height:98.765%;perspective:1150px}
+.br-solid{width:1440px;height:960px;position:absolute;left:50%;top:50%;margin:-480px 0 0 -720px;transform-style:preserve-3d}
+.br-solid>img{position:absolute;inset:0}
+.turn-auto{margin-top:10px;min-height:40px;padding:0 16px;background:white;border:1px solid #adc2d2;font:600 14px system-ui;color:#163348;border-radius:6px;cursor:pointer}
+.axis-board figcaption{min-height:3em}
+#pinout .pcb-pin-list{display:none}
+#pinout .pinout-layout{grid-template-columns:minmax(0,42%) minmax(0,1fr);align-items:center}
+#pinout .pcb-header-card{padding:16px;overflow:hidden}
+.pad-map{position:relative;margin:32px -12% 0}
+.pad-map img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 9px #0007)}
+.pad-marker{position:absolute;top:27.5%;transform:translate(-50%,-50%);width:9%;aspect-ratio:1;background:none;border:none;padding:0;cursor:pointer;color:transparent}
+.pad-marker:before,.pad-marker:after{position:absolute;content:"";left:50%;top:50%;translate:-50% -50%;width:81%;height:81%;border:2px solid var(--tone);border-radius:50%;transition:box-shadow .25s}
+.pad-marker:after{content:attr(data-num);top:-150%;display:grid;place-items:center;background:#112534;color:white;font:600 14px system-ui}
+.pad-marker[aria-pressed=true]:before{box-shadow:0 0 0 4px white,0 0 18px 5px var(--tone);animation:pad-lock .55s ease-out}
+.pad-marker[aria-pressed=true]:after{background:var(--tone);color:white;text-shadow:0 1px 3px #000}
+.pad-info{border-left:4px solid;padding:6px 14px;font:600 17px monospace;word-spacing:10px}
+@keyframes pad-lock{from{scale:1.7;opacity:.1}to{scale:1;opacity:1}}
+@media(max-width:900px){#pinout .pinout-layout{grid-template-columns:1fr}#pinout .pcb-header-card{width:100%;max-width:490px;margin:auto}}
+@media(prefers-reduced-motion:reduce){.pad-marker:before{animation:none!important}}
+
