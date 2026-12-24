@@ -121,7 +121,10 @@ const observer = new IntersectionObserver(([entry]) => {
 observer.observe(gallery);
 play.onclick = () => { playing = !playing; schedule(); };
 expand.onclick = () => {
-  enlarged.src = links[index].href;
+  enlarged.src=photo.currentSrc||photo.src;
+  const target=links[index].href, hi=new Image();
+  hi.src=target;
+  hi.decode().then(()=>{if(dialog.open && target===links[index].href) enlarged.src=target}).catch(()=>{});
   enlarged.alt = photo.alt;
   dialog.prepend(enlarged);
   dialog.showModal();

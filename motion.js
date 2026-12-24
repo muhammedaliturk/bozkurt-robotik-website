@@ -1,3 +1,4 @@
+import {products as inventory, readCount as savedQuantity} from "./catalog-data.js?v=20261224";
 /* Bozkurt Robotik — Interactive Motion, Pinout Explorer, Code Tabs & Direct Order */
 
 const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -127,28 +128,10 @@ if (stickyBar && heroAnchor) {
   window.addEventListener("scroll", syncSticky, { passive: true });
 }
 
-// 6. Catalog Single-Row Segmented Tabs (/catalog)
-const catRoot = document.querySelector("[data-catalog-modern]");
-if (catRoot) {
-  const filterBtns = [...catRoot.querySelectorAll("[data-filter]")];
-  const items = [...catRoot.querySelectorAll("[data-status]")];
-  const applyFilter = filter => {
-    filterBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === filter)));
-    items.forEach(item => {
-      const match = filter === "all" || item.dataset.status === filter;
-      item.hidden = !match;
-    });
-  };
-  filterBtns.forEach(btn => btn.addEventListener("click", () => applyFilter(btn.dataset.filter)));
-  const urlParams = new URLSearchParams(location.search);
-  const family = urlParams.get("family");
-  if (family === "dc") applyFilter("upcoming");
-}
-
 // 7. Direct Order & Inquiry Calculator (/shop) — No Virtual POS
 const orderRoot = document.querySelector("[data-direct-order]");
 if (orderRoot) {
-  const UNIT_PRICE = 450;
+  const UNIT_PRICE = inventory.find(p=>p.id==="brx-100").priceKurus/100;
   const qtyInput = orderRoot.querySelector("#order-qty");
   const decBtn = orderRoot.querySelector("#order-dec");
   const incBtn = orderRoot.querySelector("#order-inc");
@@ -167,16 +150,23 @@ if (orderRoot) {
       maximumFractionDigits: 0,
     }).format(amount);
 
-  const clampQty = v => Math.min(99, Math.max(1, parseInt(v, 10) || 1));
-
-  // Read optional ?qty= or stored cart count
   const params = new URLSearchParams(location.search);
-  const initialQty = clampQty(params.get("qty") || localStorage.getItem("brx-cart-count") || 1);
-  if (qtyInput) qtyInput.value = String(initialQty);
-
+  qtyInput.value=params.get("qty")??String(savedQuantity()||1);
+  const bulk=document.createElement("a"), error=document.createElement("div");
+  error.id="quantityHelp";error.setAttribute("role","alert");error.className="qty-error";
+  qtyInput.setAttribute("aria-describedby",error.id);
+  bulk.className="bulk";bulk.textContent=isEn?"Request a volume quote →":"Toplu teklif iste →";
+  qtyInput.closest(".order-qty-row").after(error,bulk);
   const updateOrder = () => {
-    const qty = clampQty(qtyInput.value);
-    qtyInput.value = String(qty);
+    const raw=qtyInput.value,qty=Number(raw);
+    const valid=/^[0-9]+$/.test(raw)&&qty>=1&&qty<=99;
+    const big=Number.isSafeInteger(qty)&&qty>99;
+    bulk.href="mailto:info@bozkurtrobotik.com?subject="+encodeURIComponent("BRX-100 · "+(isEn?"Volume quote":"Toplu teklif")+(big?" · "+qty:""));
+    qtyInput.setAttribute("aria-invalid",String(!valid));
+    error.textContent=valid?"":(isEn?"Enter 1–99 whole units. For 100+ use the volume quote link.":"1–99 arasında tam sayı girin. 100 ve üzeri için toplu teklif bağlantısını kullanın.");
+    copyOrderBtn.disabled=!valid;mailLink.setAttribute("aria-disabled",String(!valid));
+    decBtn.disabled=!valid||qty<=1;incBtn.disabled=!valid||qty>=99;
+    if(!valid){totalOut.textContent="—";previewOut.textContent=error.textContent;mailLink.removeAttribute("href");return}
     const total = qty * UNIT_PRICE;
     if (totalOut) totalOut.textContent = fmt(total);
 
@@ -226,11 +216,11 @@ if (orderRoot) {
   };
 
   decBtn?.addEventListener("click", () => {
-    qtyInput.value = String(clampQty(Number(qtyInput.value) - 1));
+    qtyInput.value = String(Number(qtyInput.value) - 1);
     updateOrder();
   });
   incBtn?.addEventListener("click", () => {
-    qtyInput.value = String(clampQty(Number(qtyInput.value) + 1));
+    qtyInput.value = String(Number(qtyInput.value) + 1);
     updateOrder();
   });
   [qtyInput, nameInput, cityInput, noteInput].forEach(el =>

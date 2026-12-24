@@ -1,0 +1,45 @@
+[data-model][hidden]{display:none!important}
+.u-links,.u-tools{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap}
+.u-links a,.bulk,.policy a,.u-caption a{color:#075c74;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.u-links a,.bulk,.contact a[href^=tel],.premium-footer a[href^=tel]{display:inline-flex;align-items:center;min-height:44px}
+.footer-base .u-links a,.hero-links a{color:#cbe9f4}
+.brand-note{color:#d2e6f4;margin-bottom:12px;font-size:15px}
+.u-tools{margin:0 0 20px;gap:12px}
+.u-tools input,.u-tools select{min-width:0;max-width:100%;background:white;border:1px solid #8b9fac;border-radius:8px;color:#122c40;padding:12px;font:inherit}
+.u-tools input{flex:1 1 300px}.u-results{margin:16px 0 24px;font-weight:600}.u-results span{display:inline-flex;margin-left:18px}
+.u-caption{flex-basis:100%;font-size:14px;color:#355367;line-height:1.6}
+.detail-rail{flex-wrap:wrap!important;gap:8px 18px!important}
+.detail-rail a{min-height:44px;display:inline-flex;align-items:center}
+.starter{margin-block:32px 0;padding:24px;border-left:4px solid #00766a;background:white}
+.starter h2{font-size:clamp(22px,3vw,32px)}.starter p,.policy p{line-height:1.7;max-width:78ch}
+.policy section{margin-top:32px}.policy h2{margin-bottom:10px}
+html .page-band{padding-block:clamp(24px,4vw,54px)!important}
+html .page-band h1{font-size:clamp(30px,4vw,52px)!important}
+html .page-band p:last-child{max-width:70ch}
+html .direct-order-banner{display:block;padding:12px 16px;background:#e8f3f6;color:#153b49;border:0;margin:0}
+.order-links{margin:6px 0 18px}
+.qty-error{color:#a32019;font-weight:600}#order-qty[aria-invalid=true]{outline:2px solid #b02222}
+button:disabled,[aria-disabled=true]{opacity:.58;cursor:not-allowed;pointer-events:none}
+html body .tok-com{color:#a7bbd0!important}html body .red{color:#ac221d!important}
+html body .live-dot,html body .precision-hero:after,html body .precision-hero:before{animation:none!important}
+:where(.starter,.resource-platform,.order-channel-list,#terms,#pinout){scroll-margin-top:110px}
+.premium-links{gap:clamp(14px,1.7vw,28px)!important}
+@media(max-width:760px){.brx-hero-intro .purchase{margin-top:16px;gap:10px!important}.purchase .button{font-size:14px;padding-inline:14px}.u-tools select{flex:1}.direct-order-shell{padding-top:16px!important}.platform-page:has(.direct-order-shell) .page-band p:last-child{display:none}.order-links a{font-size:14px}.order-links{gap:0 12px}.detail-rail{position:static!important}.starter{padding:16px}.hero-links{gap:4px 16px;font-size:14px}}
+@media(min-width:761px) and (max-width:999px){.photo-choices a{font-size:0!important}.photo-choices{flex-wrap:nowrap!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.u-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(165px,23%) auto;align-items:stretch}
+.u-tools input,.u-tools select{width:100%;height:50px}
+.u-tools .button{height:50px}
+html .br-aurora-orb{animation:none!important;opacity:.21;will-change:auto}
+html .hero-links{margin-top:12px}
+html .hero-links a{font-size:14px;color:#d5f1fa;text-underline-offset:5px}
+html .u-links.order-links{justify-content:space-between}
+html .starter{border-radius:0 10px 10px 0}
+html .starter p{max-width:87ch}
+.u-tools :focus-visible,.u-links a:focus-visible{outline:3px solid #00877d;outline-offset:3px}
+@media(max-width:640px){.u-tools{grid-template-columns:1fr auto}.u-tools input{grid-column:1/-1}.u-tools select{min-width:120px}.u-caption a{display:inline-block}.u-links.order-links{gap:0 10px}.direct-order-grid .direct-order-card{padding:18px}.direct-order-grid .direct-order-product{margin-bottom:12px}}
+@media(min-width:1000px){.u-results{min-height:25px}.hero-links{gap:22px}}
+
+html .purchase .tech-pill.emerald,html .direct-order-product .tech-pill.emerald,html .catalog-card-featured .tech-pill.emerald{color:#17465d;background:#e5f1f6;border-color:#b9d3de}
+html .hero-price-pill,html .sticky-bar-price{color:#e1f2ff}
+@media(max-width:600px){html .purchase .tech-pill.emerald{font-size:14px!important;padding:6px 10px!important}.sticky-bar-price{font-size:12px!important}}

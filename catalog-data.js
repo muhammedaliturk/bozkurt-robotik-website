@@ -4,7 +4,7 @@ export const products = [
     name: { tr: "BRX-100", en: "BRX-100" },
     description: { tr: "İvme, açısal hız ve manyetik alan ölçümü için 9 eksenli IMU.", en: "9-axis IMU for acceleration, angular velocity and magnetic field measurements." },
     image: "/assets/brx-100-angle-live.webp", path: "brx-100",
-    terms: "IMU LSM6DSOXTR MMC5603NJ I2C I²C SPI 3.3 5 VIN",
+    terms: "Arduino STM32Cube STM32 ESP32 Teensy 9 eksen 9 axis IMU LSM6DSOXTR MMC5603NJ I2C I²C SPI 3.3 5 VIN",
   },
   {
     id: "dc-controller", family: "dc",

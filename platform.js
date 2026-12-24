@@ -1,4 +1,4 @@
-import { products, families, language, tr, local, money, readCount, saveCount, orderEnquiry } from "./catalog-data.js?v=4.3";
+import { products, families, language, tr, local, money, readCount, saveCount, orderEnquiry } from "./catalog-data.js?v=20261224";
 
 const bagProduct = products.find(product => product.id === "brx-100");
 const shopPath = local("shop");
@@ -124,7 +124,7 @@ const searchInput = search.querySelector("input");
 function normalize(input) {
   return input.toLowerCase().replaceAll("ı", "i").normalize("NFKD").replace(/\p{Diacritic}/gu, "");
 }
-function matches(product, query) {
+export function matches(product, query) {
   return normalize(query).trim().split(/\s+/).every(term =>
     normalize([product.id, product.terms, ...Object.values(product.name), ...Object.values(product.description)].join(" ")).includes(term));
 }
@@ -134,10 +134,13 @@ function quickResults() {
   list.replaceChildren();
   for (const product of results) {
     const result = document.createElement("a");
-    result.href = local(product.path);
+    result.href = local(product.id==="brx-100" ? product.path : "catalog?family="+product.family+"&status=upcoming");
     result.textContent = product.name[language] + " ↗";
     list.append(result);
   }
+  if (/arduino|stm32|teensy|esp32/i.test(searchInput.value)&&results.length) {
+ const a=document.createElement("a");a.href=local("resources")+(/stm/i.test(searchInput.value)?"#stm32":"#arduino");a.textContent=tr("Kütüphaneleri indir","Download libraries");list.append(a)
+}
   if (!results.length) list.textContent = tr("Eşleşen ürün bulunamadı.", "No products match.");
 }
 searchInput.addEventListener("input", quickResults);
