@@ -35,7 +35,7 @@
         "Ar-Ge aşamasında",
       ],
       productDescriptions: [
-        "Enkoderli fırçalı DC motorlar için karakterizasyon, kontrolcü tasarımı ve konum, hız, akım kontrolünü birleştirmeyi hedefleyen platform.",
+        "BRM-100, enkoderli fırçalı DC motorlar için karakterizasyon, kontrolcü tasarımı ve konum, hız, akım kontrolünü birleştirmeyi hedefleyen platform.",
         "Genel robotik, gömülü sistem ve araştırma uygulamaları için ivmeölçer, jiroskop ve manyetometreyi bir araya getiren modül.",
         "Robotik ve hareket kestirimi araştırmalarına yönelik, ayrı bir performans seviyesinde geliştirilen ikinci IMU ailesi.",
       ],
@@ -86,7 +86,7 @@
         "Research & development",
       ],
       productDescriptions: [
-        "A platform under development to combine characterization, controller design and position, velocity and current control for brushed DC motors with encoders.",
+        "BRM-100 is a platform under development to combine characterization, controller design and position, velocity and current control for brushed DC motors with encoders.",
         "An accelerometer, gyroscope and magnetometer in one module for general robotics, embedded systems and research applications.",
         "A second IMU family being developed at a higher performance tier for robotics and motion estimation research.",
       ],
@@ -437,7 +437,7 @@
       ? [
           [
             "<p><b>Motor:</b> Enkoderli fırçalı DC</p><p><b>Kontrol:</b> Konum, hız ve akım</p><p><b>Yapılar:</b> PI / PD / PID, LQR / LQI, MRAC</p><p><b>Kestirim:</b> Bozucu ve genişletilmiş durum gözlemcileri</p>",
-            "İlk prototip tamamlandı. Donanım ve kontrol yazılımı geliştiriliyor. Teknik bilgi ve pilot uygulamalar için bize ulaşın.",
+            "BRM-100’ün ilk prototipi tamamlandı. Donanım ve kontrol yazılımı geliştiriliyor. Teknik bilgi ve pilot uygulamalar için bize ulaşın.",
           ],
           [
             "<p><b>İvmeölçer + jiroskop:</b> LSM6DSOXTR</p><p><b>Üç eksenli manyetometre:</b> MMC5603NJ</p><p><b>Ürün ailesi:</b> BRX-100</p>",
@@ -451,7 +451,7 @@
       : [
           [
             "<p><b>Motor:</b> Brushed DC with encoder</p><p><b>Control:</b> Position, velocity and current</p><p><b>Methods:</b> PI / PD / PID, LQR / LQI, MRAC</p><p><b>Estimation:</b> Disturbance and extended state observers</p>",
-            "The first prototype is complete, and hardware and control software development continues. Contact us for technical details and pilot applications.",
+            "The first BRM-100 prototype is complete, and hardware and control software development continues. Contact us for technical details and pilot applications.",
           ],
           [
             "<p><b>Accelerometer + gyroscope:</b> LSM6DSOXTR</p><p><b>Three-axis magnetometer:</b> MMC5603NJ</p><p><b>Product family:</b> BRX-100</p>",
