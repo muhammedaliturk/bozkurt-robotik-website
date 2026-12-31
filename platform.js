@@ -1,4 +1,4 @@
-import { products, families, language, tr, local, money, readCount, saveCount, orderEnquiry } from "./catalog-data.js?v=20261224";
+import { products, families, language, tr, local, money, readCount, saveCount, orderEnquiry } from "./catalog-data.js?v=brv9";
 
 const bagProduct = products.find(product => product.id === "brx-100");
 const shopPath = local("shop");
@@ -77,6 +77,25 @@ function makeDialog(id, title, content, className = "") {
   return dialog;
 }
 
+// BRV-100 is presented for information only.
+const powerLinks = all("[data-brv-detail]");
+if (powerLinks.length) {
+  const power = products.find(p => p.id === "brv-100");
+  const detail = makeDialog("brv-title", power.name[language], `
+    <div class="brv-stage"><span class="brv-tilt"><img src="${power.image}" alt="${power.name[language]}" width="1619" height="971"></span></div>
+    <dl class="brv-spec">
+      <div><dt>${tr("Giriş", "Input")}</dt><dd>12 V / 24 V</dd></div>
+      <div><dt>${tr("Çıkış", "Output")}</dt><dd>5 V</dd></div>
+      <div><dt>${tr("Akım", "Current")}</dt><dd>3 A</dd></div>
+    </dl>
+    <a class="button primary" href="mailto:info@bozkurtrobotik.com?subject=BRV-100%20${tr("Bilgi","Inquiry")}">${tr("BRV-100 için bilgi iste", "Ask about BRV-100")} ↗</a>`, "brv-detail");
+  for (const link of powerLinks) link.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    detail.showModal();
+  });
+}
+
 const toast = document.createElement("div");
 toast.className = "platform-toast";
 toast.setAttribute("role", "status");
@@ -134,8 +153,13 @@ function quickResults() {
   list.replaceChildren();
   for (const product of results) {
     const result = document.createElement("a");
-    result.href = local(product.id==="brx-100" ? product.path : "catalog?family="+product.family+"&status=upcoming");
-    result.textContent = product.name[language] + " ↗";
+    result.href = local(product.id==="brx-100" || product.id==="brv-100" ? product.path : "catalog?family="+product.family+"&status=upcoming");
+    result.className = "direction-link";
+    const name = document.createElement("span");
+    name.className = "action-name";
+    name.textContent = product.name[language];
+    result.append(name);
+    result.insertAdjacentHTML("beforeend", '<svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>');
     list.append(result);
   }
   if (/arduino|stm32|teensy|esp32/i.test(searchInput.value)&&results.length) {

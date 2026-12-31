@@ -8,7 +8,7 @@
 #videos .lesson-grid { display:grid; grid-template-columns:minmax(0,2.2fr) minmax(300px,1fr); gap:clamp(16px,2vw,32px) }
 #videos .lesson-screen { background:#081a27; border-radius:12px; position:relative; overflow:hidden; aspect-ratio:16/9; display:flex; justify-content:center; align-items:center }
 #videos video { display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:contain; border:0 }
-#videos .lesson-current { margin:16px 0 0; font-weight:650; font-size:clamp(1.05rem,1.5vw,1.3rem); line-height:1.35; color:var(--br-ink) }
+#videos .lesson-current { margin:16px 0 0; font-weight:600; font-size:clamp(1.05rem,1.5vw,1.3rem); line-height:1.35; color:var(--br-ink) }
 #videos .lesson-list { display:flex; flex-direction:column; min-height:0; border:1px solid var(--br-line); border-radius:12px; overflow:hidden; background:#fff }
 #videos .lesson-list h3 { display:flex; align-items:center; justify-content:space-between; margin:0; font-size:1rem; padding:15px 16px; border-bottom:1px solid var(--br-line); color:var(--br-ink); letter-spacing:0 }
 #videos .lesson-list h3 span { font:500 .82rem/1.4 system-ui,sans-serif; color:var(--br-muted) }

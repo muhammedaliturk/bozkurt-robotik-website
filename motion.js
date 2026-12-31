@@ -1,4 +1,4 @@
-import {products as inventory, readCount as savedQuantity} from "./catalog-data.js?v=20261224";
+import {products as inventory, readCount as savedQuantity} from "./catalog-data.js?v=brv9";
 /* Bozkurt Robotik — Interactive Motion, Pinout Explorer, Code Tabs & Direct Order */
 
 const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -82,9 +82,19 @@ for (const container of document.querySelectorAll("[data-code-tabs]")) {
   const panels = [...container.querySelectorAll('[role="tabpanel"]')];
   const copyBtn = container.querySelector("[data-copy-active]");
 
+  const filename = document.createElement("span");
+  filename.className = "sample-file";
+  container.querySelector(".br-code-bar").prepend(filename);
+  const updateFile = tab => {
+    const label = tab.textContent;
+    filename.textContent = /STM32/i.test(label) ? "BRX100_Cube.cpp"
+      : /SPI/i.test(label) ? "BRX100_SPI.ino" : "BRX100_I2C.ino";
+  };
+  updateFile(tabs.find(tab => tab.getAttribute("aria-selected") === "true") || tabs[0]);
   const selectTab = targetId => {
     tabs.forEach(tab => {
       const active = tab.getAttribute("aria-controls") === targetId;
+      if (active) updateFile(tab);
       tab.setAttribute("aria-selected", String(active));
     });
     panels.forEach(panel => {
@@ -110,7 +120,12 @@ for (const container of document.querySelectorAll("[data-code-tabs]")) {
           copyBtn.classList.remove("copied");
         }, 2000);
       } catch {
-        copyBtn.textContent = t("Seçip kopyalayın", "Select & copy");
+        const range = document.createRange();
+        range.selectNodeContents(activePanel.querySelector("code"));
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        copyBtn.textContent = t("Ctrl+C ile kopyalayın", "Press Ctrl+C");
       }
     });
   }
@@ -432,7 +447,7 @@ if (!prefersReduced && window.matchMedia("(pointer: fine)").matches) {
   }
 }
 
-// E. Terminal Chrome Dots + Safe C++ Syntax Highlighting in Code Tabs
+// E. Safe C++ Syntax Highlighting in Code Tabs
 {
   const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const highlightCpp = src => {
@@ -455,16 +470,6 @@ if (!prefersReduced && window.matchMedia("(pointer: fine)").matches) {
     }).join("\n");
   };
 
-  for (const bar of document.querySelectorAll(".br-code-bar")) {
-    const list = bar.querySelector(".br-tab-list");
-    if (list && !bar.querySelector(".br-term-dots")) {
-      const dots = document.createElement("span");
-      dots.className = "br-term-dots";
-      dots.setAttribute("aria-hidden", "true");
-      dots.innerHTML = "<span></span><span></span><span></span>";
-      list.prepend(dots);
-    }
-  }
   for (const codeEl of document.querySelectorAll(".br-code-tabs code")) {
     if (!codeEl.dataset.highlighted) {
       codeEl.innerHTML = highlightCpp(codeEl.textContent || "");

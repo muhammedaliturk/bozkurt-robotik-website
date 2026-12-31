@@ -19,8 +19,16 @@ export const products = [
     description: { tr: "Hareket kestirimi ve robotik araştırmaları için geliştirilen sensör platformu.", en: "Sensor platform in development for motion estimation and robotics research." },
     path: "#products", terms: "ICM-42688 MMC5983MA IMU",
   },
+  {
+    id: "brv-100", family: "power",
+    name: { tr: "BRV-100 · Voltaj Regülatörü", en: "BRV-100 · Voltage Regulator" },
+    description: { tr: "12 V ve 24 V sistemler için 5 V çıkış · 3 A", en: "5 V output for 12 V and 24 V systems · 3 A" },
+    image: "/assets/brv-100.png", path: "catalog?family=power",
+    terms: "BRV100 regülatör gerilim güç modülü power 12V 24V 5V 3A",
+  },
 ];
 export const families = {
+  power: { tr: "Voltaj regülatörleri", en: "Voltage regulators" },
   imu: { tr: "IMU ve hareket sensörleri", en: "IMUs and motion sensors" },
   dc: { tr: "BRM-100 · DC motor kontrolcüleri", en: "BRM-100 · DC motor controllers" },
 };

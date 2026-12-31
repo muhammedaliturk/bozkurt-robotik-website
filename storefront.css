@@ -81,7 +81,7 @@
   flex-wrap: wrap;
 }
 .offer-actions > a {
-  font-weight: 650;
+  font-weight: 600;
 }
 .product-stage {
   display: grid;
@@ -271,7 +271,7 @@ body:is([data-screen="login"], [data-screen="register"]) .store {
   border-radius: 0;
 }
 .store .summary .eyebrow {
-  font: 650 1.16rem system-ui;
+  font: 600 1.16rem system-ui;
   letter-spacing: -0.02em;
   text-transform: none;
 }
