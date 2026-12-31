@@ -25,7 +25,7 @@
       copied: "Adres kopyalandı",
       copyError: "Adresi seçip kopyalayın",
       productNames: [
-        "Akıllı DC Motor Kontrolcü",
+        "BRM-100 · Akıllı Motor Kontrolcü",
         "BRX-100 · 9 eksenli IMU",
         "Yüksek Performans Hedefli IMU",
       ],
@@ -76,7 +76,7 @@
       copied: "Address copied",
       copyError: "Select and copy the address",
       productNames: [
-        "Intelligent DC Motor Controller",
+        "BRM-100 · Smart Motor Controller",
         "BRX-100 · 9-axis IMU",
         "Advanced 9-DoF IMU",
       ],

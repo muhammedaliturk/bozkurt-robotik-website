@@ -8,10 +8,10 @@ export const products = [
   },
   {
     id: "dc-controller", family: "dc",
-    name: { tr: "Akıllı DC Motor Kontrolcü", en: "Smart DC Motor Controller" },
+    name: { tr: "BRM-100 · Akıllı Motor Kontrolcü", en: "BRM-100 · Smart Motor Controller" },
     description: { tr: "Motor karakterizasyonu, konum, hız ve akım kontrolü.", en: "Motor characterization, position, speed and current control." },
     image: "/assets/motor-controller-studio.webp", path: "#technology",
-    terms: "DC encoder enkoder PID PI",
+    terms: "BRM100 DC encoder enkoder PID PI",
   },
   {
     id: "advanced-imu", family: "imu", axes: 9,
