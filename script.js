@@ -475,7 +475,12 @@
       $(".dialog-description").textContent = t.productDescriptions[i];
       $(".dialog-spec").innerHTML = specific[i][0]; // Static, authored local content only.
       $(".dialog-caveat").textContent = specific[i][1];
-      $(".dialog-inquiry").href =
+      const inquiry = $(".dialog-inquiry");
+      inquiry.dataset.defaultLabel ??= inquiry.firstChild.textContent;
+      inquiry.firstChild.textContent = i === 0
+        ? (language === "en" ? "Ask about BRM-100" : "BRM-100 için yazın")
+        : inquiry.dataset.defaultLabel;
+      inquiry.href =
         "mailto:info@bozkurtrobotik.com?subject=" +
         encodeURIComponent("Bozkurt Robotik — " + t.productNames[i]);
       document.body.classList.add("dialog-open");

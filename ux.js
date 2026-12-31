@@ -13,7 +13,7 @@ $('.precision-actions')?.insertAdjacentHTML('afterend','<div class="u-links hero
 const catalog=$('[data-catalog-modern]');
 if(catalog){
  const tabs=$('.catalog-tabs'), buttons=all('[data-filter]'),cards=all('[data-model]');
- tabs.insertAdjacentHTML('beforebegin','<div class="u-tools"><input type="search" id="query"><select id="family"><option value="">'+t('Tüm aileler','All families')+'</option><option value="imu">IMU</option><option value="dc">DC Motor</option></select><button type="button" class="button quiet" id="reset">'+t('Temizle','Clear')+'</button></div>');
+ tabs.insertAdjacentHTML('beforebegin','<div class="u-tools"><input type="search" id="query"><select id="family"><option value="">'+t('Tüm aileler','All families')+'</option><option value="imu">IMU</option><option value="dc">BRM-100 · DC Motor</option></select><button type="button" class="button quiet" id="reset">'+t('Temizle','Clear')+'</button></div>');
  tabs.insertAdjacentHTML('afterend','<div class="u-results" role="status"></div>');
  const q=$('#query'), f=$('#family'),r=$('.u-results'), url=new URL(location.href);
  q.placeholder=t('Ürün, entegre veya platform ara','Find product, chip or platform');
@@ -25,7 +25,8 @@ if(catalog){
  const found=cards.filter(c=>{const p=products.find(x=>x.id===c.dataset.model);return (!f.value||p.family===f.value)&&matches(p,q.value)});
  for(const b of buttons){const key=b.dataset.filter;b.ariaPressed=String(key===state);b.textContent=b.textContent.split('(')[0].trim()+' ('+found.filter(c=>key==='all'||c.dataset.status===key).length+')'}
  let count=0;for(const c of cards){c.hidden=!found.includes(c)||(state!=='all'&&c.dataset.status!==state);if(!c.hidden)count++}
- r.textContent=count?count+t(' ürün',count===1?' product':' products'):t('Sonuç yok. Filtreleri temizleyin veya ürün kodunu deneyin.','No results. Clear filters or try a product code.');
+ const dcOnly=count===1&&cards.some(c=>!c.hidden&&c.dataset.model==='dc-controller');
+ r.textContent=count?count+t(' ürün',count===1?' product':' products')+(dcOnly?t(' · BRM-100 · DC motor kontrolcüleri',' · BRM-100 · DC motor controllers'):''):t('Sonuç yok. Filtreleri temizleyin veya ürün kodunu deneyin.','No results. Clear filters or try a product code.');
  if(count&&/arduino|stm32|esp32|teensy/i.test(q.value))r.insertAdjacentHTML('beforeend','<span class="u-links">'+libs+'</span>');
  for(const [k,v] of Object.entries({family:f.value,q:q.value,status:state==='all'?'':state})) v?url.searchParams.set(k,v):url.searchParams.delete(k);
  history.replaceState(null,'',url);const lang=$('[data-language]');if(lang)lang.search=url.search;

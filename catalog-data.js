@@ -11,7 +11,7 @@ export const products = [
     name: { tr: "BRM-100 · Akıllı Motor Kontrolcü", en: "BRM-100 · Smart Motor Controller" },
     description: { tr: "Motor karakterizasyonu, konum, hız ve akım kontrolü.", en: "Motor characterization, position, speed and current control." },
     image: "/assets/motor-controller-studio.webp", path: "#technology",
-    terms: "BRM100 DC encoder enkoder PID PI",
+    terms: "BRM100 DC kontrolcüleri controllers encoder enkoder PID PI",
   },
   {
     id: "advanced-imu", family: "imu", axes: 9,
@@ -22,7 +22,7 @@ export const products = [
 ];
 export const families = {
   imu: { tr: "IMU ve hareket sensörleri", en: "IMUs and motion sensors" },
-  dc: { tr: "DC motor kontrolcüleri", en: "DC motor controllers" },
+  dc: { tr: "BRM-100 · DC motor kontrolcüleri", en: "BRM-100 · DC motor controllers" },
 };
 export const language = document.documentElement.lang === "en" ? "en" : "tr";
 export const tr = (turkish, english) => language === "en" ? english : turkish;
