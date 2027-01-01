@@ -590,3 +590,32 @@ body.motion-paused .js-polish .polish-reveal {
   opacity: 1 !important;
   transform: none !important;
 }
+
+/* BRX-500 uses independent axes so the common card hover can ease in and out. */
+.brx500-board {
+  display: block;
+  width: auto;
+  height: 158px;
+  max-width: 90%;
+  object-fit: contain;
+  filter: drop-shadow(0 7px 7px #081d3430);
+}
+.catalog-product-media .brx500-board { height: 174px; }
+@media (max-width: 700px) {
+  .product-art .brx500-board { height: 86px; }
+}
+@media (max-width: 385px) {
+  .product-art .brx500-board { height: 68px; }
+}
+@media (max-width: 700px) and (hover: hover) {
+  .product-art .brx500-board { max-height: calc(100% - 34px); }
+}
+@keyframes brx500-drift {
+  from { translate: 0 3px; rotate: -1deg; }
+  to   { translate: 0 -3px; rotate: 1deg; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.motion-paused) .brx500-board {
+    animation: brx500-drift 2.8s ease-in-out infinite alternate;
+  }
+}
