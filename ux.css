@@ -232,3 +232,361 @@ html body .home-quickstart-badges .tech-pill{background:#edf2f6!important;color:
 @media(min-width:861px) and (max-width:1250px){
  .direct-order-grid .direct-order-card>h2{min-height:2.4em}
 }
+
+/* Shared product-card hover, traveling edge light, and restrained site polish. */
+@property --edge-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+:root {
+  --edge-ice: #9ad7ea;
+  --edge-navy: #1b4f6b;
+  --edge-red: #d43127;
+  --card-lift: 0 18px 36px rgba(8, 29, 52, 0.14), 0 4px 10px rgba(8, 29, 52, 0.06);
+}
+
+.product-card,
+.catalog-product-card,
+.distributor-card,
+.quick-results a {
+  --edge-angle: 0deg;
+  --spot-x: 50%;
+  --spot-y: 28%;
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  border-radius: var(--radius-card, 14px);
+  transition:
+    transform 280ms var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    box-shadow 280ms ease,
+    border-color 280ms ease;
+}
+
+.product-card::before,
+.catalog-product-card::before,
+.distributor-card::before,
+.quick-results a::before,
+.product-card::after,
+.catalog-product-card::after,
+.distributor-card::after,
+.quick-results a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.product-card::before,
+.catalog-product-card::before,
+.distributor-card::before,
+.quick-results a::before {
+  z-index: 4;
+  padding: 2.5px;
+  background: conic-gradient(
+    from var(--edge-angle),
+    transparent 0deg 198deg,
+    var(--edge-navy) 236deg,
+    var(--edge-ice) 286deg,
+    #f7fdff 318deg,
+    #ff6a5e 338deg,
+    var(--edge-red) 352deg,
+    transparent 360deg
+  );
+  filter: drop-shadow(0 0 5px rgba(154, 215, 234, 0.9));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.product-card::after,
+.catalog-product-card::after,
+.distributor-card::after,
+.quick-results a::after {
+  z-index: 1;
+  background: radial-gradient(
+    180px circle at var(--spot-x) var(--spot-y),
+    rgba(154, 215, 234, 0.18),
+    transparent 64%
+  );
+}
+
+.product-card > *,
+.catalog-product-card > *,
+.distributor-card > *,
+.quick-results a > * {
+  position: relative;
+  z-index: 2;
+}
+
+.product-grid .product-card,
+.catalog-product-card {
+  border-color: var(--line);
+  box-shadow: none;
+  transform: none;
+  overflow: visible;
+}
+.product-grid .product-art,
+.catalog-product-media {
+  overflow: hidden;
+  border-radius: var(--radius-card, 14px) var(--radius-card, 14px) 0 0;
+}
+
+.product-art > :not(.art-caption),
+.catalog-product-media img,
+.catalog-product-media svg {
+  transition:
+    transform 320ms var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    filter 320ms ease;
+  transform: none;
+  translate: none;
+  scale: none;
+}
+
+.quick-results {
+  gap: 8px;
+}
+.quick-results a {
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--line, #d3dfe9);
+  border-bottom-color: var(--line, #d3dfe9);
+  background: #fff;
+  text-decoration: none;
+  color: inherit;
+}
+
+@keyframes edge-travel {
+  to { --edge-angle: 360deg; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body:not(.motion-paused) .product-card:is(:hover, :focus-within),
+  body:not(.motion-paused) .catalog-product-card:is(:hover, :focus-within),
+  body:not(.motion-paused) .distributor-card:is(:hover, :focus-within),
+  body:not(.motion-paused) .quick-results a:is(:hover, :focus-visible) {
+    transform: translateY(-5px);
+    border-color: #9ec9da;
+    box-shadow: var(--card-lift), 0 0 0 1px rgba(126, 196, 220, 0.35), 0 0 22px rgba(90, 176, 206, 0.22);
+  }
+
+  body:not(.motion-paused) .product-card:is(:hover, :focus-within)::before,
+  body:not(.motion-paused) .catalog-product-card:is(:hover, :focus-within)::before,
+  body:not(.motion-paused) .distributor-card:is(:hover, :focus-within)::before,
+  body:not(.motion-paused) .quick-results a:is(:hover, :focus-visible)::before {
+    opacity: 1;
+    animation: edge-travel 2.8s linear infinite;
+  }
+
+  body:not(.motion-paused) .product-card:is(:hover, :focus-within)::after,
+  body:not(.motion-paused) .catalog-product-card:is(:hover, :focus-within)::after,
+  body:not(.motion-paused) .distributor-card:is(:hover, :focus-within)::after,
+  body:not(.motion-paused) .quick-results a:is(:hover, :focus-visible)::after {
+    opacity: 1;
+  }
+
+  body:not(.motion-paused) .product-grid .product-card:is(:hover, :focus-within) .product-art > :not(.art-caption),
+  body:not(.motion-paused) .catalog-product-card:is(:hover, :focus-within) .catalog-product-media img,
+  body:not(.motion-paused) .catalog-product-card:is(:hover, :focus-within) .catalog-product-media svg {
+    translate: none;
+    scale: none;
+    transform: translateY(-6px) scale(1.035);
+    filter: drop-shadow(0 12px 14px rgba(8, 29, 52, 0.22));
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .product-card:active,
+  .catalog-product-card:active,
+  .distributor-card:active,
+  .quick-results a:active {
+    transform: translateY(-2px);
+    border-color: #8eb9cb;
+    box-shadow: 0 8px 18px rgba(8, 29, 52, 0.1);
+  }
+  .product-card:active::before,
+  .catalog-product-card:active::before,
+  .distributor-card:active::before,
+  .quick-results a:active::before {
+    opacity: 1;
+    animation: none;
+    background: linear-gradient(135deg, #1b4f6b, #9ad7ea 55%, #d43127);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card,
+  .catalog-product-card,
+  .distributor-card,
+  .quick-results a,
+  .product-art > :not(.art-caption),
+  .catalog-product-media img,
+  .catalog-product-media svg {
+    transition: none !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .product-card:is(:hover, :focus-within),
+  .catalog-product-card:is(:hover, :focus-within),
+  .distributor-card:is(:hover, :focus-within),
+  .quick-results a:is(:hover, :focus-visible) {
+    border-color: #1b4f6b;
+    box-shadow: none;
+  }
+  .product-card:is(:hover, :focus-within)::before,
+  .catalog-product-card:is(:hover, :focus-within)::before,
+  .distributor-card:is(:hover, :focus-within)::before,
+  .quick-results a:is(:hover, :focus-visible)::before {
+    opacity: 1;
+    animation: none;
+    background: linear-gradient(#1b4f6b, #1b4f6b);
+  }
+  .product-card::after,
+  .catalog-product-card::after,
+  .distributor-card::after,
+  .quick-results a::after {
+    opacity: 0 !important;
+  }
+}
+
+body.motion-paused .product-card,
+body.motion-paused .catalog-product-card,
+body.motion-paused .distributor-card,
+body.motion-paused .quick-results a {
+  transform: none !important;
+}
+body.motion-paused .product-card::before,
+body.motion-paused .catalog-product-card::before,
+body.motion-paused .distributor-card::before,
+body.motion-paused .quick-results a::before {
+  animation: none !important;
+}
+body.motion-paused .product-card:is(:hover, :focus-within)::before,
+body.motion-paused .catalog-product-card:is(:hover, :focus-within)::before,
+body.motion-paused .distributor-card:is(:hover, :focus-within)::before,
+body.motion-paused .quick-results a:is(:hover, :focus-visible)::before {
+  opacity: 1;
+  background: linear-gradient(#1b4f6b, #1b4f6b);
+}
+
+/* Whole-site interaction polish */
+.button,
+.text-link,
+.direction-link,
+.premium-footer a,
+.premium-links a,
+.premium-links summary {
+  transition:
+    color 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body:not(.motion-paused) .button:hover {
+    transform: translateY(-1px);
+  }
+  body:not(.motion-paused) .button.primary:hover {
+    box-shadow: 0 8px 18px rgba(212, 49, 39, 0.22);
+  }
+}
+
+.button:focus-visible,
+.catalog-tab:focus-visible,
+.premium-links a:focus-visible,
+.premium-links summary:focus-visible,
+.footer-grid a:focus-visible {
+  outline: 3px solid #7ec8e3;
+  outline-offset: 3px;
+}
+
+.direction-icon,
+.text-link .icon,
+.nav-chevron {
+  transition: transform 200ms ease;
+}
+.direction-link:is(:hover, :focus-visible) .direction-icon,
+.text-link:is(:hover, :focus-visible) .icon {
+  transform: translateX(3px);
+}
+
+html .page-band {
+  background:
+    radial-gradient(720px 340px at 86% 12%, rgba(125, 196, 220, 0.22), transparent 60%),
+    radial-gradient(480px 280px at 8% 100%, rgba(212, 49, 39, 0.12), transparent 58%),
+    linear-gradient(160deg, #07141f 0%, #123246 100%) !important;
+}
+html .page-band h1 {
+  letter-spacing: -0.045em;
+}
+html .page-band p:last-child {
+  line-height: 1.55;
+}
+
+.premium-footer {
+  background:
+    linear-gradient(180deg, #0c1c2b 0%, #08141e 100%);
+}
+.premium-footer .footer-grid a:hover,
+.premium-footer .footer-base a:hover {
+  color: #fff;
+  text-decoration: none;
+}
+.premium-footer .footer-grid strong {
+  letter-spacing: 0.04em;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+.footer-base {
+  color: #b7c6d2;
+}
+
+.application-card,
+.where-panel,
+.distributor-offer,
+.policy section,
+.resource-card {
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body:not(.motion-paused) .application-card:hover,
+  body:not(.motion-paused) .where-panel:hover,
+  body:not(.motion-paused) .policy section:hover {
+    border-color: #c5d7e3;
+    box-shadow: 0 10px 24px rgba(8, 29, 52, 0.08);
+  }
+}
+
+.js-polish .polish-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 480ms var(--ease, ease), transform 480ms var(--ease, ease);
+}
+.js-polish .polish-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-polish .polish-reveal,
+  .button:hover {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+body.motion-paused .js-polish .polish-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}

@@ -118,3 +118,66 @@ for (const action of all('.product-card .text-link')) {
   const arrow=action.querySelector('svg,span[aria-hidden]');
   if (arrow) arrow.outerHTML='<svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
 }
+
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
+const motionOff = () => reduced.matches || document.body.classList.contains("motion-paused");
+
+const cards = () => [
+  ...document.querySelectorAll(".product-card, .catalog-product-card, .distributor-card, .quick-results a"),
+];
+
+function bindSpotlight(card) {
+  if (card.dataset.spotBound) return;
+  card.dataset.spotBound = "1";
+  card.addEventListener("pointermove", (event) => {
+    if (!finePointer.matches || motionOff()) return;
+    const rect = card.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width) * 100;
+    const y = ((event.clientY - rect.top) / rect.height) * 100;
+    card.style.setProperty("--spot-x", `${x}%`);
+    card.style.setProperty("--spot-y", `${y}%`);
+  });
+}
+
+function refreshCards() {
+  cards().forEach(bindSpotlight);
+}
+
+refreshCards();
+const results = document.querySelector("[data-quick-results]");
+if (results) {
+  new MutationObserver(refreshCards).observe(results, { childList: true });
+}
+
+function startReveals() {
+  if (motionOff() || !("IntersectionObserver" in window)) return;
+  const revealTargets = [...document.querySelectorAll("main section")].filter((section) => {
+    if (section.hasAttribute("data-anim") || section.classList.contains("page-band")) return false;
+    return section.getBoundingClientRect().top > window.innerHeight * 0.9;
+  });
+  if (!revealTargets.length) return;
+  document.documentElement.classList.add("js-polish");
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("is-visible");
+        io.unobserve(entry.target);
+      }
+    },
+    { rootMargin: "0px 0px -6% 0px", threshold: 0.08 }
+  );
+  for (const section of revealTargets) {
+    section.classList.add("polish-reveal");
+    io.observe(section);
+  }
+}
+
+if (document.readyState === "complete") startReveals();
+else window.addEventListener("load", startReveals, { once: true });
+
+reduced.addEventListener("change", () => {
+  if (!motionOff()) return;
+  document.querySelectorAll(".polish-reveal").forEach((section) => section.classList.add("is-visible"));
+});
