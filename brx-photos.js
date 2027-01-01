@@ -238,7 +238,7 @@ let pausedByUser=false;
 function syncTurns(){
   if(pausedByUser)return;
   auto.hidden=isReduced();
-  auto.textContent=running?tr("Ⅱ  Duraklat","Ⅱ  Pause"):tr("▶  Otomatik oynat","▶  Auto play");
+  auto.textContent=running?tr("Duraklat","Pause"):tr("Otomatik oynat","Auto play");
   if(!inView||document.hidden){turn?.pause();return}
   if(turn?.playState==="paused")turn.play();
   if(!turn&&running&&!isReduced())demonstrate("XYZ"[nextAxis]);

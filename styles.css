@@ -135,7 +135,8 @@ p {
   transform: translateY(-160%);
   border-radius: var(--radius-sm);
 }
-.skip-link:focus {
+.skip-link:focus,
+.skip-link:focus-visible {
   transform: none;
 }
 .site-header {

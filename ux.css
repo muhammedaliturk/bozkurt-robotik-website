@@ -70,7 +70,7 @@ html .hero-price-pill,html .sticky-bar-price{color:#e1f2ff}
 .brv-tilt img{display:block;pointer-events:none;width:85%;height:auto;max-height:92%;object-fit:contain;filter:drop-shadow(0 10px 8px #071c3133)}
 .brv-stage .brv-tilt img{width:72%;max-width:370px;max-height:205px;filter:drop-shadow(0 16px 14px #020b1690)}
 @keyframes brv-float{0%,100%{transform:translateY(3px) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
-@media(prefers-reduced-motion:no-preference){body:not(.motion-paused) .brv-tilt img{animation:brv-float 5.4s ease-in-out infinite}}
+@media(prefers-reduced-motion:no-preference){body:not(.motion-paused) .brv-tilt img{animation:none}}
 .motion-paused .brv-tilt{transition:none;transform:none}
 @media(prefers-reduced-motion:reduce){.brv-tilt{transition:none;transform:none}}
 @media(max-width:780px){
