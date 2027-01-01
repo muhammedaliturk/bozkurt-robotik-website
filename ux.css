@@ -169,10 +169,10 @@ a.direction-link{display:inline-flex;align-items:center;gap:7px;text-decoration:
 .catalog-card-upcoming .blueprint-badge{top:14px;left:16px}
 @media(prefers-reduced-motion:no-preference) and (hover:hover){
  .product-grid .product-art>:not(.art-caption),.catalog-card-upcoming .blueprint-stage>:is(svg,picture),.catalog-card-featured .catalog-featured-media img,.brv-catalog .brv-tilt{transition:translate .26s ease,scale .26s ease,transform .23s ease}
- body:not(.motion-paused) .product-grid .product-card:is(:hover,:focus-within) .product-art>:not(.art-caption),
- body:not(.motion-paused) .catalog-card-upcoming:is(:hover,:focus-within) .blueprint-stage>:is(svg,picture),
- body:not(.motion-paused) .catalog-card-featured:is(:hover,:focus-within) .catalog-featured-media img,
- body:not(.motion-paused) .brv-catalog:is(:hover,:focus-within) .brv-tilt{translate:0 -5px;scale:1.045}
+ body:not(.motion-paused) .product-grid .product-card:is(:hover,:has(:focus-visible)) .product-art>:not(.art-caption),
+ body:not(.motion-paused) .catalog-card-upcoming:is(:hover,:has(:focus-visible)) .blueprint-stage>:is(svg,picture),
+ body:not(.motion-paused) .catalog-card-featured:is(:hover,:has(:focus-visible)) .catalog-featured-media img,
+ body:not(.motion-paused) .brv-catalog:is(:hover,:has(:focus-visible)) .brv-tilt{translate:0 -5px;scale:1.045}
  .product-grid .product-card .motor-board[src*="motor-controller-studio"]{transform:none!important}
 }
 @media(max-width:700px){
@@ -370,33 +370,33 @@ html body .home-quickstart-badges .tech-pill{background:#edf2f6!important;color:
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  body:not(.motion-paused) .product-card:is(:hover, :focus-within),
-  body:not(.motion-paused) .catalog-product-card:is(:hover, :focus-within),
-  body:not(.motion-paused) .distributor-card:is(:hover, :focus-within),
+  body:not(.motion-paused) .product-card:is(:hover, :has(:focus-visible)),
+  body:not(.motion-paused) .catalog-product-card:is(:hover, :has(:focus-visible)),
+  body:not(.motion-paused) .distributor-card:is(:hover, :has(:focus-visible)),
   body:not(.motion-paused) .quick-results a:is(:hover, :focus-visible) {
     transform: translateY(-5px);
     border-color: #9ec9da;
     box-shadow: var(--card-lift), 0 0 0 1px rgba(126, 196, 220, 0.35), 0 0 22px rgba(90, 176, 206, 0.22);
   }
 
-  body:not(.motion-paused) .product-card:is(:hover, :focus-within)::before,
-  body:not(.motion-paused) .catalog-product-card:is(:hover, :focus-within)::before,
-  body:not(.motion-paused) .distributor-card:is(:hover, :focus-within)::before,
+  body:not(.motion-paused) .product-card:is(:hover, :has(:focus-visible))::before,
+  body:not(.motion-paused) .catalog-product-card:is(:hover, :has(:focus-visible))::before,
+  body:not(.motion-paused) .distributor-card:is(:hover, :has(:focus-visible))::before,
   body:not(.motion-paused) .quick-results a:is(:hover, :focus-visible)::before {
     opacity: 1;
     animation: edge-travel 2.8s linear infinite;
   }
 
-  body:not(.motion-paused) .product-card:is(:hover, :focus-within)::after,
-  body:not(.motion-paused) .catalog-product-card:is(:hover, :focus-within)::after,
-  body:not(.motion-paused) .distributor-card:is(:hover, :focus-within)::after,
+  body:not(.motion-paused) .product-card:is(:hover, :has(:focus-visible))::after,
+  body:not(.motion-paused) .catalog-product-card:is(:hover, :has(:focus-visible))::after,
+  body:not(.motion-paused) .distributor-card:is(:hover, :has(:focus-visible))::after,
   body:not(.motion-paused) .quick-results a:is(:hover, :focus-visible)::after {
     opacity: 1;
   }
 
-  body:not(.motion-paused) .product-grid .product-card:is(:hover, :focus-within) .product-art > :not(.art-caption),
-  body:not(.motion-paused) .catalog-product-card:is(:hover, :focus-within) .catalog-product-media img,
-  body:not(.motion-paused) .catalog-product-card:is(:hover, :focus-within) .catalog-product-media svg {
+  body:not(.motion-paused) .product-grid .product-card:is(:hover, :has(:focus-visible)) .product-art > :not(.art-caption),
+  body:not(.motion-paused) .catalog-product-card:is(:hover, :has(:focus-visible)) .catalog-product-media img,
+  body:not(.motion-paused) .catalog-product-card:is(:hover, :has(:focus-visible)) .catalog-product-media svg {
     translate: none;
     scale: none;
     transform: translateY(-6px) scale(1.035);
@@ -435,16 +435,16 @@ html body .home-quickstart-badges .tech-pill{background:#edf2f6!important;color:
     transform: none !important;
     animation: none !important;
   }
-  .product-card:is(:hover, :focus-within),
-  .catalog-product-card:is(:hover, :focus-within),
-  .distributor-card:is(:hover, :focus-within),
+  .product-card:is(:hover, :has(:focus-visible)),
+  .catalog-product-card:is(:hover, :has(:focus-visible)),
+  .distributor-card:is(:hover, :has(:focus-visible)),
   .quick-results a:is(:hover, :focus-visible) {
     border-color: #1b4f6b;
     box-shadow: none;
   }
-  .product-card:is(:hover, :focus-within)::before,
-  .catalog-product-card:is(:hover, :focus-within)::before,
-  .distributor-card:is(:hover, :focus-within)::before,
+  .product-card:is(:hover, :has(:focus-visible))::before,
+  .catalog-product-card:is(:hover, :has(:focus-visible))::before,
+  .distributor-card:is(:hover, :has(:focus-visible))::before,
   .quick-results a:is(:hover, :focus-visible)::before {
     opacity: 1;
     animation: none;
@@ -470,9 +470,9 @@ body.motion-paused .distributor-card::before,
 body.motion-paused .quick-results a::before {
   animation: none !important;
 }
-body.motion-paused .product-card:is(:hover, :focus-within)::before,
-body.motion-paused .catalog-product-card:is(:hover, :focus-within)::before,
-body.motion-paused .distributor-card:is(:hover, :focus-within)::before,
+body.motion-paused .product-card:is(:hover, :has(:focus-visible))::before,
+body.motion-paused .catalog-product-card:is(:hover, :has(:focus-visible))::before,
+body.motion-paused .distributor-card:is(:hover, :has(:focus-visible))::before,
 body.motion-paused .quick-results a:is(:hover, :focus-visible)::before {
   opacity: 1;
   background: linear-gradient(#1b4f6b, #1b4f6b);
@@ -609,6 +609,65 @@ body.motion-paused .js-polish .polish-reveal {
 }
 @media (max-width: 700px) and (hover: hover) {
   .product-art .brx500-board { max-height: calc(100% - 34px); }
+}
+
+.product-info-dialog { width: min(92vw, 520px); }
+.product-info-media {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  margin: 8px 0 14px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #f4f7fb;
+}
+.product-info-media img {
+  max-width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+}
+.product-info-copy { margin: 10px 0 12px; color: var(--muted, #4b6173); line-height: 1.5; }
+.product-info-specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  margin: 0 0 16px;
+}
+.product-info-specs div {
+  padding: 10px 12px;
+  border: 1px solid var(--line, #d3dfe9);
+  border-radius: 10px;
+  background: #fff;
+}
+.product-info-specs dt { color: var(--muted, #4b6173); font-size: 12px; }
+.product-info-specs dd { margin: 4px 0 0; font-weight: 700; }
+.product-info-dialog .button { width: 100%; }
+@media (max-width: 520px) {
+  .product-info-specs { grid-template-columns: 1fr; }
+}
+
+html.card-hover-lock .product-card,
+html.card-hover-lock .catalog-product-card,
+html.card-hover-lock .distributor-card,
+html.card-hover-lock .quick-results a {
+  transform: none !important;
+  box-shadow: none !important;
+}
+html.card-hover-lock .product-card::before,
+html.card-hover-lock .catalog-product-card::before,
+html.card-hover-lock .distributor-card::before,
+html.card-hover-lock .quick-results a::before,
+html.card-hover-lock .product-card::after,
+html.card-hover-lock .catalog-product-card::after,
+html.card-hover-lock .distributor-card::after,
+html.card-hover-lock .quick-results a::after {
+  opacity: 0 !important;
+  animation: none !important;
+}
+html.card-hover-lock .product-grid .product-card .product-art > :not(.art-caption),
+html.card-hover-lock .catalog-product-card .catalog-product-media img {
+  transform: none !important;
+  filter: none !important;
 }
 @keyframes brx500-drift {
   from { translate: 0 3px; rotate: -1deg; }

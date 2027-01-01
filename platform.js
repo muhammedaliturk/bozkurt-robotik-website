@@ -1,4 +1,4 @@
-import { products, families, language, tr, local } from "./catalog-data.js?v=20270102";
+import { products, families, language, tr, local } from "./catalog-data.js?v=20270102c";
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const motionOff = () => reduced.matches || document.body.classList.contains("motion-paused");
@@ -54,23 +54,97 @@ function makeDialog(id, title, content, className = "") {
   return dialog;
 }
 
-const powerLinks = all("[data-brv-detail]");
-if (powerLinks.length) {
-  const power = products.find(p => p.id === "brv-100");
-  const detail = makeDialog("brv-title", power.name[language], `
-    <div class="brv-stage"><span class="brv-tilt"><img src="${power.image}" alt="${power.name[language]}" width="1200" height="720"></span></div>
-    <dl class="brv-spec">
-      <div><dt>${tr("Giriş", "Input")}</dt><dd>12 V / 24 V</dd></div>
-      <div><dt>${tr("Çıkış", "Output")}</dt><dd>5 V</dd></div>
-      <div><dt>${tr("Akım", "Current")}</dt><dd>3 A</dd></div>
-    </dl>
-    <a class="button primary" href="mailto:info@bozkurtrobotik.com?subject=BRV-100%20${tr("Bilgi","Inquiry")}">${tr("BRV-100 için bilgi iste", "Ask about BRV-100")}</a>`, "brv-detail");
-  for (const link of powerLinks) link.addEventListener("click", event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    detail.showModal();
-  });
+const detailCatalog = {
+  "brv-100": {
+    image: "/assets/brv-100.webp",
+    width: 1200,
+    height: 720,
+    copy: {
+      tr: "12 V ve 24 V sistemler için 5 V çıkış · 3 A",
+      en: "5 V output for 12 V and 24 V systems · 3 A",
+    },
+    specs: [
+      [tr("Giriş", "Input"), "12 V / 24 V"],
+      [tr("Çıkış", "Output"), "5 V"],
+      [tr("Akım", "Current"), "3 A"],
+    ],
+  },
+  "brx-500": {
+    image: "/assets/brx-500-revb.webp",
+    width: 433,
+    height: 600,
+    copy: {
+      tr: "Hareket kestirimi ve ileri seviye robotik projeleri için geliştirilen sensör platformu (ICM-42688 + MMC5983MA).",
+      en: "Sensor platform for motion estimation and advanced robotics projects (ICM-42688 + MMC5983MA).",
+    },
+    specs: [
+      [tr("İvmeölçer + jiroskop", "Accelerometer + gyroscope"), "ICM-42688"],
+      [tr("Manyetometre", "Magnetometer"), "MMC5983MA"],
+    ],
+  },
+};
+
+let usedKeyboard = false;
+document.addEventListener("keydown", event => {
+  if (event.key === "Tab" || event.key === "Enter" || event.key === " ") usedKeyboard = true;
+}, true);
+document.addEventListener("pointerdown", () => { usedKeyboard = false; }, true);
+
+const detailDialog = makeDialog("product-info-title", "", `
+  <div class="product-info-media"><img alt="" width="1200" height="720"></div>
+  <p><span class="status-badge status-prototype" data-detail-badge></span></p>
+  <p class="product-info-copy" data-detail-copy></p>
+  <dl class="product-info-specs" data-detail-specs></dl>
+  <a class="button primary" data-detail-inquiry href="mailto:info@bozkurtrobotik.com"></a>`, "product-info-dialog");
+let detailTrigger = null;
+
+function openProductDetail(id, trigger) {
+  const product = products.find(item => item.id === id);
+  const detail = detailCatalog[id];
+  if (!product || !detail) return;
+  detailTrigger = trigger;
+  detailDialog.querySelector("#product-info-title").textContent = product.name[language];
+  const image = detailDialog.querySelector(".product-info-media img");
+  image.src = detail.image;
+  image.alt = product.name[language];
+  image.width = detail.width;
+  image.height = detail.height;
+  detailDialog.querySelector("[data-detail-badge]").textContent = tr("Prototip / doğrulama", "Prototype / validation");
+  detailDialog.querySelector("[data-detail-copy]").textContent = detail.copy[language];
+  detailDialog.querySelector("[data-detail-specs]").innerHTML = detail.specs.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("");
+  const inquiry = detailDialog.querySelector("[data-detail-inquiry]");
+  const code = id === "brv-100" ? "BRV-100" : "BRX-500";
+  inquiry.href = "mailto:info@bozkurtrobotik.com?subject=" + encodeURIComponent(code + " " + tr("Bilgi", "Inquiry"));
+  inquiry.textContent = tr(code + " için bilgi iste", "Ask about " + code);
+  if (search.open) search.close();
+  detailDialog.showModal();
 }
+
+detailDialog.addEventListener("close", () => {
+  if (!usedKeyboard) detailTrigger?.blur();
+});
+
+document.addEventListener("click", event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  const trigger = event.target.closest("[data-product-detail], [data-brv-detail]");
+  if (!trigger) return;
+  const id = trigger.getAttribute("data-product-detail") || "brv-100";
+  if (!detailCatalog[id]) return;
+  event.preventDefault();
+  openProductDetail(id, trigger);
+});
+
+function releaseRestoredCardState() {
+  document.documentElement.classList.add("card-hover-lock");
+  const active = document.activeElement;
+  if (!usedKeyboard && active instanceof HTMLElement && active.closest(".product-card, .catalog-product-card, .quick-results")) active.blur();
+}
+window.addEventListener("pageshow", event => {
+  if (event.persisted) releaseRestoredCardState();
+});
+window.addEventListener("pointermove", () => {
+  document.documentElement.classList.remove("card-hover-lock");
+}, { passive: true });
 
 const toast = document.createElement("div");
 toast.className = "platform-toast";
@@ -108,6 +182,10 @@ function quickResults() {
     const result = document.createElement("a");
     result.href = productHref(product);
     result.className = "direction-link product-hover-card";
+    if (detailCatalog[product.id]) {
+      result.dataset.productDetail = product.id;
+      result.setAttribute("aria-haspopup", "dialog");
+    }
     const name = document.createElement("span");
     name.className = "action-name";
     name.textContent = product.name[language];
