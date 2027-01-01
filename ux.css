@@ -110,7 +110,7 @@ html .premium-header, html .premium-header.is-scrolled {
 .premium-nav .premium-tools>a:hover{background:#deebf3}
 .premium-nav .mobile-menu[open] nav{display:flex;flex-direction:column;gap:0;padding:10px 16px;max-height:calc(100dvh - 84px);overflow:auto}
 .mobile-menu nav a{min-height:44px;flex:none;line-height:1.25;padding:0 12px;border-radius:8px;color:#122e43}
-.mobile-menu nav a:is([href*="family="],[href$="/brx-100"]){padding-left:24px;font-weight:600}
+.mobile-menu nav a:is([href*="family="],[href$="/brx-100"],[href$="#brx-500"]){padding-left:24px;font-weight:600}
 .mobile-menu nav a[aria-current],.mega-panel a[aria-current]{background:#fdf0ed;color:#a11f16}
 @media(max-width:1023px){
  body:has(.mobile-menu[open])::before{content:"";position:fixed;inset:0;background:#07172687;z-index:999}

@@ -1,4 +1,4 @@
-import {products,tr as t,local} from '/catalog-data.js?v=20270101';
+import {products,tr as t,local} from '/catalog-data.js?v=20270102';
 import {matches} from '/platform.js?v=20270101';
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const link=(url,label)=>'<a href="'+local(url)+'">'+label+'</a>';

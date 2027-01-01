@@ -1,4 +1,4 @@
-import { products, families, language, tr, local } from "./catalog-data.js?v=20270101";
+import { products, families, language, tr, local } from "./catalog-data.js?v=20270102";
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const motionOff = () => reduced.matches || document.body.classList.contains("motion-paused");
