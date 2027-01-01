@@ -35,7 +35,7 @@
       productNames: [
         "BRM-100 · Akıllı Motor Kontrolcü",
         "BRX-100 · 9 eksenli IMU",
-        "Yüksek Performans Hedefli IMU",
+        "BRX-500 · Gelişmiş IMU",
       ],
       productStates: [
         "Prototip / doğrulama",
@@ -86,7 +86,7 @@
       productNames: [
         "BRM-100 · Smart Motor Controller",
         "BRX-100 · 9-axis IMU",
-        "Advanced 9-DoF IMU",
+        "BRX-500 · Advanced IMU",
       ],
       productStates: [
         "Prototype / validation",
@@ -452,7 +452,7 @@
             "Teknik özellikler ve entegrasyon bilgileri BRX-100 ürün sayfasında yer alır.",
           ],
           [
-            "<p><b>İvmeölçer + jiroskop:</b> ICM-42688</p><p><b>Üç eksenli manyetometre:</b> MMC5983MA</p><p><b>Ürün ailesi:</b> İleri seviye 9 serbestlik dereceli IMU</p>",
+            "<p><b>İvmeölçer + jiroskop:</b> ICM-42688</p><p><b>Üç eksenli manyetometre:</b> MMC5983MA</p><p><b>Ürün ailesi:</b> BRX-500 · Gelişmiş IMU</p>",
             "Hareket kestirimi ve robotik araştırmalarına yönelik ayrı bir sensör platformudur. Ar-Ge çalışmaları sürüyor.",
           ],
         ]
@@ -466,7 +466,7 @@
             "See the BRX-100 product page for specifications and integration resources.",
           ],
           [
-            "<p><b>Accelerometer + gyroscope:</b> ICM-42688</p><p><b>Three-axis magnetometer:</b> MMC5983MA</p><p><b>Product family:</b> Advanced 9-DoF IMU</p>",
+            "<p><b>Accelerometer + gyroscope:</b> ICM-42688</p><p><b>Three-axis magnetometer:</b> MMC5983MA</p><p><b>Product family:</b> BRX-500 · Advanced IMU</p>",
             "A sensor platform under development for motion estimation and robotics research.",
           ],
         ];
@@ -487,7 +487,9 @@
       inquiry.dataset.defaultLabel ??= inquiry.firstChild.textContent;
       inquiry.firstChild.textContent = i === 0
         ? (language === "en" ? "Ask about BRM-100" : "BRM-100 için yazın")
-        : inquiry.dataset.defaultLabel;
+        : i === 2
+          ? (language === "en" ? "Ask about BRX-500" : "BRX-500 için bilgi iste")
+          : inquiry.dataset.defaultLabel;
       inquiry.href =
         "mailto:info@bozkurtrobotik.com?subject=" +
         encodeURIComponent("Bozkurt Robotik — " + t.productNames[i]);

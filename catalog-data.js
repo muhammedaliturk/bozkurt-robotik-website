@@ -14,10 +14,10 @@ export const products = [
     terms: "BRM100 DC kontrolcüleri controllers encoder enkoder PID PI",
   },
   {
-    id: "advanced-imu", family: "imu", axes: 9,
-    name: { tr: "Gelişmiş IMU", en: "Advanced IMU" },
+    id: "brx-500", family: "imu", axes: 9,
+    name: { tr: "BRX-500 · Gelişmiş IMU", en: "BRX-500 · Advanced IMU" },
     description: { tr: "Hareket kestirimi ve robotik araştırmaları için geliştirilen sensör platformu.", en: "Sensor platform in development for motion estimation and robotics research." },
-    path: "catalog?family=imu&status=upcoming", terms: "ICM-42688 MMC5983MA IMU",
+    path: "catalog?family=imu&status=upcoming", terms: "BRX-500 BRX500 ICM-42688 MMC5983MA IMU Gelişmiş Advanced",
   },
   {
     id: "brv-100", family: "power",
