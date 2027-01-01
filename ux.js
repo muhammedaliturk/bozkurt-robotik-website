@@ -1,5 +1,5 @@
-import {products,tr as t,local} from '/catalog-data.js?v=20270102';
-import {matches} from '/platform.js?v=20270101';
+import {products,tr as t,local} from '/catalog-data.js?v=20270102c';
+import {matches} from '/platform.js?v=20270101c';
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const link=(url,label)=>'<a href="'+local(url)+'">'+label+'</a>';
 const help=link('support',t('Destek','Support'));
@@ -114,6 +114,10 @@ function decorateAction(a) {
   if (path) a.insertAdjacentHTML('beforeend','<svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg>');
 }
 for (const a of all('a[href]:not(.product-card-link):not(.premium-brand):not(.mega-feature):not(.axis-key)')) decorateAction(a);
+for (const button of all('.catalog-product-actions button.button')) {
+  if (button.querySelector('.direction-icon')) continue;
+  button.insertAdjacentHTML('beforeend', '<svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>');
+}
 for (const action of all('.product-card .text-link')) {
   const arrow=action.querySelector('svg,span[aria-hidden]');
   if (arrow) arrow.outerHTML='<svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';

@@ -15,9 +15,9 @@ export const products = [
   },
   {
     id: "brx-500", family: "imu", axes: 9,
-    name: { tr: "BRX-500 · Gelişmiş IMU", en: "BRX-500 · Advanced IMU" },
+    name: { tr: "BRX-500 · 9 eksenli IMU", en: "BRX-500 · 9-axis IMU" },
     description: { tr: "Hareket kestirimi ve robotik araştırmaları için geliştirilen sensör platformu.", en: "Sensor platform in development for motion estimation and robotics research." },
-    path: "catalog?family=imu&status=upcoming", terms: "BRX-500 BRX500 ICM-42688 MMC5983MA IMU Gelişmiş Advanced",
+    path: "catalog?family=imu&status=upcoming", terms: "BRX-500 BRX500 ICM-42688 MMC5983MA IMU 9 eksen 9 axis Gelişmiş Advanced",
   },
   {
     id: "brv-100", family: "power",
