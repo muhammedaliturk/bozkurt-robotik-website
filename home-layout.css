@@ -813,6 +813,6 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   body:not(.motion-paused) .product-art-render :is(.imu-float, .motor-product-float) {
-    animation: product-board-float 2.8s ease-in-out infinite alternate;
+    animation: none;
   }
 }

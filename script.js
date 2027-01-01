@@ -1,6 +1,14 @@
 /* Bozkurt Robotik v2. No libraries, no network requests, no tracking. */
 (() => {
   "use strict";
+  const moved = { "#technology": "teknoloji", "#software": "yazilim", "#motor-control": "" };
+  const target = moved[location.hash];
+  if (target !== undefined) {
+    const en = document.documentElement.lang === "en";
+    const anchor = en ? { teknoloji: "technology", yazilim: "software" }[target] ?? "" : target;
+    location.replace((en ? "/en/brm-100" : "/brm-100") + (anchor ? "#" + anchor : ""));
+    return;
+  }
   const TEXT = {
     tr: {
       modes: ["Konum", "Hız", "Akım"],
@@ -31,7 +39,7 @@
       ],
       productStates: [
         "Prototip / doğrulama",
-        "Mağazada",
+        "Stokta",
         "Ar-Ge aşamasında",
       ],
       productDescriptions: [
@@ -82,7 +90,7 @@
       ],
       productStates: [
         "Prototype / validation",
-        "In the store",
+        "In stock",
         "Research & development",
       ],
       productDescriptions: [

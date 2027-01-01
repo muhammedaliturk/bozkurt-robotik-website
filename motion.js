@@ -1,5 +1,4 @@
-import {products as inventory, readCount as savedQuantity} from "./catalog-data.js?v=brv9";
-/* Bozkurt Robotik — Interactive Motion, Pinout Explorer, Code Tabs & Direct Order */
+/* Bozkurt Robotik — Interactive Motion, Pinout Explorer, Code Tabs */
 
 const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isEn = document.documentElement.lang === "en";
@@ -143,119 +142,14 @@ if (stickyBar && heroAnchor) {
   window.addEventListener("scroll", syncSticky, { passive: true });
 }
 
-// 7. Direct Order & Inquiry Calculator (/shop) — No Virtual POS
-const orderRoot = document.querySelector("[data-direct-order]");
-if (orderRoot) {
-  const UNIT_PRICE = inventory.find(p=>p.id==="brx-100").priceKurus/100;
-  const qtyInput = orderRoot.querySelector("#order-qty");
-  const decBtn = orderRoot.querySelector("#order-dec");
-  const incBtn = orderRoot.querySelector("#order-inc");
-  const nameInput = orderRoot.querySelector("#order-name");
-  const cityInput = orderRoot.querySelector("#order-city");
-  const noteInput = orderRoot.querySelector("#order-note");
-  const totalOut = orderRoot.querySelector("#order-total");
-  const previewOut = orderRoot.querySelector("#order-preview");
-  const mailLink = orderRoot.querySelector("#order-mailto");
-  const copyOrderBtn = orderRoot.querySelector("#order-copy");
-
-  const fmt = amount =>
-    new Intl.NumberFormat(isEn ? "en-GB" : "tr-TR", {
-      style: "currency",
-      currency: "TRY",
-      maximumFractionDigits: 0,
-    }).format(amount);
-
-  const params = new URLSearchParams(location.search);
-  qtyInput.value=params.get("qty")??String(savedQuantity()||1);
-  const bulk=document.createElement("a"), error=document.createElement("div");
-  error.id="quantityHelp";error.setAttribute("role","alert");error.className="qty-error";
-  qtyInput.setAttribute("aria-describedby",error.id);
-  bulk.className="bulk";bulk.textContent=isEn?"Request a volume quote →":"Toplu teklif iste →";
-  qtyInput.closest(".order-qty-row").after(error,bulk);
-  const updateOrder = () => {
-    const raw=qtyInput.value,qty=Number(raw);
-    const valid=/^[0-9]+$/.test(raw)&&qty>=1&&qty<=99;
-    const big=Number.isSafeInteger(qty)&&qty>99;
-    bulk.href="mailto:info@bozkurtrobotik.com?subject="+encodeURIComponent("BRX-100 · "+(isEn?"Volume quote":"Toplu teklif")+(big?" · "+qty:""));
-    qtyInput.setAttribute("aria-invalid",String(!valid));
-    error.textContent=valid?"":(isEn?"Enter 1–99 whole units. For 100+ use the volume quote link.":"1–99 arasında tam sayı girin. 100 ve üzeri için toplu teklif bağlantısını kullanın.");
-    copyOrderBtn.disabled=!valid;mailLink.setAttribute("aria-disabled",String(!valid));
-    decBtn.disabled=!valid||qty<=1;incBtn.disabled=!valid||qty>=99;
-    if(!valid){totalOut.textContent="—";previewOut.textContent=error.textContent;mailLink.removeAttribute("href");return}
-    const total = qty * UNIT_PRICE;
-    if (totalOut) totalOut.textContent = fmt(total);
-
-    const customerName = nameInput?.value.trim() || "";
-    const city = cityInput?.value.trim() || "";
-    const note = noteInput?.value.trim() || "";
-
-    const lines = isEn
-      ? [
-          "Hello Bozkurt Robotik,",
-          "",
-          `Product: BRX-100 (9-Axis IMU)`,
-          `Quantity: ${qty} pcs`,
-          `Estimated total: ${fmt(total)}`,
-          customerName ? `Name / Organization: ${customerName}` : null,
-          city ? `City: ${city}` : null,
-          note ? `Notes: ${note}` : null,
-          "",
-          "Could you share availability and delivery details?",
-        ].filter(x => x !== null)
-      : [
-          "Merhaba Bozkurt Robotik,",
-          "",
-          `Ürün: BRX-100 (9 Eksenli IMU)`,
-          `Adet: ${qty}`,
-          `Tahmini tutar: ${fmt(total)}`,
-          customerName ? `Ad Soyad / Kurum: ${customerName}` : null,
-          city ? `Şehir: ${city}` : null,
-          note ? `Not: ${note}` : null,
-          "",
-          "Sipariş, stok ve teslimat bilgisi paylaşabilir misiniz?",
-        ].filter(x => x !== null);
-
-    const message = lines.join("\n");
-    if (previewOut) previewOut.textContent = message;
-
-    const subject = isEn
-      ? `BRX-100 Order Inquiry (${qty} pcs)`
-      : `BRX-100 Sipariş Talebi (${qty} adet)`;
-    if (mailLink) {
-      mailLink.href =
-        "mailto:info@bozkurtrobotik.com?subject=" +
-        encodeURIComponent(subject) +
-        "&body=" +
-        encodeURIComponent(message);
-    }
+if (stickyBar) {
+  const pad = () => {
+    const shown = stickyBar.classList.contains("is-shown");
+    document.body.style.paddingBottom = shown ? stickyBar.offsetHeight + 16 + "px" : "";
   };
-
-  decBtn?.addEventListener("click", () => {
-    qtyInput.value = String(Number(qtyInput.value) - 1);
-    updateOrder();
-  });
-  incBtn?.addEventListener("click", () => {
-    qtyInput.value = String(Number(qtyInput.value) + 1);
-    updateOrder();
-  });
-  [qtyInput, nameInput, cityInput, noteInput].forEach(el =>
-    el?.addEventListener("input", updateOrder)
-  );
-  copyOrderBtn?.addEventListener("click", async () => {
-    const text = previewOut?.textContent || "";
-    try {
-      await navigator.clipboard.writeText(text);
-      copyOrderBtn.textContent = t("Sipariş metni kopyalandı ✓", "Order summary copied ✓");
-      copyOrderBtn.classList.add("copied");
-      setTimeout(() => {
-        copyOrderBtn.textContent = t("Sipariş metnini kopyala", "Copy order summary");
-        copyOrderBtn.classList.remove("copied");
-      }, 2200);
-    } catch {
-      copyOrderBtn.textContent = t("Metni seçip kopyalayın", "Select & copy text");
-    }
-  });
-  updateOrder();
+  pad();
+  new MutationObserver(pad).observe(stickyBar, { attributes: true, attributeFilter: ["class"] });
+  window.addEventListener("resize", pad);
 }
 
 
@@ -354,7 +248,7 @@ if (!prefersReduced && window.matchMedia("(pointer: fine)").matches) {
     hud.setAttribute("aria-label", t("Canlı 9 eksenli yönelim telemetri önizlemesi", "Live 9-axis orientation telemetry preview"));
     hud.innerHTML = `
       <div class="hud-header">
-        <span class="hud-title"><span class="live-dot cyan" aria-hidden="true"></span>BRX-100 · AHRS 9-DOF · 1000 Hz</span>
+        <span class="hud-title"><span class="live-dot cyan" aria-hidden="true"></span>BRX-100 · AHRS 9-DoF · 1000 Hz</span>
         <div class="hud-readouts">
           <span class="hud-readout r-roll"><i></i>Roll <strong data-hud="roll">+0.0°</strong></span>
           <span class="hud-readout r-pitch"><i></i>Pitch <strong data-hud="pitch">+0.0°</strong></span>

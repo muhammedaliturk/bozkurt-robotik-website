@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en" class="home-page"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BRM-100 Smart DC Motor Controller | Bozkurt Robotik</title><meta name="description" content="BRM-100 motor characterization, controller design and telemetry."><link rel="canonical" href="https://bozkurtrobotik.com/en/brm-100"><link rel="alternate" hreflang="tr" href="https://bozkurtrobotik.com/brm-100"><link rel="alternate" hreflang="en" href="https://bozkurtrobotik.com/en/brm-100"><link rel="alternate" hreflang="x-default" href="https://bozkurtrobotik.com/brm-100"><meta property="og:title" content="BRM-100 Smart DC Motor Controller | Bozkurt Robotik"><meta property="og:description" content="BRM-100 motor characterization, controller design and telemetry."><meta property="og:url" content="https://bozkurtrobotik.com/en/brm-100"><meta property="og:image" content="https://bozkurtrobotik.com/assets/motor-controller-studio.webp"><meta property="og:type" content="website"><link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/design-tokens.css?v=20261224"><link rel="stylesheet" href="/styles.css?v=4.3"><link rel="stylesheet" href="/home-layout.css?v=4.3"><link rel="stylesheet" href="/platform.css?v=4.3"><link rel="stylesheet" href="/design-system.css?v=20270101"><script src="/platform.js?v=20270101" type="module"></script><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/motion.css?v=5.0"><script src="/motion.js?v=20270101" type="module"></script><link rel="stylesheet" href="/ux.css?v=20270101"><script type="module" src="/ux.js?v=20270101"></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a><header class="site-header premium-header">
+  <div class="premium-nav wrap">
+    <a class="premium-brand" href="/en/"><img src="/assets/bozkurt-mark-nav.webp" width="38" height="42" alt=""><span>BOZKURT<strong>ROBOTİK</strong></span></a>
+    <nav class="premium-links" aria-label="Main menu">
+      <details class="product-menu"><summary>Products<svg class="nav-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></summary>
+        <div class="mega-panel">
+          <div><p class="br-kicker">Product families</p>
+          <a href="/en/catalog">All products →</a>
+          <a href="/en/catalog?family=imu">IMUs and motion sensors</a>
+          <a href="/en/brm-100">BRM-100 · DC motor controllers</a><a href="/en/catalog?family=power">BRV-100 · Voltage Regulator</a></div>
+          <a class="mega-feature" href="/en/brx-100"><img src="/assets/brx-100-angle-live-thumb.webp" width="120" height="88" alt=""><span><strong>BRX-100</strong><small>9-axis IMU</small></span><svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </details>
+      <a href="/en/resources">Resources</a>
+      <a href="/en/support">Support</a>
+    <a class="desktop-about" href="/en/#about">About</a><a href="/en/#contact">Contact</a>
+    </nav>
+    <div class="premium-tools">
+      <a href="/en/catalog?search=1" data-search-trigger aria-label="Search products" class="tool-icon"><svg class="br-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg></a>
+      <a class="lang-tool" href="/brm-100" lang="tr" hreflang="tr" data-language>TR</a>
+      <details class="mobile-menu"><summary aria-label="Menu"><span aria-hidden="true">☰</span></summary><nav aria-label="Mobile menu">
+        <a href="/en/catalog">Products</a><a href="/en/brx-100">BRX-100 · 9-axis IMU</a><a href="/en/brm-100">BRM-100 · DC motor controllers</a><a href="/en/catalog?family=power">BRV-100 · Voltage Regulator</a><a href="/en/resources">Resources</a><a href="/en/support">Support</a><a href="/en/#about">About</a><a href="/en/#contact">Contact</a></nav></details>
+    </div>
+  </div>
+</header><main id="main" class="platform-page page-main"><section class="page-band"><div class="wrap"><p class="br-kicker"><a class="brx-back" href="/en/catalog">← All products</a></p><p><span class="status-badge status-prototype">Prototype / validation</span></p><h1>BRM-100</h1><p>Smart DC Motor Controller</p></div></section>
+<div class="wrap brm-hero"><div><p>Motor characterization, position, speed and current control with telemetry.</p><div class="where-actions"><a class="button primary" href="mailto:info@bozkurtrobotik.com?subject=BRM-100%20Inquiry">Information / pilot application</a><a class="button quiet" href="#software">Control software</a></div></div><img src="/assets/motor-controller-studio.webp" width="766" height="861" alt="BRM-100 smart motor controller board"></div>
+<section class="wrap page-main"><h2>Highlights</h2><div class="distributor-grid"><article class="distributor-card"><h3>Motor characterization</h3><p>Measure motor and load behaviour.</p></article><article class="distributor-card"><h3>Position / speed / current control</h3><p>Closed-loop control.</p></article><article class="distributor-card"><h3>Telemetry</h3><p>Monitor response and status together.</p></article></div></section>
+<section data-anim
+        class="technology section"
+        id="technology"
+        aria-labelledby="technology-title"
+      >
+        <div class="wrap">
+          <div class="section-heading">
+            <h2 id="technology-title">BRM-100 motor control platform</h2>
+            <p>
+              Motor characterization, controller design and telemetry in one
+              workflow.
+            </p>
+          </div>
+          <ol class="workflow" role="list">
+            <li class="workflow-step">
+              <span class="workflow-number" aria-hidden="true">01</span>
+              <h3>Motor connection</h3>
+              <p>
+                Connect an encoder-equipped DC motor. Select position, speed or
+                current control.
+              </p>
+            </li>
+            <li class="workflow-step">
+              <span class="workflow-number" aria-hidden="true">02</span>
+              <h3>Motor model</h3>
+              <p>Measure how the motor and load respond to test sequences.</p>
+            </li>
+            <li class="workflow-step">
+              <span class="workflow-number" aria-hidden="true">03</span>
+              <h3>Controller design</h3>
+              <p>
+                Use the motor model to select the control structure and tune its
+                gains.
+              </p>
+            </li>
+            <li class="workflow-step">
+              <span class="workflow-number" aria-hidden="true">04</span>
+              <h3>Validation</h3>
+              <p>Compare the reference and measured response in telemetry.</p>
+            </li>
+          </ol>
+        </div>
+      <details class="wrap tech-demo"><summary>Interactive motor control demo</summary>
+  <div class="control-lab" data-control-lab>
+   <div class="lab-controls"><p class="br-kicker">Motor control simulation</p>
+   <label>Control mode<select data-mode-select><option value="position">Position</option><option value="speed">Speed</option><option value="current">Current</option></select></label>
+   <label>Setpoint <output data-reference-value>45°</output><input data-reference type="range" min="-180" max="180" value="45" step="1"></label>
+   <div class="lab-motor" aria-hidden="true"><i></i></div><p>Command → controller → motor → feedback</p></div>
+   <div class="lab-plot"><div class="lab-key"><span>Setpoint</span><span>Model response</span></div>
+   <svg viewBox="0 0 640 245" role="img" aria-label="Setpoint and model response over time"><path class="lab-grid" d="M0 20H640M0 70H640M0 120H640M0 170H640M0 220H640M0 20V220M160 20V220M320 20V220M480 20V220M639 20V220"/><path data-reference-path/><path data-response-path/></svg>
+   <div class="lab-time"><span>0 s</span><span>3 s</span></div><p>Illustrative second-order model. Data is generated by simulation.</p></div>
+  </div></details></section>
+<section class="wrap page-main"><h2>Architecture</h2><p>Brushed DC motor with encoder; position, speed and current control loops. Command → controller → motor → feedback.</p></section>
+<section data-anim
+        class="software section"
+        id="software"
+        aria-labelledby="software-title"
+      >
+        <div class="wrap">
+          <div class="section-heading">
+            <h2 id="software-title">BRM-100 control software</h2>
+            <p>Modelling, control design and telemetry.</p>
+          </div>
+          <div class="studio" data-reveal>
+            <div class="studio-top">
+              <div class="studio-brand">
+                <span class="small-square"></span>BRM-100 Control Studio
+              </div>
+              <span class="concept-badge">INTERFACE CONCEPT</span>
+            </div>
+            <div class="studio-grid">
+              <div
+                class="studio-tabs"
+                role="tablist"
+                aria-label="Software view"
+              >
+                <button
+                  role="tab"
+                  id="tab-0"
+                  aria-controls="studio-panel"
+                  aria-selected="true"
+                  tabindex="0"
+                  data-tab="0"
+                >
+                  <span>01</span>Identification</button
+                ><button
+                  role="tab"
+                  id="tab-1"
+                  aria-controls="studio-panel"
+                  aria-selected="false"
+                  tabindex="-1"
+                  data-tab="1"
+                >
+                  <span>02</span>Control design</button
+                ><button
+                  role="tab"
+                  id="tab-2"
+                  aria-controls="studio-panel"
+                  aria-selected="false"
+                  tabindex="-1"
+                  data-tab="2"
+                >
+                  <span>03</span>Telemetry
+                </button>
+                <div class="studio-status"><i></i>BRM-100 · Prototype / validation</div>
+              </div>
+              <div
+                class="studio-panel"
+                id="studio-panel"
+                role="tabpanel"
+                aria-labelledby="tab-0"
+                tabindex="0"
+              >
+                <div class="studio-copy">
+                  <div>
+                    <p class="eyebrow" id="studio-label">Identification</p>
+                    <h3 id="studio-title">Characterize motor behavior.</h3>
+                  </div>
+                  <span class="studio-key">BRM-100 Studio</span>
+                </div>
+                <p id="studio-note">
+                  A target workflow for controlled tests, modeling and parameter
+                  estimation.
+                </p>
+                <div class="chart-wrap">
+                  <div class="chart-y">Illustrative amplitude</div>
+                  <svg
+                    class="telemetry-chart"
+                    viewBox="0 0 700 200"
+                    preserveAspectRatio="none"
+                    role="img"
+                    aria-label="Interface preview with a sample signal"
+                  >
+                    <defs>
+                      <pattern
+                        id="chart-grid"
+                        width="70"
+                        height="40"
+                        patternUnits="userSpaceOnUse"
+                      >
+                        <path
+                          d="M70 0H0V40"
+                          fill="none"
+                          stroke="#dfe5e7"
+                          stroke-width="1"
+                        />
+                      </pattern>
+                    </defs>
+                    <rect width="700" height="200" fill="url(#chart-grid)" />
+                    <path
+                      id="chart-reference"
+                      d="M0 147H95V49H320V128H540V76H700"
+                      stroke="#a7b4bc"
+                      stroke-width="1.5"
+                      stroke-dasharray="5 6"
+                      fill="none"
+                    />
+                    <path
+                      id="chart-signal"
+                      d="M0 147H95C105 145 119 62 140 49S173 49 203 49H320C340 49 350 132 383 128H540C565 128 577 71 604 76H700"
+                      fill="none"
+                      stroke="#d62c20"
+                      stroke-width="2.5"
+                      stroke-linejoin="round"
+                    />
+                    <line
+                      class="chart-scanner"
+                      x1="350"
+                      y1="0"
+                      x2="350"
+                      y2="200"
+                      stroke="#d62c20"
+                      opacity=".16"
+                    />
+                  </svg>
+                  <div class="chart-bottom">
+                    <span><i></i><b id="chart-label">Sample excitation</b></span
+                    ><span>Time →</span>
+                  </div>
+                </div>
+                <p class="chart-disclaimer">
+                  Interface preview · Sample signal
+                </p>
+              </div>
+            </div>
+          </div>
+          <details class="software-details">
+            <summary>BRM-100 software features</summary>
+            <div class="software-features">
+              <span
+                ><svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="6" y="6" width="12" height="12" rx="2" />
+                  <path
+                    d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M10 10h4v4h-4Z"
+                  /></svg
+                >Automated test sequences</span
+              ><span
+                ><svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="6" y="6" width="12" height="12" rx="2" />
+                  <path
+                    d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M10 10h4v4h-4Z"
+                  /></svg
+                >Motor profile management</span
+              ><span
+                ><svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="6" y="6" width="12" height="12" rx="2" />
+                  <path
+                    d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M10 10h4v4h-4Z"
+                  /></svg
+                >Parameter estimation</span
+              ><span
+                ><svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="6" y="6" width="12" height="12" rx="2" />
+                  <path
+                    d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M10 10h4v4h-4Z"
+                  /></svg
+                >Logging and fault monitoring</span
+              >
+            </div>
+            <div class="algorithms">
+              <div>
+                <span>Control modes</span>
+                <p>Position · Velocity · Current</p>
+              </div>
+              <div>
+                <span>Control methods</span>
+                <p>PI / PD / PID · LQR / LQI · MRAC</p>
+              </div>
+              <div>
+                <span>Estimation methods</span>
+                <p>Disturbance observer · Extended state observer</p>
+              </div>
+            </div>
+            <p class="subtle-note">
+              These architectures are under development and validation.
+            </p>
+          </details>
+        </div>
+      </section>
+<section class="wrap page-main"><div class="future-family"><span>Future product family</span><strong>Brushed DC → Brushless DC → Permanent-magnet synchronous motor</strong><p>Brushless motor solutions are in R&amp;D.</p></div></section>
+<section class="wrap page-main"><div class="where-actions"><a class="button primary" href="mailto:info@bozkurtrobotik.com?subject=BRM-100%20Inquiry">Information / pilot application</a><a class="button quiet" href="/en/distributor">Request wholesale quote</a></div></section>
+</main><footer class="premium-footer"><div class="wrap">
+    <div class="footer-grid"><div><a class="premium-brand" href="/en/"><img src="/assets/bozkurt-mark-nav.webp" width="38" height="42" alt=""><span>BOZKURT<strong>ROBOTİK</strong></span></a><p>Motion sensing and embedded control systems.</p></div>
+    <div><strong>Explore</strong><a href="/en/catalog">Products</a><a href="/en/brm-100">BRM-100</a><a href="/en/where-to-buy">Where to buy</a><a href="/en/#about">About</a></div>
+    <div><strong>Help</strong><a href="/en/support">Support</a><a href="/en/resources">Resources</a><a href="/en/distributor">Become a distributor</a><a href="/en/#contact">Contact</a></div>
+    <div><strong>Contact us</strong><a href="mailto:info@bozkurtrobotik.com"><span>info@bozkurtrobotik.com</span></a><a href="tel:+905456142412">+90 545 614 24 12</a></div></div>
+    <div class="footer-base">© 2027 Bozkurt Robotik · <a href="/en/privacy">Privacy and KVKK</a> · <a href="/en/support#terms">Delivery, warranty and returns</a></div></div></footer><script src="/script.js?v=4.2" defer></script>
+</body></html>

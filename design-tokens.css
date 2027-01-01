@@ -141,7 +141,13 @@
   --space-6: 32px;
   --space-7: 48px;
   --space-8: 64px;
+  --space-9: 80px;
+  --section-hero: 68px;
+  --section-standard: 68px;
+  --section-tight: 44px;
   --radius-sm: 8px;
+  --radius-button: 10px;
+  --radius-card: 14px;
   --radius: 14px;
   --radius-lg: 22px;
   --shadow: 0 4px 16px rgba(15, 37, 53, 0.06), 0 1px 3px rgba(15, 37, 53, 0.04);
