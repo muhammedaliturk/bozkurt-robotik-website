@@ -89,6 +89,9 @@
 .tech-pill.status-badge {
   display: inline-flex;
   align-items: center;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
   gap: 6px;
   min-height: 28px;
   padding: 4px 10px;
@@ -107,11 +110,21 @@
 .category-label {
   display: inline-flex;
   align-items: center;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
   color: var(--muted);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+.category-label.spec-line,
+.br-kicker.spec-kicker {
+  display: block;
+  width: auto;
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 
 .product-grid .product-card,

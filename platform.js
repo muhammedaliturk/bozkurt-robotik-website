@@ -107,7 +107,7 @@ function quickResults() {
   for (const product of results) {
     const result = document.createElement("a");
     result.href = productHref(product);
-    result.className = "direction-link";
+    result.className = "direction-link product-hover-card";
     const name = document.createElement("span");
     name.className = "action-name";
     name.textContent = product.name[language];
